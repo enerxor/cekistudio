@@ -260,11 +260,12 @@ float g=mod(t*.22,1.6)-.3,h=exp(-pow((u.x+u.y*.25-g-.12)*14.,2.));gl_FragColor=k
 gl.linkProgram(p);if(gl.getProgramParameter(p,gl.LINK_STATUS)){gl.viewport(0,0,c.width,c.height);gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,"a");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0)
 gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v)
 const T=gl.getUniformLocation(p,"t"),crtaj=ms=>{gl.uniform1f(T,ms/1000%3600);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
-let sad=0,zad=0
+let sad=0,zad=0,sporo=0
 novaSlika=()=>img.decode().then(()=>{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);crtaj(sad)}).catch(()=>{})
 novaSlika().then(()=>{img.after(c);img.style.opacity=0
 c.addEventListener("webglcontextlost",()=>{c.remove();img.style.opacity=""})
-const petlja=n=>{if(!calm()&&document.getElementById("top").classList.contains("on")){sad+=Math.min(n-zad,50);crtaj(sad)}zad=n;requestAnimationFrame(petlja)};requestAnimationFrame(petlja)})}}}
+const petlja=n=>{if(!calm()&&document.getElementById("top").classList.contains("on")){const d=n-zad;sad+=Math.min(d,50);if(d<200)sporo=Math.max(0,sporo+(d>26?1:-1));if(sporo>30&&c.width>500){c.width=c.height=500;gl.viewport(0,0,500,500)} /* spor uređaj: manje piksela */
+crtaj(sad)}zad=n;requestAnimationFrame(petlja)};requestAnimationFrame(petlja)})}}}
 motion.onclick=()=>{const m=root.classList.toggle("move");try{localStorage.pokret=m?1:0}catch{}motion.setAttribute("aria-pressed",m)}
 motion.setAttribute("aria-pressed",!calm())
 </script>
