@@ -3,10 +3,10 @@
 <title>Ceki Studio | Home of Nightwave</title>
 <meta name="description" content="Ceki Studio is where I put the apps I build. Right now that's Nightwave, a Spotify player for your browser.">
 <link rel="canonical" href="https://cekistudio.com/">
-<meta property="og:title" content="Ceki Studio"><meta property="og:description" content="The apps I build. Right now that's Nightwave."><meta property="og:type" content="website"><meta property="og:url" content="https://cekistudio.com/"><meta property="og:image" content="https://cekistudio.com/og.jpg?v=13"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Ceki Studio"><meta property="og:description" content="The apps I build. Right now that's Nightwave."><meta property="og:type" content="website"><meta property="og:url" content="https://cekistudio.com/"><meta property="og:image" content="https://cekistudio.com/og.jpg?v=14"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#190d2e">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" as="image" href="img/val.webp?v=13"><link rel="preload" href="playfair.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/val.webp?v=14"><link rel="preload" href="playfair.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Ceki Studio","url":"https://cekistudio.com/"}</script>
 <script>document.documentElement.classList.add("js")</script>
 <style>
@@ -88,11 +88,12 @@ header{position:fixed;z-index:5;top:calc(env(safe-area-inset-top) + 8px);left:12
 /* tekst pjesme i statistika: prikaz ekrana aplikacije */
 .shot .pic{margin:calc(env(safe-area-inset-top) + 76px) var(--pad) 0}
 .lyr{flex-basis:220px;padding:18px 20px 0;border-radius:28px 28px 0 0;overflow:hidden;background:linear-gradient(170deg,rgb(137 110 222/.62),rgb(97 62 160/.8));-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.album{display:none}
 .lh{display:flex;align-items:center;gap:10px;font:800 1.25rem/1 Syne,Inter,sans-serif}
 .lh span{padding:5px 9px;border-radius:99px;background:rgb(255 255 255/.12);font:700 .75rem/1 Inter,sans-serif;text-transform:uppercase}
 .win{height:308px;margin-top:14px;overflow:hidden}
-.roll{transform:translateY(calc((1 - var(--i,2))*44px));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.roll p{height:44px;font-size:1.5rem;line-height:44px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:rgb(255 255 255/.42);transform:scale(.76);transform-origin:0 50%;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.roll{transform:translateY(calc((1 - var(--i,2))*var(--r,44px)));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.roll p{height:var(--r,44px);font-size:1.5rem;line-height:var(--r,44px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:rgb(255 255 255/.42);transform:scale(.76);transform-origin:0 50%;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 .roll p.on{transform:none}.roll.jump,.roll.jump *{transition:none!important}.roll span{transition:color .25s}.roll .sung{color:#fff}
 .st{flex-basis:260px;display:flex;flex-direction:column;gap:14px}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -143,19 +144,53 @@ h1,h2{font-size:clamp(40px,5.4vw,84px)}
 .plain{flex-direction:column;align-items:stretch;justify-content:center}
 .plain .text{width:auto;padding:104px var(--pad) 48px}
 #menu{inset:76px 6vw auto auto}
-@media(min-width:1000px){.plain .text{display:grid;grid-template-columns:1fr 1fr;column-gap:6vw;align-content:center}.plain .text>*{grid-column:1}.plain .steps,.plain .faq{grid-column:2;grid-row:1/6;align-self:center;max-width:none;margin:0}}
+}
+/* računalo: sve raste sa širinom ekrana, prikazi aplikacije pune desnu stranu */
+@media(min-width:1000px){
+html{font-size:clamp(16px,.55vw + 8.5px,22px)}
+:root{--pad:max(5vw,(100vw - 92rem)/2);--h:min(66vh,36rem)}
+header{left:var(--pad);right:var(--pad);height:3.5rem;padding:0 .75rem 0 1rem}
+h1,h2{font-size:min(5vw,11vh,6rem)}em{white-space:nowrap}
+.text{flex:none;width:auto;padding:5rem 0 2rem var(--pad)}
+.info,.cta,.note{max-width:26rem}.chips{max-width:30rem}
+.cta{min-height:3.5rem}.info div{padding:.875rem 1rem}
+#top .pic{margin-left:-4vw}
+#themes .text,.shot .text{padding-right:4vw;min-width:min(42vw,40rem)}
+.shot .pic,.demo{flex:1;max-width:none;height:var(--h);margin:3.5rem var(--pad) 0 0}
+/* prozor kao Nightwave na PC-u: album lijevo, stihovi desno */
+.lyr{--r:3.5rem;display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:2rem;padding:1.75rem;border-radius:1.75rem;border:1px solid rgb(196 181 240/.2);-webkit-mask-image:none;mask-image:none;background:radial-gradient(circle at 75% 60%,rgb(137 110 222/.5),transparent 60%),rgb(54 25 104/.75)}
+.album{grid-row:span 2;align-self:center;display:grid;gap:.75rem}
+.lyr .album img{position:static;height:auto;aspect-ratio:1.3;border-radius:1.25rem;border:1px solid rgb(196 181 240/.2)}
+.now{padding:1rem 1.25rem;border-radius:1.25rem;background:rgb(196 181 240/.12)}.now b,.now>span{display:block}.now>span{color:var(--light)}.now .bar i{background:var(--text)}.now .ctl svg{width:1.6rem;fill:var(--text)}
+.win{height:auto;min-height:0;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.roll p{font-size:min(2.1rem,2.35vw)}
+.st{padding:1.75rem;gap:1.5rem;border:1px solid rgb(196 181 240/.16);border-radius:1.75rem;background:rgb(196 181 240/.05)}
+.nums{grid-template-columns:1.6fr 1fr 1fr 1fr}.nums div{padding:.875rem 1rem}.week{gap:1.25rem}.week i{border-radius:.75rem}
+.nums b{white-space:nowrap}
+.demo{padding:2rem;border-radius:1.75rem}.demo b{font-size:1.5rem}.eq{max-height:none;gap:.6rem}.eq i{border-radius:.4rem}.ctl .play{width:3.75rem;padding:1rem}
+/* koraci u tri stupca, pitanja u dva */
+.plain .text{width:auto;padding:7rem var(--pad) 3rem}
+#start .steps{grid-template-columns:repeat(3,1fr);gap:1rem;max-width:none;margin:2.5rem 0 1.5rem}
+#start .steps li{display:block;padding:1.75rem}.steps li::before{display:block;margin-bottom:2.5rem;font-size:min(5vw,11vh,6rem)}.steps b,.steps span{display:block}
+#questions .text{flex:none;margin:auto 0;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto 1fr;column-gap:8vw}
+#questions .text>*{grid-column:1}#questions .faq{grid-column:2;grid-row:1/4;max-width:none;margin:0}summary{min-height:4.5rem}
+}
+@media(hover:hover){
+.cta,.chip,.steps li,.info div{transition:transform .2s,background .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgb(79 216 255/.22)}.cta:active{transform:scale(.98)}
+.chip:hover,.info div:hover,.steps li:hover{background:rgb(196 181 240/.16)}summary:hover{color:var(--light)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header><a class="logo" href="#top"><img src="icon.png" width="28" height="28" alt=""><span class="brand">Ceki Studio</span></a><nav class="links" aria-label="Sections"><a href="#lyrics">Lyrics</a><a href="#stats">Stats</a><a href="#themes">Themes</a><a href="#start">How to start</a><a href="#questions">Questions</a></nav><button class="ico" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></header>
 <main>
 <section id="top">
-<div class="pic"><img src="img/bg.webp?v=13" alt=""><div class="val"><img src="img/val.webp?v=13" alt="The Nightwave logo, a glowing sound wave"></div></div>
+<div class="pic"><img src="img/bg.webp?v=14" alt=""><div class="val"><img src="img/val.webp?v=14" alt="The Nightwave logo, a glowing sound wave"></div></div>
 <div class="text"><p class="eyebrow">Meet Nightwave</p><h1>Your music, <em>without the noise</em></h1><p class="sub">The Spotify player I built.</p>
 <dl class="info"><div><dt class="label">Lyrics</dt><dd>Live</dd></div><div><dt class="label">Stats</dt><dd>Yours</dd></div><div><dt class="label">Visuals</dt><dd>On beat</dd></div></dl>
 <a class="cta" href="https://nightwave.cekistudio.com">Open Nightwave</a><p class="note">Opens in your browser. Needs Spotify Premium.</p></div></section>
 <section id="lyrics" class="shot">
-<div class="pic lyr" role="img" aria-label="Lyrics in Nightwave, the current line lit up word by word"><div class="lh">Lyrics <span>Live</span></div><div class="win"><div class="roll"><p><span>City</span> <span>lights</span> <span>behind</span></p><p><span>Follow</span> <span>the</span> <span>sound</span></p><p><span>Every</span> <span>wave</span> <span>comes</span></p><p><span>back</span> <span>around</span> <span>again</span></p><p><span>Hold</span> <span>on</span> <span>to</span> <span>the</span> <span>night</span></p><p><span>Keep</span> <span>the</span> <span>volume</span> <span>low</span></p><p><span>Let</span> <span>the</span> <span>chorus</span> <span>stay</span></p><p><span>We</span> <span>were</span> <span>never</span> <span>lost</span></p><p><span>City</span> <span>lights</span> <span>behind</span></p><p><span>Follow</span> <span>the</span> <span>sound</span></p><p><span>Every</span> <span>wave</span> <span>comes</span></p><p><span>back</span> <span>around</span> <span>again</span></p><p><span>Hold</span> <span>on</span> <span>to</span> <span>the</span> <span>night</span></p><p><span>Keep</span> <span>the</span> <span>volume</span> <span>low</span></p><p><span>Let</span> <span>the</span> <span>chorus</span> <span>stay</span></p><p><span>We</span> <span>were</span> <span>never</span> <span>lost</span></p></div></div></div>
+<div class="pic lyr" role="img" aria-label="Lyrics in Nightwave, the current line lit up word by word"><div class="album"><img loading="lazy" src="img/cover.webp?v=14" alt=""><div class="now"><b>Night Drive</b><span>Low Tide</span><div class="bar"><i></i></div><div class="ctl"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM18 6v12l-8.5-6z"/></svg><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6v12l8.5-6z"/></svg></div></div></div><div class="lh">Lyrics <span>Live</span></div><div class="win"><div class="roll"><p><span>City</span> <span>lights</span> <span>behind</span></p><p><span>Follow</span> <span>the</span> <span>sound</span></p><p><span>Every</span> <span>wave</span> <span>comes</span></p><p><span>back</span> <span>around</span> <span>again</span></p><p><span>Hold</span> <span>on</span> <span>to</span> <span>the</span> <span>night</span></p><p><span>Keep</span> <span>the</span> <span>volume</span> <span>low</span></p><p><span>Let</span> <span>the</span> <span>chorus</span> <span>stay</span></p><p><span>We</span> <span>were</span> <span>never</span> <span>lost</span></p><p><span>City</span> <span>lights</span> <span>behind</span></p><p><span>Follow</span> <span>the</span> <span>sound</span></p><p><span>Every</span> <span>wave</span> <span>comes</span></p><p><span>back</span> <span>around</span> <span>again</span></p><p><span>Hold</span> <span>on</span> <span>to</span> <span>the</span> <span>night</span></p><p><span>Keep</span> <span>the</span> <span>volume</span> <span>low</span></p><p><span>Let</span> <span>the</span> <span>chorus</span> <span>stay</span></p><p><span>We</span> <span>were</span> <span>never</span> <span>lost</span></p></div></div></div>
 <div class="text"><p class="eyebrow">Now playing</p><h2>Every word, <em>right on time</em></h2><p class="sub">Lyrics follow the song, line by line.</p>
 <dl class="info"><div><dt class="label">Runs in</dt><dd>Browser</dd></div><div><dt class="label">Screen</dt><dd>Any size</dd></div><div><dt class="label">Log in</dt><dd>Spotify</dd></div></dl>
 <a class="cta" href="https://nightwave.cekistudio.com">Open Nightwave</a><p class="note">Nothing to install.</p></div></section>
@@ -191,5 +226,8 @@ const io=new IntersectionObserver(es=>es.forEach(({target:s,isIntersecting:v,int
 if(r>.2&&!s.classList.contains("in")){s.classList.add("in");if(!calm)s.querySelectorAll("[data-n]").forEach(count)}
 if(r>.5)document.querySelectorAll(".links a").forEach(a=>a.hash=="#"+s.id?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))}),{threshold:[0,.21,.51]})
 secs.forEach(s=>io.observe(s))
+if(matchMedia("(min-width:1000px)").matches)document.querySelector("details").open=true
+/* miš: val se lagano nagne prema pokazivaču */
+if(!calm&&matchMedia("(hover:hover) and (min-width:1000px)").matches){const v=document.querySelector(".val");v.style.transition="translate .6s ease-out";document.getElementById("top").onpointermove=e=>v.style.translate=`${(e.clientX/innerWidth-.5)*28}px ${(e.clientY/innerHeight-.5)*20}px`}
 </script>
 </body></html>
