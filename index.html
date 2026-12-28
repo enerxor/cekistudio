@@ -3,10 +3,10 @@
 <title>Ceki Studio | Home of Nightwave</title>
 <meta name="description" content="Ceki Studio is where I put the apps I build. Right now that's Nightwave, a Spotify player for your browser.">
 <link rel="canonical" href="https://cekistudio.com/">
-<meta property="og:title" content="Ceki Studio"><meta property="og:description" content="The apps I build. Right now that's Nightwave."><meta property="og:type" content="website"><meta property="og:url" content="https://cekistudio.com/"><meta property="og:image" content="https://cekistudio.com/og.jpg?v=7"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Ceki Studio"><meta property="og:description" content="The apps I build. Right now that's Nightwave."><meta property="og:type" content="website"><meta property="og:url" content="https://cekistudio.com/"><meta property="og:image" content="https://cekistudio.com/og.jpg?v=8"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#190d2e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23361968'/%3E%3Ccircle cx='16' cy='14' r='8' fill='%23c4b5f0'/%3E%3Cpath d='M0 32V22l8-7 6 6 7-9 11 11v9z' fill='%2307060b'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="img/sky_m.webp?v=7" media="(max-aspect-ratio:9/10)"><link rel="preload" as="image" href="img/sky_d.webp?v=7" media="(min-aspect-ratio:9/10)">
+<link rel="preload" as="image" href="img/sky_m.webp?v=8" media="(max-aspect-ratio:9/10)"><link rel="preload" as="image" href="img/sky_d.webp?v=8" media="(min-aspect-ratio:9/10)">
 <link rel="preload" href="unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Ceki Studio","url":"https://cekistudio.com/"}</script>
 <style>
@@ -14,7 +14,7 @@
 @font-face{font-family:Figtree;src:url(figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
 *{box-sizing:border-box;margin:0}
 /* Nightwave paleta: main, accent (samo glavni gumb), light, dark */
-:root{--main:#896ede;--accent:#4fd8ff;--light:#c4b5f0;--dark:#361968;--bg:#190d2e;--txt:#ece8ff}
+:root{--main:#896ede;--accent:#4fd8ff;--light:#c4b5f0;--dark:#361968;--bg:#190d2e;--txt:#ece8ff;--mut:#b9b1da;--on-accent:#111;--side:1.25rem}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{font:400 1.125rem/1.45 Figtree,sans-serif;color:var(--txt);overflow-x:clip}
 section{isolation:isolate;position:relative;height:100vh;height:100svh;overflow:clip}
@@ -24,33 +24,43 @@ img{object-fit:cover;will-change:transform}
 .js main{position:fixed;inset:0}
 .js section{position:absolute;inset:0;height:auto;isolation:isolate}
 .js section+section{visibility:hidden}
-.cue{position:absolute;z-index:3;right:1.35rem;bottom:calc(env(safe-area-inset-bottom) + 2.2rem);width:2.75rem;height:2.75rem;border-radius:50%;border:2px solid var(--light);animation:cue 2.2s ease-in-out infinite}
+.cue{position:relative;flex:none;width:2.75rem;height:2.75rem;border-radius:50%;border:2px solid var(--light);animation:cue 2.2s ease-in-out infinite}
 .cue::after{content:"";position:absolute;inset:0;margin:auto;width:.6rem;height:.6rem;top:-.25rem;border:solid var(--light);border-width:0 2px 2px 0;transform:rotate(45deg)}
 @keyframes cue{50%{transform:translateY(.45rem)}}
 .shade::after{content:"";position:absolute;inset:auto 0 0;height:var(--shh,56%);background:linear-gradient(transparent,rgb(var(--sh)/.82) 68%,rgb(var(--sh)/.94));pointer-events:none}
-.txt{position:absolute;z-index:3;left:max(1.35rem,env(safe-area-inset-left));right:1.35rem;bottom:calc(env(safe-area-inset-bottom) + 2.2rem)}
+.txt{position:absolute;z-index:3;left:max(var(--side),env(safe-area-inset-left));right:var(--side);bottom:calc(env(safe-area-inset-bottom) + 1.25rem)}
+.lbl{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.bar{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 1.25rem);left:var(--side);right:var(--side);display:flex;justify-content:space-between}
+.row{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+.row p{max-width:20ch}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1rem;font-size:1rem}
+.facts div{padding:.6rem .75rem;border-radius:.9rem;background:rgb(25 13 46/.78);border:1px solid rgb(137 110 222/.35)}
+.facts dd{margin:.1rem 0 0}
+.note{margin-top:.7rem;max-width:none;text-align:center;text-transform:none;letter-spacing:0;font-weight:400}
 h1,h2{font-family:Unbounded,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.9}
 h1{position:absolute;z-index:0;left:0;right:0;top:10.5%;text-align:center;font-size:min(19.6vw,17svh);color:var(--txt)}
 h2{font-size:min(12.6vw,9.4svh)}
-p{margin-top:.9rem;max-width:32ch;text-wrap:pretty}
-.go{display:inline-flex;align-items:center;min-height:3.25rem;margin-top:1.35rem;padding:0 1.6rem;border-radius:3rem;background:var(--accent);color:#111;font-weight:700;text-decoration:none}
+h2{margin-top:.5rem}p{margin-top:.75rem;max-width:32ch;text-wrap:pretty}
+.go{display:flex;align-items:center;justify-content:center;min-height:3.25rem;margin-top:1rem;padding:0 1.6rem;border-radius:3rem;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none}
 .go:active{transform:scale(.97)}a:focus-visible{outline:3px solid var(--light);outline-offset:4px}
 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .grain{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.045;mix-blend-mode:overlay;background:url(img/grain.png)}
-@media(min-aspect-ratio:9/10){h1{font-size:min(12.6vw,30svh);top:9%;white-space:nowrap}h2{font-size:min(7vw,13svh)}.txt{left:5vw;right:auto;bottom:4.5rem;font-size:1.3rem}.shade::after{inset:auto auto 0 0;width:85%;height:85%;background:radial-gradient(ellipse 100% 100% at 0 100%,rgb(var(--sh)/.88),rgb(var(--sh)/.62) 45%,transparent)}}
+@media(min-aspect-ratio:9/10){h1{font-size:min(12.6vw,30svh);top:9%;white-space:nowrap}h2{font-size:min(7vw,13svh)}.bar{left:5vw;right:5vw;top:1.75rem}.row p{max-width:32ch}.txt{left:5vw;right:auto;width:27rem;bottom:2.5rem}.shade::after{inset:auto auto 0 0;width:85%;height:85%;background:radial-gradient(ellipse 100% 100% at 0 100%,rgb(var(--sh)/.88),rgb(var(--sh)/.62) 45%,transparent)}}
 @media(prefers-reduced-motion:reduce){.cue{animation:none}}
 </style></head><body>
 <main>
 <section id="top" class="shade" style="--sh:32 13 68">
-<picture data-s=".04" data-y="0"><source srcset="img/sky_m.webp?v=7" media="(max-aspect-ratio:9/10)"><img src="img/sky_d.webp?v=7" alt=""></picture>
+<picture data-s=".04" data-y="0"><source srcset="img/sky_m.webp?v=8" media="(max-aspect-ratio:9/10)"><img src="img/sky_d.webp?v=8" alt=""></picture>
 <h1 data-y="-9">Ceki Studio</h1>
-<picture data-s=".10" data-y="-2" style="z-index:1"><source srcset="img/far_m.webp?v=7" media="(max-aspect-ratio:9/10)"><img src="img/far_d.webp?v=7" alt="Mountains under a low evening sun"></picture>
-<picture data-s=".32" data-y="4" style="z-index:1"><source srcset="img/near_m.webp?v=7" media="(max-aspect-ratio:9/10)"><img src="img/near_d.webp?v=7" alt=""></picture>
+<picture data-s=".10" data-y="-2" style="z-index:1"><source srcset="img/far_m.webp?v=8" media="(max-aspect-ratio:9/10)"><img src="img/far_d.webp?v=8" alt="Mountains under a low evening sun"></picture>
+<picture data-s=".32" data-y="4" style="z-index:1"><source srcset="img/near_m.webp?v=8" media="(max-aspect-ratio:9/10)"><img src="img/near_d.webp?v=8" alt=""></picture>
 <canvas aria-hidden="true"></canvas>
-<div class="txt"><p style="padding-right:3.5rem">I build my own apps. Right now that's Nightwave, a Spotify player.</p></div><span class="cue" aria-hidden="true"></span></section>
+<div class="bar lbl" style="justify-content:center">Made in Croatia · 2026</div>
+<div class="txt"><div class="row"><p>I build my own apps. Right now that's Nightwave, a Spotify player.</p><span class="cue" aria-hidden="true"></span></div><a class="go" href="https://nightwave-music.netlify.app">Open Nightwave</a><p class="lbl note">Opens in your browser</p></div></section>
 <section id="nightwave" class="shade" style="--sh:16 8 30;--ox:62%;--oy:34%">
-<picture data-s=".14" data-y="0"><source srcset="img/phone_m.webp?v=7" media="(max-aspect-ratio:9/10)"><img loading="lazy" src="img/phone_d.webp?v=7" alt="Nightwave open on a phone above dark water, with lights shaped like a sound wave"></picture>
-<div class="txt"><h2>Nightwave</h2><p>The Spotify player I built. It has live lyrics, your listening stats and visuals that move to the beat.</p><a class="go" href="https://nightwave-music.netlify.app">Open Nightwave</a></div></section>
+<picture data-s=".14" data-y="0"><source srcset="img/phone_m.webp?v=8" media="(max-aspect-ratio:9/10)"><img loading="lazy" src="img/phone_d.webp?v=8" alt="Nightwave open on a phone above dark water, with lights shaped like a sound wave"></picture>
+<div class="bar lbl"><span>Ceki Studio</span><span>Web app</span></div>
+<div class="txt"><h2>Nightwave</h2><p>The Spotify player I built.</p><dl class="facts"><div><dt class="lbl">Lyrics</dt><dd>Live</dd></div><div><dt class="lbl">Stats</dt><dd>Yours</dd></div><div><dt class="lbl">Visuals</dt><dd>On beat</dd></div></dl><a class="go" href="https://nightwave-music.netlify.app">Open Nightwave</a><p class="lbl note">You need Spotify Premium</p></div></section>
 </main><div class="grain"></div>
 <div id="track"></div><script>
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,secs=[...document.querySelectorAll('section')],clamp=v=>Math.min(1,Math.max(0,v)),ease=t=>t*t*(3-2*t),STEP=1.55;
