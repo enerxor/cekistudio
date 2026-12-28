@@ -3,10 +3,10 @@
 <title>Ceki Studio | Home of Nightwave</title>
 <meta name="description" content="Ceki Studio is where I put the apps I build. Right now that's Nightwave, a Spotify player for your browser.">
 <link rel="canonical" href="https://cekistudio.com/">
-<meta property="og:title" content="Ceki Studio"><meta property="og:description" content="The apps I build. Right now that's Nightwave."><meta property="og:type" content="website"><meta property="og:url" content="https://cekistudio.com/"><meta property="og:image" content="https://cekistudio.com/og.jpg?v=11"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Ceki Studio"><meta property="og:description" content="The apps I build. Right now that's Nightwave."><meta property="og:type" content="website"><meta property="og:url" content="https://cekistudio.com/"><meta property="og:image" content="https://cekistudio.com/og.jpg?v=12"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#190d2e">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" as="image" href="img/wave.webp?v=11"><link rel="preload" href="playfair.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/wave.webp?v=12"><link rel="preload" href="playfair.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Ceki Studio","url":"https://cekistudio.com/"}</script>
 <style>
 @font-face{font-family:Playfair;src:url(playfair.woff2) format('woff2');font-weight:400 900;font-display:swap}
@@ -26,8 +26,8 @@ section{position:relative;display:flex;flex-direction:column;min-height:100vh;mi
 .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pic{flex:1 0 240px;position:relative}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-#app .pic{margin:calc(env(safe-area-inset-top) + 64px) var(--pad) 0}
-#app .pic img{object-position:top;border-radius:28px 28px 0 0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.shot .pic{margin:calc(env(safe-area-inset-top) + 64px) var(--pad) 0}
+.shot .pic img{object-position:top;border-radius:28px 28px 0 0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .text{padding:16px var(--pad) calc(env(safe-area-inset-bottom) + var(--pad))}
 .eyebrow{letter-spacing:.12em;font-weight:600;color:var(--accent)}
 h1,h2{font:400 clamp(36px,10vw,72px)/1.05 Playfair,Georgia,serif;margin:8px 0 12px}
@@ -41,6 +41,46 @@ em{display:block;font-style:italic;color:var(--light)}
 .cta:active{transform:scale(.97)}
 a:focus-visible{outline:3px solid var(--light);outline-offset:3px;border-radius:999px}
 .note{margin-top:8px;text-align:center}
+.hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button.ico{padding:0;border:0;background:none;cursor:pointer}
+button:focus-visible,summary:focus-visible,.chip:has(:focus-visible){outline:3px solid var(--light);outline-offset:3px}
+/* izbornik: staklena kartica preko sadržaja */
+#menu{position:fixed;inset:calc(env(safe-area-inset-top) + 60px) 12px auto auto;width:min(280px,100vw - 24px);padding:20px 8px 8px;border:1px solid rgb(196 181 240/.2);border-radius:24px;background:rgb(54 25 104/.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--text)}
+#menu .brand{padding:0 12px 12px}
+#menu a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:14px;color:inherit;text-decoration:none}
+#menu a:hover{background:rgb(196 181 240/.12)}
+#menu svg{width:22px;height:22px;fill:none;stroke:var(--light);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* teme: iste palete kao u aplikaciji (PALS u app.js) */
+#themes:has(#t0:checked){--m:#896ede;--a:#4fd8ff;--l:#c4b5f0;--d:#361968}
+#themes:has(#t1:checked){--m:#723bfa;--a:#b9f500;--l:#c4aefd;--d:#18181c}
+#themes:has(#t2:checked){--m:#b3122a;--a:#fecd00;--l:#ffefef;--d:#430107}
+#themes:has(#t3:checked){--m:#0e7bc1;--a:#c8ff3d;--l:#cfe6f5;--d:#06324f}
+#themes:has(#t4:checked){--m:#bc164d;--a:#ffe164;--l:#ffd0df;--d:#4a0820}
+#themes:has(#t5:checked){--m:#f1d9a8;--a:#ffc34d;--l:#f1d9a8;--d:#603e1e}
+.demo{flex:1 0 auto;display:flex;flex-direction:column;justify-content:flex-end;margin:calc(env(safe-area-inset-top) + 64px) var(--pad) 0;padding:20px;border-radius:28px;color:#fff;background:linear-gradient(170deg,color-mix(in srgb,var(--m) 45%,var(--d)),var(--d) 70%);border:1px solid color-mix(in srgb,var(--l) 20%,transparent)}
+.demo b{margin-top:16px}.demo span{color:var(--l)}
+.eq{flex:1 0 64px;max-height:200px;display:flex;align-items:flex-end;gap:5px}.eq i{flex:1;border-radius:4px;background:linear-gradient(var(--a),var(--m))}
+.bar{height:6px;margin:12px 0;border-radius:6px;background:rgb(255 255 255/.18)}.bar i{display:block;width:40%;height:100%;border-radius:inherit;background:var(--a)}
+.ctl{display:flex;justify-content:center;align-items:center;gap:20px}.ctl svg{width:26px;fill:var(--l)}.ctl .play{width:48px;padding:12px;border-radius:50%;background:var(--a);fill:#111}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;padding:0;border:0;min-width:0}
+.chip{position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:60px;padding:8px 10px;border-radius:14px;background:rgb(196 181 240/.09);border:2px solid transparent;font-size:.75rem;cursor:pointer}
+.chip:has(:checked){border-color:var(--light)}.chip input{position:absolute;opacity:0}
+.dots{display:flex}.dots i{width:16px;height:16px;margin-right:-4px;border-radius:50%;border:1px solid rgb(255 255 255/.35)}
+.plain{justify-content:flex-end}.plain .text{padding-top:calc(env(safe-area-inset-top) + 72px)}
+.steps{display:grid;gap:8px;margin:20px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;align-items:center;padding:14px 12px;border-radius:14px;background:rgb(196 181 240/.09)}
+.steps li::before{content:counter(s);grid-row:span 2;font:italic 400 36px/1 Playfair,Georgia,serif;color:var(--light)}
+.steps span,.faq p{color:var(--muted)}
+.faq{margin-top:20px}
+details{border-top:1px solid rgb(196 181 240/.2)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;font-weight:400;line-height:1;color:var(--light)}details[open] summary::after{content:"−"}
+details p{padding:0 32px 18px 0}
+#questions .text{flex:1 0 auto}
+footer{padding:0 var(--pad) calc(env(safe-area-inset-bottom) + var(--pad))}
+.cols{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:16px;border-top:1px solid rgb(196 181 240/.3)}
+.cols a{justify-self:end;display:flex;align-items:center;min-height:44px;color:inherit}
 /* računalo: naslov lijevo, slika desno */
 @media(min-width:800px){
 :root{--pad:6vw}
@@ -48,26 +88,58 @@ a:focus-visible{outline:3px solid var(--light);outline-offset:3px;border-radius:
 section{flex-direction:row-reverse;align-items:center;min-height:max(100vh,560px)}
 .pic{flex:1;align-self:stretch}
 #top .pic img{-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent);mask-image:radial-gradient(closest-side,#000 45%,transparent)}
-#app .pic{margin:0 var(--pad) 0 24px}
-#app .pic img{inset:auto 0 0;margin:auto;width:min(420px,100%);height:min(78vh,560px)}
+.shot .pic{margin:0 var(--pad) 0 24px}
+.shot .pic img{inset:auto 0 0;margin:auto;width:min(420px,100%);height:min(78vh,560px)}
 .text{width:min(50vw,640px);padding:80px 0 40px var(--pad)}
 h1,h2{font-size:clamp(40px,5.4vw,84px)}
 .info,.cta,.note{max-width:420px}
+.demo{flex:1;align-self:center;max-width:460px;height:min(70vh,480px);margin:0 var(--pad) 0 auto}
+#themes .text,.plain .text{flex:none}
+#themes .text{padding-right:24px}
+.chips,.steps,.faq{max-width:520px}
+.plain{flex-direction:column;align-items:stretch;justify-content:center}
+.plain .text{width:auto;padding:104px var(--pad) 48px}
+#menu{inset:76px 6vw auto auto}
+@media(min-width:1000px){.plain .text{display:grid;grid-template-columns:1fr 1fr;column-gap:6vw;align-content:center}.plain .text>*{grid-column:1}.plain .steps,.plain .faq{grid-column:2;grid-row:1/6;align-self:center;max-width:none;margin:0}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <main>
 <section id="top">
-<div class="top"><span class="brand">Ceki Studio</span><a class="ico" href="#app" aria-label="See the app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
-<div class="pic"><img src="img/wave.webp?v=11" alt="The Nightwave logo, a glowing sound wave"></div>
+<div class="top"><span class="brand">Ceki Studio</span><button class="ico" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
+<div class="pic"><img src="img/wave.webp?v=12" alt="The Nightwave logo, a glowing sound wave"></div>
 <div class="text"><p class="eyebrow">Meet Nightwave</p><h1>Your music, <em>without the noise</em></h1><p class="sub">The Spotify player I built.</p>
 <dl class="info"><div><dt class="label">Lyrics</dt><dd>Live</dd></div><div><dt class="label">Stats</dt><dd>Yours</dd></div><div><dt class="label">Visuals</dt><dd>On beat</dd></div></dl>
 <a class="cta" href="https://nightwave.cekistudio.com">Open Nightwave</a><p class="note">Opens in your browser. Needs Spotify Premium.</p></div></section>
-<section id="app">
-<div class="top"><span class="brand">Ceki Studio</span><a class="ico" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a></div>
-<div class="pic"><img loading="lazy" src="img/app.webp?v=11" alt="Nightwave playing a song, with the current lyric line lit up"></div>
+<section id="lyrics" class="shot">
+<div class="top"><span class="brand">Ceki Studio</span><button class="ico" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
+<div class="pic"><img loading="lazy" src="img/app.webp?v=12" alt="Nightwave playing a song, with the current lyric line lit up"></div>
 <div class="text"><p class="eyebrow">Now playing</p><h2>Every word, <em>right on time</em></h2><p class="sub">Lyrics follow the song, line by line.</p>
 <dl class="info"><div><dt class="label">Runs in</dt><dd>Browser</dd></div><div><dt class="label">Screen</dt><dd>Any size</dd></div><div><dt class="label">Log in</dt><dd>Spotify</dd></div></dl>
 <a class="cta" href="https://nightwave.cekistudio.com">Open Nightwave</a><p class="note">Nothing to install.</p></div></section>
+<section id="stats" class="shot">
+<div class="top"><span class="brand">Ceki Studio</span><button class="ico" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
+<div class="pic"><img loading="lazy" src="img/stats.webp?v=12" alt="Nightwave stats: listening time, songs played and a bar for each day of the week"></div>
+<div class="text"><p class="eyebrow">Your week</p><h2>See what you <em>really play</em></h2><p class="sub">Spotify and SoundCloud, counted together.</p>
+<dl class="info"><div><dt class="label">Counts</dt><dd>Daily</dd></div><div><dt class="label">Saved on</dt><dd>Device</dd></div><div><dt class="label">Recap</dt><dd>Monthly</dd></div></dl>
+<a class="cta" href="https://nightwave.cekistudio.com">Open Nightwave</a><p class="note">Example numbers.</p></div></section>
+<section id="themes">
+<div class="top"><span class="brand">Ceki Studio</span><button class="ico" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
+<div class="demo" aria-hidden="true"><div class="eq"><i style="height:22%"></i><i style="height:40%"></i><i style="height:30%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:86%"></i><i style="height:58%"></i><i style="height:100%"></i><i style="height:70%"></i><i style="height:44%"></i><i style="height:78%"></i><i style="height:52%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:34%"></i><i style="height:56%"></i><i style="height:38%"></i><i style="height:24%"></i></div><b>Night Drive</b><span>Low Tide</span><div class="bar"><i></i></div><div class="ctl"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM18 6v12l-8.5-6z"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6v12l8.5-6z"/></svg></div></div>
+<div class="text"><p class="eyebrow">Tap a theme</p><h2>Pick a color, <em>change the mood</em></h2><p class="sub">Or choose one color and get the rest.</p>
+<fieldset class="chips"><legend class="hid">Theme</legend><label class="chip"><input type="radio" name="t" id="t0" checked><span class="dots" aria-hidden="true"><i style="background:#361968"></i><i style="background:#896ede"></i><i style="background:#c4b5f0"></i><i style="background:#4fd8ff"></i></span>Nightwave</label><label class="chip"><input type="radio" name="t" id="t1"><span class="dots" aria-hidden="true"><i style="background:#18181c"></i><i style="background:#723bfa"></i><i style="background:#c4aefd"></i><i style="background:#b9f500"></i></span>Gaming</label><label class="chip"><input type="radio" name="t" id="t2"><span class="dots" aria-hidden="true"><i style="background:#430107"></i><i style="background:#b3122a"></i><i style="background:#ffefef"></i><i style="background:#fecd00"></i></span>Streetwear</label><label class="chip"><input type="radio" name="t" id="t3"><span class="dots" aria-hidden="true"><i style="background:#06324f"></i><i style="background:#0e7bc1"></i><i style="background:#cfe6f5"></i><i style="background:#c8ff3d"></i></span>Sport</label><label class="chip"><input type="radio" name="t" id="t4"><span class="dots" aria-hidden="true"><i style="background:#4a0820"></i><i style="background:#bc164d"></i><i style="background:#ffd0df"></i><i style="background:#ffe164"></i></span>Sweet</label><label class="chip"><input type="radio" name="t" id="t5"><span class="dots" aria-hidden="true"><i style="background:#603e1e"></i><i style="background:#f1d9a8"></i><i style="background:#f1d9a8"></i><i style="background:#ffc34d"></i></span>Still Waters</label></fieldset>
+<a class="cta" href="https://nightwave.cekistudio.com">Open Nightwave</a><p class="note">Themes are in Nightwave settings.</p></div></section>
+<section id="start" class="plain">
+<div class="top"><span class="brand">Ceki Studio</span><button class="ico" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
+<div class="text"><p class="eyebrow">How to start</p><h2>Playing in <em>three steps</em></h2>
+<ol class="steps"><li><b>Open Nightwave</b><span>It runs in your browser.</span></li><li><b>Log in with Spotify</b><span>You need a Premium account.</span></li><li><b>Press play</b><span>Your playlists are already there.</span></li></ol>
+<a class="cta" href="https://nightwave.cekistudio.com">Open Nightwave</a><p class="note">Add it to your home screen to use it like an app.</p></div></section>
+<section id="questions" class="plain">
+<div class="top"><span class="brand">Ceki Studio</span><button class="ico" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
+<div class="text"><p class="eyebrow">Questions</p><h2>Good to <em>know first</em></h2>
+<div class="faq"><details name="q"><summary>Do I need Spotify Premium?</summary><p>Yes. Spotify only lets other players play full songs on Premium accounts.</p></details><details name="q"><summary>Does it work with SoundCloud?</summary><p>Yes. Turn on SoundCloud links in settings, then paste a link in search.</p></details><details name="q"><summary>Where are my stats kept?</summary><p>In your browser, on the device you listen on. They start counting when you start using Nightwave.</p></details><details name="q"><summary>Is this made by Spotify?</summary><p>No. Nightwave is my own project and is not connected to Spotify.</p></details></div></div>
+<footer><p>I build my own apps. The first one is Nightwave.</p><div class="cols label"><span>Croatia</span><span>2026</span><a href="#top">Back to top</a></div></footer></section>
 </main>
+<nav id="menu" popover aria-label="Menu"><p class="brand">Ceki Studio</p><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l3-7 4 14 3-9 2 2h3"/></svg>Nightwave</a><a href="#lyrics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h9M5 17h11"/></svg>Lyrics</a><a href="#stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-7M12 19V5M19 19v-10"/></svg>Stats</a><a href="#themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16zM12 4a8 8 0 0 1 0 16"/></svg>Themes</a><a href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>How to start</a><a href="#questions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 3 3v2M12 18v.01"/></svg>Questions</a></nav>
+<script>menu.onclick=e=>{if(e.target.closest("a"))menu.hidePopover()}</script>
 </body></html>
