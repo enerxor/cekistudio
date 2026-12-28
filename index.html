@@ -3,12 +3,12 @@
 <title>Ceki Studio | Home of Nightwave</title>
 <meta name="description" content="Ceki Studio is where I put the apps I build. Right now that's Nightwave, a Spotify player for your browser.">
 <link rel="canonical" href="https://cekistudio.com/">
-<meta property="og:title" content="Ceki Studio"><meta property="og:description" content="The apps I build. Right now that's Nightwave."><meta property="og:type" content="website"><meta property="og:url" content="https://cekistudio.com/"><meta property="og:image" content="https://cekistudio.com/og.jpg?v=15"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Ceki Studio"><meta property="og:description" content="The apps I build. Right now that's Nightwave."><meta property="og:type" content="website"><meta property="og:url" content="https://cekistudio.com/"><meta property="og:image" content="https://cekistudio.com/og.jpg?v=16"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#190d2e">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="playfair.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Ceki Studio","url":"https://cekistudio.com/"}</script>
-<script>{const d=document.documentElement;d.classList.add("js");let t;try{t=localStorage.tema}catch{}d.dataset.t=/^[0-5]$/.test(t)?t:0;document.head.insertAdjacentHTML("beforeend",`<link rel="preload" as="image" href="img/val${d.dataset.t}.webp?v=15">`)}</script>
+<script>{const d=document.documentElement;let t,m;try{t=localStorage.tema;m=localStorage.pokret}catch{}d.classList.toggle("move",m?m=="1":!matchMedia("(prefers-reduced-motion:reduce)").matches);d.dataset.t=/^[0-5]$/.test(t)?t:0;document.head.insertAdjacentHTML("beforeend",`<link rel="preload" as="image" href="img/val${d.dataset.t}.webp?v=16">`)}</script>
 <style>
 @font-face{font-family:Playfair;src:url(playfair.woff2) format('woff2');font-weight:400 900;font-display:swap}
 @font-face{font-family:Playfair;src:url(playfair-italic.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
@@ -32,7 +32,7 @@ section{position:relative;display:flex;flex-direction:column;min-height:100vh;mi
 .ico{display:grid;place-items:center;width:44px;height:44px;color:var(--light)}
 .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pic{flex:1 0 240px;position:relative}
-.pic img,.val{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic img,.val,.val canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pic>img{-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .text{padding:16px var(--pad) calc(env(safe-area-inset-bottom) + var(--pad))}
 .eyebrow{letter-spacing:.12em;font-weight:600;color:var(--accent)}
@@ -85,7 +85,8 @@ footer{padding:0 var(--pad) calc(env(safe-area-inset-bottom) + var(--pad))}
 /* zaglavlje: tanka staklena traka, ostaje na vrhu */
 header{position:fixed;z-index:5;top:calc(env(safe-area-inset-top) + 8px);left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 6px 0 12px;border:1px solid color-mix(in srgb,var(--light) 16%,transparent);border-radius:999px;background:color-mix(in srgb,color-mix(in srgb,var(--dark) 45%,var(--bg)) 80%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .logo{display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none}.logo img{border-radius:8px}
-.links{display:none}
+.links{display:none}#motion{margin-left:auto}#motion .off,.move #motion .on{display:none}.move #motion .off{display:block}#motion .on{display:block}
+@media(min-width:800px){#motion{margin-left:8px}.links{margin-left:auto}}
 /* tekst pjesme i statistika: prikaz ekrana aplikacije */
 .shot .pic{margin:calc(env(safe-area-inset-top) + 76px) var(--pad) 0}
 .lyr{flex-basis:220px;padding:18px 20px 0;border-radius:28px 28px 0 0;overflow:hidden;background:linear-gradient(170deg,var(--panel),color-mix(in srgb,var(--panel) 75%,var(--bg)));-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
@@ -105,26 +106,35 @@ header{position:fixed;z-index:5;top:calc(env(safe-area-inset-top) + 8px);left:12
 .week b{font-size:.75rem}.week i{flex:none;height:calc((100% - 44px)*var(--h));width:100%;margin:4px 0;border-radius:8px;background:linear-gradient(color-mix(in srgb,var(--accent) 80%,#fff),var(--main));transform-origin:50% 100%}
 .week .label{letter-spacing:.04em}
 /* animacije: samo transform i opacity, rade dok je dio na ekranu (.on), pa skrol ostaje lagan */
-@media(prefers-reduced-motion:no-preference){
-.js .val img{clip-path:inset(0 100% 0 0)}.js .in .val img{clip-path:inset(0);transition:clip-path 1.6s cubic-bezier(.5,0,.2,1) .15s}
-.val{animation:float 7s ease-in-out infinite}.pic>img{animation:glow 7s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-12px) rotate(-1.2deg)}}@keyframes glow{50%{opacity:.72}}
-.js .text>*,.js .shot .pic,.js .demo{opacity:0;transform:translateY(22px)}
-.js .in .text>*,.js .in.shot .pic,.js .in .demo{opacity:1;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k,0)*70ms)}
+.move .val>*{clip-path:inset(0 100% 0 0)}.move .in .val>*{clip-path:inset(0);transition:clip-path 1.6s cubic-bezier(.5,0,.2,1) .15s}
+.pic>img{animation:glow 7s ease-in-out infinite}
+@keyframes glow{50%{opacity:.72}}
+.move .text>*,.move .shot .pic,.move .demo{opacity:0;transform:translateY(22px)}
+.move .in .text>*,.move .in.shot .pic,.move .in .demo{opacity:1;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k,0)*70ms)}
 .text>:nth-child(2){--k:1}.text>:nth-child(3){--k:2}.text>:nth-child(4){--k:3}.text>:nth-child(5){--k:4}.text>:nth-child(6){--k:5}
-.js .week i{transform:scaleY(0)}.js .in .week i{transform:none;transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--k,0)*70ms)}
+.move .week i{transform:scaleY(0)}.move .in .week i{transform:none;transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--k,0)*70ms)}
 .week :nth-child(2){--k:1}.week :nth-child(3){--k:2}.week :nth-child(4){--k:3}.week :nth-child(5){--k:4}.week :nth-child(6){--k:5}.week :nth-child(7){--k:6}
-.js .steps li{opacity:0;transform:translateX(-18px)}.js .in .steps li{opacity:1;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.25s + var(--k,0)*130ms)}
+.move .steps li{opacity:0;transform:translateX(-18px)}.move .in .steps li{opacity:1;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.25s + var(--k,0)*130ms)}
 .steps li:nth-child(1){--k:0}.steps li:nth-child(2){--k:1}.steps li:nth-child(3){--k:2}
 .eq i{transform-origin:50% 100%;animation:beat .9s ease-in-out infinite alternate}
 .eq i:nth-child(3n){animation-duration:.7s}.eq i:nth-child(3n+1){animation-duration:1.1s;animation-delay:-.4s}.eq i:nth-child(4n){animation-delay:-.8s}
 @keyframes beat{from{transform:scaleY(.45)}}
-.js section:not(.on) :is(.val,.pic>img,.eq i){animation-play-state:paused}
+.move section:not(.on) :is(.pic>img,.eq i){animation-play-state:paused}
 .cta{transition:transform .15s}
 #menu{transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),display .25s allow-discrete,overlay .25s allow-discrete;opacity:0;transform:translateY(-8px) scale(.97);transform-origin:100% 0}
 #menu:popover-open{opacity:1;transform:none}@starting-style{#menu:popover-open{opacity:0;transform:translateY(-8px) scale(.97)}}
 @supports(interpolate-size:allow-keywords){:root{interpolate-size:allow-keywords}details::details-content{height:0;overflow:clip;transition:height .3s,content-visibility .3s allow-discrete}details[open]::details-content{height:auto}}
-}
+/* kurziv u naslovu ispiše se slijeva nadesno, kao otpjevana riječ */
+.move em{clip-path:inset(-.2em 100% -.35em -.1em)}.move .in em{clip-path:inset(-.2em -.2em -.35em -.1em);transition:clip-path .9s cubic-bezier(.5,0,.2,1) .35s}
+/* player svira: traka ide, omot diše */
+.bar{overflow:hidden}.move .bar i{width:100%;transform-origin:0 50%;animation:play 48s linear infinite}@keyframes play{from{transform:scaleX(.12)}}
+.move .cover img[data-i=val]{animation:cover 2.4s ease-in-out infinite alternate}@keyframes cover{from{transform:scale(1.15,1)}to{transform:scale(1.15,1.4)}}
+.move .play{animation:pulse 1.8s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08)}}
+.move .roll p.on{text-shadow:0 0 24px rgb(255 255 255/.35)}
+/* odsjaj preko gumba */
+.cta{position:relative;overflow:hidden}.move .cta::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgb(255 255 255/.55) 50%,transparent 60%);transform:translateX(-100%);animation:sheen 5s ease-in-out 1.5s infinite}@keyframes sheen{35%,to{transform:translateX(100%)}}
+.move section:not(.on) :is(.bar i,.cover img,.play,.cta::after){animation-play-state:paused}
+html:not(.move) :is(*,::before,::after){animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
 /* računalo: naslov lijevo, slika desno */
 @media(min-width:800px){
 :root{--pad:6vw}
@@ -132,7 +142,7 @@ section{flex-direction:row-reverse;align-items:center;min-height:max(100vh,560px
 .pic{flex:1;align-self:stretch}
 header{left:6vw;right:6vw;top:16px}
 .links{display:flex;gap:4px}.links a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;color:var(--muted);text-decoration:none;transition:color .2s}.links a:hover,.links a[aria-current]{color:var(--text)}
-header .ico{display:none}
+header [popovertarget]{display:none}
 .shot .pic{flex:0 1 420px;align-self:center;height:min(66vh,440px);margin:60px var(--pad) 0 auto}
 #top .pic>img{-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent);mask-image:radial-gradient(closest-side,#000 45%,transparent)}
 .text{width:min(50vw,640px);padding:80px 0 40px var(--pad)}
@@ -181,19 +191,19 @@ h1,h2{font-size:min(5vw,11vh,6rem)}em{white-space:nowrap}
 .cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 22%,transparent)}.cta:active{transform:scale(.98)}
 .chip:hover,.info div:hover,.steps li:hover{background:color-mix(in srgb,var(--light) 16%,transparent)}summary:hover{color:var(--light)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html:not(.move){scroll-behavior:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
 </style></head><body>
-<header><a class="logo" href="#top"><img src="icon.png" width="28" height="28" alt=""><span class="brand">Ceki Studio</span></a><nav class="links" aria-label="Sections"><a href="#lyrics">Lyrics</a><a href="#stats">Stats</a><a href="#themes">Themes</a><a href="#start">How to start</a><a href="#questions">Questions</a></nav><button class="ico" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></header>
+<header><a class="logo" href="#top"><img src="icon.png" width="28" height="28" alt=""><span class="brand">Ceki Studio</span></a><nav class="links" aria-label="Sections"><a href="#lyrics">Lyrics</a><a href="#stats">Stats</a><a href="#themes">Themes</a><a href="#start">How to start</a><a href="#questions">Questions</a></nav><button class="ico" id="motion" aria-label="Animations"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button><button class="ico" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></header>
 <main>
 <section id="top">
-<div class="pic"><img data-i="bg" src="img/bg0.webp?v=15" alt=""><div class="val"><img data-i="val" src="img/val0.webp?v=15" alt="The Nightwave logo, a glowing sound wave"></div></div>
-<script>const slike=()=>document.querySelectorAll("[data-i]").forEach(e=>e.src=`img/${e.dataset.i}${document.documentElement.dataset.t}.webp?v=15`);if(document.documentElement.dataset.t!=0)slike()</script>
+<div class="pic"><img data-i="bg" src="img/bg0.webp?v=16" alt=""><div class="val"><img data-i="val" src="img/val0.webp?v=16" alt="The Nightwave logo, a glowing sound wave"></div></div>
+<script>const slike=()=>document.querySelectorAll("[data-i]").forEach(e=>e.src=`img/${e.dataset.i}${document.documentElement.dataset.t}.webp?v=16`);if(document.documentElement.dataset.t!=0)slike()</script>
 <div class="text"><p class="eyebrow">Meet Nightwave</p><h1>Your music, <em>without the noise</em></h1><p class="sub">The Spotify player I built.</p>
 <dl class="info"><div><dt class="label">Lyrics</dt><dd>Live</dd></div><div><dt class="label">Stats</dt><dd>Yours</dd></div><div><dt class="label">Visuals</dt><dd>On beat</dd></div></dl>
 <a class="cta" href="https://nightwave.cekistudio.com">Open Nightwave</a><p class="note">Opens in your browser. Needs Spotify Premium.</p></div></section>
 <section id="lyrics" class="shot">
-<div class="pic lyr" role="img" aria-label="Lyrics in Nightwave, the current line lit up word by word"><div class="album"><div class="cover"><img loading="lazy" data-i="bg" src="img/bg0.webp?v=15" alt=""><img loading="lazy" data-i="val" src="img/val0.webp?v=15" alt=""></div><div class="now"><b>Night Drive</b><span>Low Tide</span><div class="bar"><i></i></div><div class="ctl"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM18 6v12l-8.5-6z"/></svg><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6v12l8.5-6z"/></svg></div></div></div><div class="lh">Lyrics <span>Live</span></div><div class="win"><div class="roll"><p><span>City</span> <span>lights</span> <span>behind</span></p><p><span>Follow</span> <span>the</span> <span>sound</span></p><p><span>Every</span> <span>wave</span> <span>comes</span></p><p><span>back</span> <span>around</span> <span>again</span></p><p><span>Hold</span> <span>on</span> <span>to</span> <span>the</span> <span>night</span></p><p><span>Keep</span> <span>the</span> <span>volume</span> <span>low</span></p><p><span>Let</span> <span>the</span> <span>chorus</span> <span>stay</span></p><p><span>We</span> <span>were</span> <span>never</span> <span>lost</span></p><p><span>City</span> <span>lights</span> <span>behind</span></p><p><span>Follow</span> <span>the</span> <span>sound</span></p><p><span>Every</span> <span>wave</span> <span>comes</span></p><p><span>back</span> <span>around</span> <span>again</span></p><p><span>Hold</span> <span>on</span> <span>to</span> <span>the</span> <span>night</span></p><p><span>Keep</span> <span>the</span> <span>volume</span> <span>low</span></p><p><span>Let</span> <span>the</span> <span>chorus</span> <span>stay</span></p><p><span>We</span> <span>were</span> <span>never</span> <span>lost</span></p></div></div></div>
+<div class="pic lyr" role="img" aria-label="Lyrics in Nightwave, the current line lit up word by word"><div class="album"><div class="cover"><img loading="lazy" data-i="bg" src="img/bg0.webp?v=16" alt=""><img loading="lazy" data-i="val" src="img/val0.webp?v=16" alt=""></div><div class="now"><b>Night Drive</b><span>Low Tide</span><div class="bar"><i></i></div><div class="ctl"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM18 6v12l-8.5-6z"/></svg><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6v12l8.5-6z"/></svg></div></div></div><div class="lh">Lyrics <span>Live</span></div><div class="win"><div class="roll"><p><span>City</span> <span>lights</span> <span>behind</span></p><p><span>Follow</span> <span>the</span> <span>sound</span></p><p><span>Every</span> <span>wave</span> <span>comes</span></p><p><span>back</span> <span>around</span> <span>again</span></p><p><span>Hold</span> <span>on</span> <span>to</span> <span>the</span> <span>night</span></p><p><span>Keep</span> <span>the</span> <span>volume</span> <span>low</span></p><p><span>Let</span> <span>the</span> <span>chorus</span> <span>stay</span></p><p><span>We</span> <span>were</span> <span>never</span> <span>lost</span></p><p><span>City</span> <span>lights</span> <span>behind</span></p><p><span>Follow</span> <span>the</span> <span>sound</span></p><p><span>Every</span> <span>wave</span> <span>comes</span></p><p><span>back</span> <span>around</span> <span>again</span></p><p><span>Hold</span> <span>on</span> <span>to</span> <span>the</span> <span>night</span></p><p><span>Keep</span> <span>the</span> <span>volume</span> <span>low</span></p><p><span>Let</span> <span>the</span> <span>chorus</span> <span>stay</span></p><p><span>We</span> <span>were</span> <span>never</span> <span>lost</span></p></div></div></div>
 <div class="text"><p class="eyebrow">Now playing</p><h2>Every word, <em>right on time</em></h2><p class="sub">Lyrics follow the song, line by line.</p>
 <dl class="info"><div><dt class="label">Runs in</dt><dd>Browser</dd></div><div><dt class="label">Screen</dt><dd>Any size</dd></div><div><dt class="label">Log in</dt><dd>Spotify</dd></div></dl>
 <a class="cta" href="https://nightwave.cekistudio.com">Open Nightwave</a><p class="note">Nothing to install.</p></div></section>
@@ -222,20 +232,40 @@ menu.onclick=e=>{if(e.target.closest("a"))menu.hidePopover()}
 const root=document.documentElement,chips=document.querySelectorAll(".chip input"),boja=()=>document.querySelector("meta[name=theme-color]").content=getComputedStyle(root).getPropertyValue("--bg")
 if(root.dataset.t!=0){slike();boja()}
 chips.forEach((c,i)=>{c.checked=i==root.dataset.t;c.onchange=async()=>{try{localStorage.tema=i}catch{}
-await Promise.all(["bg","val"].map(n=>{const im=new Image;im.src=`img/${n}${i}.webp?v=15`;return im.decode().catch(()=>{})}))
-if(!c.checked)return;const set=()=>{root.dataset.t=i;slike();boja()};document.startViewTransition&&!calm?document.startViewTransition(set):set()}})
-const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,secs=document.querySelectorAll("section"),lines=document.querySelectorAll(".roll p"),roll=document.querySelector(".roll")
+await Promise.all(["bg","val"].map(n=>{const im=new Image;im.src=`img/${n}${i}.webp?v=16`;return im.decode().catch(()=>{})}))
+if(!c.checked)return;const set=()=>{root.dataset.t=i;slike();boja();return novaSlika()};document.startViewTransition&&!calm()?document.startViewTransition(set):set()}})
+const calm=()=>!root.classList.contains("move"),secs=document.querySelectorAll("section"),lines=document.querySelectorAll(".roll p"),roll=document.querySelector(".roll")
 /* popis je dvaput u stranici: s 11. stiha skoči na isti takav 3., pa se vrti bez prekida */
 const show=(i,w)=>{roll.style.setProperty("--i",i);lines.forEach((p,j)=>{p.classList.toggle("on",j==i);[...p.children].forEach((s,k)=>s.classList.toggle("sung",j==i&&k<w))})}
 let i=2,w=2;show(i,w)
-setInterval(()=>{if(calm||document.hidden||!lyrics.classList.contains("on"))return;if(w<lines[i].children.length)w++;else{if(i==10){roll.classList.add("jump");show(i=2,w);roll.offsetHeight;roll.classList.remove("jump")}i++;w=1}show(i,w)},430)
+setInterval(()=>{if(calm()||document.hidden||!lyrics.classList.contains("on"))return;if(w<lines[i].children.length)w++;else{if(i==10){roll.classList.add("jump");show(i=2,w);roll.offsetHeight;roll.classList.remove("jump")}i++;w=1}show(i,w)},430)
 const count=b=>{const n=+b.dataset.n,t0=performance.now(),f=v=>n==533?`${v/60|0} h ${v%60} min`:v,step=t=>{const x=Math.min(1,(t-t0)/1100);b.textContent=f(Math.round(n*(1-(1-x)**3)));if(x<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-const io=new IntersectionObserver(es=>es.forEach(({target:s,isIntersecting:v,intersectionRatio:r})=>{s.classList.toggle("on",v)
-if(r>.2&&!s.classList.contains("in")){s.classList.add("in");if(!calm)s.querySelectorAll("[data-n]").forEach(count)}
+const io=new IntersectionObserver(es=>es.forEach(({target:s,isIntersecting:v,intersectionRatio:r})=>{s.classList.toggle("on",v);if(!v)s.classList.remove("in") /* vrati se kad opet dođeš */
+if(r>.2&&!s.classList.contains("in")){s.classList.add("in");if(!calm())s.querySelectorAll("[data-n]").forEach(count)}
 if(r>.5)document.querySelectorAll(".links a").forEach(a=>a.hash=="#"+s.id?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))}),{threshold:[0,.21,.51]})
 secs.forEach(s=>io.observe(s))
 if(matchMedia("(min-width:1000px)").matches)document.querySelector("details").open=true
 /* miš: val se lagano nagne prema pokazivaču */
-if(!calm&&matchMedia("(hover:hover) and (min-width:1000px)").matches){const v=document.querySelector(".val");v.style.transition="translate .6s ease-out";document.getElementById("top").onpointermove=e=>v.style.translate=`${(e.clientX/innerWidth-.5)*28}px ${(e.clientY/innerHeight-.5)*20}px`}
+if(matchMedia("(hover:hover) and (min-width:1000px)").matches){const v=document.querySelector(".val");v.style.transition="translate .6s ease-out";document.getElementById("top").onpointermove=e=>{if(!calm())v.style.translate=`${(e.clientX/innerWidth-.5)*28}px ${(e.clientY/innerHeight-.5)*20}px`}}
+/* živi val: logo se u WebGL-u valja kao zvuk i preko njega putuje odsjaj; bez WebGL-a ostaje obična slika */
+let novaSlika=()=>{};
+{const img=document.querySelector(".val img"),c=document.createElement("canvas"),gl=c.getContext("webgl",{alpha:true,antialias:false});c.setAttribute("aria-hidden","true");c.width=c.height=1100
+if(gl){const sh=(t,x)=>{const o=gl.createShader(t);gl.shaderSource(o,x);gl.compileShader(o);return o},p=gl.createProgram()
+gl.attachShader(p,sh(gl.VERTEX_SHADER,"attribute vec2 a;varying vec2 u;void main(){u=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0,1);}"))
+gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 u;uniform sampler2D s;uniform float t;void main(){
+float e=smoothstep(.13,.34,u.x)*smoothstep(.87,.66,u.x),b=.7+.3*sin(t*1.7);
+float y=e*b*(.030*sin(u.x*11.-t*2.4)+.012*sin(u.x*23.-t*3.9))+.006*sin(t*.9);
+vec4 k=texture2D(s,vec2(u.x,(u.y-.5)*(1.-.10*e*sin(t*1.2+u.x*5.))+.5+y));
+float g=mod(t*.22,1.6)-.3,h=exp(-pow((u.x+u.y*.25-g-.12)*14.,2.));gl_FragColor=k+vec4(vec3(h*.35*k.a),0.);}`))
+gl.linkProgram(p);if(gl.getProgramParameter(p,gl.LINK_STATUS)){gl.viewport(0,0,c.width,c.height);gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const l=gl.getAttribLocation(p,"a");gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0)
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v)
+const T=gl.getUniformLocation(p,"t"),crtaj=ms=>{gl.uniform1f(T,ms/1000%3600);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+let sad=0,zad=0
+novaSlika=()=>img.decode().then(()=>{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);crtaj(sad)}).catch(()=>{})
+novaSlika().then(()=>{img.after(c);img.style.opacity=0
+c.addEventListener("webglcontextlost",()=>{c.remove();img.style.opacity=""})
+const petlja=n=>{if(!calm()&&document.getElementById("top").classList.contains("on")){sad+=Math.min(n-zad,50);crtaj(sad)}zad=n;requestAnimationFrame(petlja)};requestAnimationFrame(petlja)})}}}
+motion.onclick=()=>{const m=root.classList.toggle("move");try{localStorage.pokret=m?1:0}catch{}motion.setAttribute("aria-pressed",m)}
+motion.setAttribute("aria-pressed",!calm())
 </script>
 </body></html>
