@@ -20,21 +20,13 @@ function pack(list, w, h) {
   }
   return a;
 }
-function letters(lines) {
-  const cv = document.createElement('canvas'), g = cv.getContext('2d', { willReadFrequently: true });
-  for (let size = 34; size > 8; size--) {
-    g.font = `800 ${size}px Unbounded`;
-    const W = Math.ceil(Math.max(...lines.map(l => g.measureText(l).width))) + 2, lh = Math.round(size * .84), H = lh * lines.length + 2;
-    cv.width = W; cv.height = H; g.font = `800 ${size}px Unbounded`; g.textBaseline = 'alphabetic';
-    lines.forEach((l, i) => g.fillText(l, 1, lh * (i + 1) - Math.round(size * .06)));
-    const d = g.getImageData(0, 0, W, H).data, cells = [];
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 120) cells.push([x, y]);
-    if (cells.length * 2 > N - 60) continue;
-    const xs = cells.map(c => c[0]), ys = cells.map(c => c[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), out = [];
-    for (const [x, y] of cells) for (let z = 0; z < 2; z++) out.push({ x: x - (x0 + x1) / 2, y: (y0 + y1) / 2 - y, z: -z, c: z ? '#5a45c9' : '#2c1f78' });
-    out.sort(() => rnd() - .5);
-    return pack(out, x1 - x0 + 1, y1 - y0 + 1);
+function cube() {                                       // hollow 17x17x17 cube, about 1500 blocks
+  const out = [], m = 8;
+  for (let x = -m; x <= m; x++) for (let y = -m; y <= m; y++) for (let z = -m; z <= m; z++) {
+    if (Math.max(Math.abs(x), Math.abs(y), Math.abs(z)) < m) continue;
+    const k = rnd(); out.push({ x, y, z, c: k < .05 ? '#ffffff' : k < .13 ? '#33248a' : k < .5 ? '#ff5a3c' : '#ee4128' });
   }
+  return pack(out.sort(() => rnd() - .5), 26, 27);
 }
 function wave() {
   const out = [];
@@ -80,7 +72,6 @@ function vinyl() {
 }
 
 async function start() {
-  await Promise.race([document.fonts.load('800 40px Unbounded', 'CEKI'), new Promise(r => setTimeout(r, 2500))]);
   root.classList.add('live');
   const canvas = document.querySelector('canvas');
   const gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -97,12 +88,12 @@ async function start() {
     gl.setPixelRatio(Math.min(devicePixelRatio, w < 700 ? 1.75 : 2)); gl.setSize(w, h, false);
     cam.aspect = w / h; cam.updateProjectionMatrix();
     vh = 2 * Math.tan(14 * Math.PI / 180) * 100; vw = vh * cam.aspect;
-    if (t !== tall) { tall = t; seed = 11; shapes = [letters(t ? ['CE', 'KI'] : ['CEKI']), wave(), island(), vinyl()]; }
+    if (t !== tall) { tall = t; seed = 11; shapes = [cube(), wave(), island(), vinyl()]; }
     const fit = (s, fw, fh) => Math.min(vw * fw / s.w, vh * fh / s.h);
     // where each shape sits: scale, x, y, tilt x, turn y
     poses = t
-      ? [[fit(shapes[0], .84, .46), 0, vh * .13, -.12, -.3], [vw * 1.55 / 56, 0, vh * .1, .5, -.35], [fit(shapes[2], .9, .5), 0, vh * .12, .42, .6], [fit(shapes[3], 1.12, .6), 0, vh * .15, -.75, .25]]
-      : [[fit(shapes[0], .8, .52), 0, vh * .09, -.1, -.22], [vw * 1.12 / 56, vw * .04, vh * .17, .36, -.22], [fit(shapes[2], .5, .7), vw * .2, -vh * .05, .4, .6], [fit(shapes[3], .52, .86), vw * .2, vh * .01, -.62, .3]];
+      ? [[fit(shapes[0], .84, .5), vw * .03, vh * .17, .5, .7], [vw * 1.55 / 56, 0, vh * .1, .5, -.35], [fit(shapes[2], .9, .5), 0, vh * .12, .42, .6], [fit(shapes[3], 1.12, .6), 0, vh * .15, -.75, .25]]
+      : [[fit(shapes[0], .5, .8), vw * .2, vh * .06, .48, .7], [vw * 1.12 / 56, vw * .04, vh * .17, .36, -.22], [fit(shapes[2], .5, .7), vw * .2, -vh * .05, .4, .6], [fit(shapes[3], .52, .86), vw * .2, vh * .01, -.62, .3]];
   }
   size(); addEventListener('resize', size);
 
@@ -126,6 +117,7 @@ async function start() {
     const m = clamp((f - .2) / .6); m < .5 ? bg.copy(bgs[i]).lerp(mids[i], m * 2) : bg.copy(mids[i]).lerp(bgs[i + 1], m * 2 - 1); fg.copy(fgs[i]).lerp(fgs[i + 1], f > .5 ? 1 : 0);
     root.style.setProperty('--bg', bg.getStyle()); root.style.setProperty('--fg', fg.getStyle());
     texts.forEach((x, n) => { const v = clamp(1 - (shown - n) * 3.2); if (x._v !== v) { x._v = v; x.style.opacity = v; } });
+    root.style.setProperty('--logo', clamp((shown - .3) * 4));
     const islandness = clamp(1 - Math.abs(shown - 2) * 1.4);
     group.scale.setScalar(mix(pa[0], pb[0], e)); group.position.set(mix(pa[1], pb[1], e), mix(pa[2], pb[2], e) + Math.sin(T * .8) * islandness * .5, 0);
     const near = clamp(1 - (now - touchAt - 1.5) / 2);
@@ -135,16 +127,19 @@ async function start() {
     const flat = clamp(1 - Math.abs(shown - 1) * 1.6) > .3;
     nrm.set(0, flat ? 1 : 0, flat ? 0 : 1).transformDirection(group.matrixWorld); org.setFromMatrixPosition(group.matrixWorld); plane.setFromNormalAndCoplanarPoint(nrm, org);
     if (now - touchAt < 3) { ray.setFromCamera(ptr, cam); if (ray.ray.intersectPlane(plane, hit)) group.worldToLocal(hit); }
-    else flat ? hit.set(Math.sin(T * .5) * 14, 0, Math.cos(T * .37) * 8) : hit.set(Math.sin(T * .6) * 16, Math.sin(T * .9) * 8, 0);
+    else flat ? hit.set(Math.sin(T * .5) * 14, 0, Math.cos(T * .37) * 8) : hit.set(Math.sin(T * .6) * 9, Math.sin(T * .9) * 7, 0);
     soft.lerp(hit, 1 - Math.exp(-dt * 6));
 
     const intro = still ? 1 : clamp((now - born) / 1.8);
     for (let k = 0; k < N; k++) {
       const q = k * 3, t = ease(clamp(f * 1.55 - delay[k] * .55)), arc = Math.sin(t * Math.PI), inn = ease(clamp(intro * 1.7 - delay[k] * .7));
       let x = mix(A.p[q], B.p[q], t), y = mix(A.p[q + 1], B.p[q + 1], t), z = mix(A.p[q + 2], B.p[q + 2], t);
-      let s = mix(A.s[k], B.s[k], t), glow = 0, rz = mix(A.r[k], B.r[k], t);
+      let s = mix(A.s[k], B.s[k], t), glow = 0, ry = 0, rz = mix(A.r[k], B.r[k], t);
       const w0 = i === 0 ? 1 - t : 0, w1 = i === 0 ? t : i === 1 ? 1 - t : 0, w3 = i === 2 ? t : 0;
-      if (w0 > 0) { const d = Math.hypot(x - soft.x, y - soft.y), b = Math.exp(-d * d / 16); z += w0 * (b * 5 + Math.sin(x * .22 + T * 1.5) * .35); glow += w0 * b * .5; }
+      if (w0 > 0) {                                      // layers twist against each other, blocks near the pointer pop out
+        const an = Math.sin(T * .55 + A.p[q + 1] * .13) * .62 * w0, ca = Math.cos(an), sa = Math.sin(an), nx = x * ca - z * sa; z = x * sa + z * ca; x = nx;
+        const d = Math.hypot(x - soft.x, y - soft.y), b = Math.exp(-d * d / 14) * w0, l = 1 + b * .32; x *= l; y *= l; z *= l; ry = -an; glow += b * .3;
+      }
       if (w1 > 0) {
         const d = Math.hypot(x - soft.x, z - soft.z), h = Math.sin(x * .24 + T * 1.3) * 1.5 + Math.sin(z * .36 - T * 1.05 + x * .08) * 1.3 + Math.sin(d * .75 - T * 5) * 3 * Math.exp(-d * .16);
         y += w1 * h; glow += w1 * clamp(h * .13, -.12, .6);
@@ -157,7 +152,7 @@ async function start() {
       }
       const far = arc * 16 + (1 - inn) * 34;
       o.position.set(x + fly[q] * far, y + fly[q + 1] * far, z + fly[q + 2] * far * 1.3);
-      o.quaternion.setFromEuler(eu.set(fly[q] * arc * 6 + (1 - inn) * 5 * fly[q], fly[q + 1] * arc * 6 + (1 - inn) * 4, rz));
+      o.quaternion.setFromEuler(eu.set(fly[q] * arc * 6 + (1 - inn) * 5 * fly[q], fly[q + 1] * arc * 6 + (1 - inn) * 4 + ry, rz));
       o.scale.setScalar(Math.max(.0001, s * inn)); o.updateMatrix(); mesh.setMatrixAt(k, o.matrix);
       col.setRGB(mix(A.c[q], B.c[q], t), mix(A.c[q + 1], B.c[q + 1], t), mix(A.c[q + 2], B.c[q + 2], t));
       if (glow > 0) { col.r += (1 - col.r) * glow; col.g += (1 - col.g) * glow; col.b += (1 - col.b) * glow; } else if (glow) col.multiplyScalar(1 + glow * 3);
