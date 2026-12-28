@@ -144,14 +144,15 @@ $("#copy").onclick=async()=>{const a=$(".adresa"),c=$("#copy");try{await navigat
 const dij=$$(".dio");let vrh=[],kraj=[],dno=0,stoj=0
 const mjeri=()=>{const h=innerHeight;dno=root.scrollHeight-h;dij.forEach((d,k)=>{const s=secs[k].offsetHeight,v=Math.min(0,h-s);secs[k].style.setProperty("--gore",v+"px");vrh[k]=Math.min(d.offsetTop,dno);kraj[k]=Math.min(vrh[k]+d.offsetHeight-s-v,dno)})}
 const gdje=()=>{const y=Math.max(0,Math.min(scrollY,dno));let k=0;while(k<6&&y>=vrh[k+1])k++;stoj=k<6?Math.min(1,(y-vrh[k])/Math.max(1,kraj[k]-vrh[k])):0;return k==6||y<=kraj[k]?k:k+(y-kraj[k])/(vrh[k+1]-kraj[k])}
-/* ako staneš između dva dijela, stranica sama dovrši put u smjeru u kojem si išao.
+/* ako staneš kad je idući dio već skoro cijeli na ekranu, stranica nakon kratke stanke polako dovrši put; inače te ne dira.
    CSS scroll-snap ovdje ne valja: kratak potez prstom vraća na početak dijela. */
-let prosli=0,smjer=1,dodir=false,cekaj
-const dovrsi=()=>{if(dodir)return;const v=gdje(),k=Math.floor(v);if(v!=k)scrollTo({top:smjer>0?Math.ceil(vrh[k+1]):Math.floor(kraj[k]),behavior:"smooth"})}
-const zavrsio="onscrollend"in window
-for(const[e,d]of[["touchstart",true],["touchend",false],["touchcancel",false]])addEventListener(e,()=>{dodir=d;if(!d&&!zavrsio){clearTimeout(cekaj);cekaj=setTimeout(dovrsi,160)}},{passive:true})
-addEventListener("scroll",()=>{if(scrollY!=prosli)smjer=scrollY>prosli?1:-1;prosli=scrollY;if(!zavrsio){clearTimeout(cekaj);cekaj=setTimeout(dovrsi,160)}},{passive:true})
-if(zavrsio)addEventListener("scrollend",dovrsi)
+let prosli=0,smjer=1,dodir=false,cekaj,put=0
+const stani=()=>{clearTimeout(cekaj);cancelAnimationFrame(put);put=0},uskoro=()=>{clearTimeout(cekaj);cekaj=setTimeout(dovrsi,400)}
+const dovrsi=()=>{if(dodir||put)return;const v=gdje(),k=Math.floor(v);if((smjer>0?v-k:k+1-v)<.65||v==k)return
+const od=scrollY,razlika=(smjer>0?Math.ceil(vrh[k+1]):Math.floor(kraj[k]))-od,t0=performance.now(),korak=n=>{const x=Math.min(1,Math.max(0,(n-t0)/900));scrollTo({top:od+razlika*x*x*(3-2*x),behavior:"instant"});put=x<1?requestAnimationFrame(korak):0};put=requestAnimationFrame(korak)}
+for(const e of["wheel","keydown","pointerdown"])addEventListener(e,stani,{passive:true})
+for(const[e,d]of[["touchstart",true],["touchend",false],["touchcancel",false]])addEventListener(e,()=>{dodir=d;d?stani():uskoro()},{passive:true})
+addEventListener("scroll",()=>{if(put)return;if(scrollY!=prosli)smjer=scrollY>prosli?1:-1;prosli=scrollY;uskoro()},{passive:true})
 let prije=-1;const oznaci=v=>{const n=Math.round(v);if(n==prije)return;prije=n;$(".broj b").textContent=dva(n);links.forEach(a=>a.hash=="#"+dij[n].id?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))}
 mjeri();new ResizeObserver(mjeri).observe(document.body);addEventListener("resize",mjeri)
 const PAL=$$(".chip").map(c=>{const b=[...c.querySelectorAll("i")].map(x=>x.style.backgroundColor);return{dark:b[0],main:b[1],light:b[2],accent:b[3]}})
