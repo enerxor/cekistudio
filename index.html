@@ -3,12 +3,12 @@
 <title>Ceki Studio | Home of Nightwave</title>
 <meta name="description" content="Ceki Studio is where I put the apps I build. Right now that's Nightwave, a Spotify player for your browser.">
 <link rel="canonical" href="https://cekistudio.com/">
-<meta property="og:title" content="Ceki Studio"><meta property="og:description" content="The apps I build. Right now that's Nightwave."><meta property="og:type" content="website"><meta property="og:url" content="https://cekistudio.com/"><meta property="og:image" content="https://cekistudio.com/og.jpg?v=17"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Ceki Studio"><meta property="og:description" content="The apps I build. Right now that's Nightwave."><meta property="og:type" content="website"><meta property="og:url" content="https://cekistudio.com/"><meta property="og:image" content="https://cekistudio.com/og.jpg?v=18"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#190d2e">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="playfair.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Ceki Studio","url":"https://cekistudio.com/"}</script>
-<script>{const d=document.documentElement;d.classList.add("move");let t;try{t=localStorage.tema}catch{}d.dataset.t=/^[0-5]$/.test(t)?t:0;document.head.insertAdjacentHTML("beforeend",`<link rel="preload" as="image" href="img/val${d.dataset.t}.webp?v=17">`)}</script>
+<script>{const d=document.documentElement;d.classList.add("move");let t;try{t=localStorage.tema}catch{}d.dataset.t=/^[0-5]$/.test(t)?t:0;document.head.insertAdjacentHTML("beforeend",`<link rel="preload" as="image" href="img/val${d.dataset.t}.webp?v=18">`)}</script>
 <style>
 @font-face{font-family:Playfair;src:url(playfair.woff2) format('woff2');font-weight:400 900;font-display:swap}
 @font-face{font-family:Playfair;src:url(playfair-italic.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
@@ -72,6 +72,10 @@ button:focus-visible,summary:focus-visible,.chip:has(:focus-visible){outline:3px
 .steps li::before{content:counter(s);grid-row:span 2;font:italic 400 36px/1 Playfair,Georgia,serif;color:var(--light)}
 .steps span,.faq p{color:var(--muted)}
 .faq{margin-top:20px}
+.mail{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding:10px 8px 10px 14px;border-radius:18px;background:color-mix(in srgb,var(--light) 9%,transparent)}
+.mail .label{display:block}.mail a{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.mail button{flex:none;min-width:76px;min-height:44px;padding:0 10px;border:0;border-radius:999px;background:color-mix(in srgb,var(--light) 16%,transparent);color:inherit;font:600 1rem/1 Inter,sans-serif;cursor:pointer}
+#contact .text{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
 details{border-top:1px solid color-mix(in srgb,var(--light) 20%,transparent)}
 summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;font-weight:600;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -175,6 +179,9 @@ h1,h2{font-size:min(5vw,11vh,6rem)}em{white-space:nowrap}
 .nums{grid-template-columns:1.6fr 1fr 1fr 1fr}.nums div{padding:.875rem 1rem}.week{gap:1.25rem}.week i{border-radius:.75rem}
 .nums b{white-space:nowrap}
 .demo{padding:2rem;border-radius:1.75rem}.demo b{font-size:1.5rem}.eq{max-height:none;gap:.6rem}.eq i{border-radius:.4rem}.ctl .play{width:3.75rem;padding:1rem}
+#contact .text{flex:none;margin:auto 0;display:grid;grid-template-columns:auto minmax(0,30rem);grid-template-rows:auto auto 1fr;justify-content:space-between;column-gap:6vw;align-items:start}
+#contact .text>:is(.eyebrow,h2,.sub){grid-column:1}#contact h2{font-size:min(9vw,20vh,11rem);line-height:.95}#contact .mail{grid-column:2;grid-row:1/3;align-self:end;margin:0;padding:1.25rem 1.25rem 1.25rem 1.75rem}.mail a{font-size:1.5rem}
+#contact .text>div:last-of-type,#contact .cta,#contact .note{grid-column:2}#contact .cta,#contact .note{width:100%;max-width:none}
 /* koraci u tri stupca, pitanja u dva */
 .plain .text{width:auto;padding:7rem var(--pad) 3rem}
 #start .steps{grid-template-columns:repeat(3,1fr);gap:1rem;max-width:none;margin:2.5rem 0 1.5rem}
@@ -189,16 +196,16 @@ h1,h2{font-size:min(5vw,11vh,6rem)}em{white-space:nowrap}
 }
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
 </style></head><body>
-<header><a class="logo" href="#top"><img src="icon.png" width="28" height="28" alt=""><span class="brand">Ceki Studio</span></a><nav class="links" aria-label="Sections"><a href="#lyrics">Lyrics</a><a href="#stats">Stats</a><a href="#themes">Themes</a><a href="#start">How to start</a><a href="#questions">Questions</a></nav><button class="ico" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></header>
+<header><a class="logo" href="#top"><img src="icon.png" width="28" height="28" alt=""><span class="brand">Ceki Studio</span></a><nav class="links" aria-label="Sections"><a href="#lyrics">Lyrics</a><a href="#stats">Stats</a><a href="#themes">Themes</a><a href="#start">How to start</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav><button class="ico" popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></header>
 <main>
 <section id="top">
-<div class="pic"><img data-i="bg" src="img/bg0.webp?v=17" alt=""><div class="val"><img data-i="val" src="img/val0.webp?v=17" alt="The Nightwave logo, a glowing sound wave"></div></div>
-<script>const slike=()=>document.querySelectorAll("[data-i]").forEach(e=>e.src=`img/${e.dataset.i}${document.documentElement.dataset.t}.webp?v=17`);if(document.documentElement.dataset.t!=0)slike()</script>
+<div class="pic"><img data-i="bg" src="img/bg0.webp?v=18" alt=""><div class="val"><img data-i="val" src="img/val0.webp?v=18" alt="The Nightwave logo, a glowing sound wave"></div></div>
+<script>const slike=()=>document.querySelectorAll("[data-i]").forEach(e=>e.src=`img/${e.dataset.i}${document.documentElement.dataset.t}.webp?v=18`);if(document.documentElement.dataset.t!=0)slike()</script>
 <div class="text"><p class="eyebrow">Meet Nightwave</p><h1>Your music, <em>without the noise</em></h1><p class="sub">The Spotify player I built.</p>
 <dl class="info"><div><dt class="label">Lyrics</dt><dd>Live</dd></div><div><dt class="label">Stats</dt><dd>Yours</dd></div><div><dt class="label">Visuals</dt><dd>On beat</dd></div></dl>
 <a class="cta" href="https://nightwave.cekistudio.com">Open Nightwave</a><p class="note">Opens in your browser. Needs Spotify Premium.</p></div></section>
 <section id="lyrics" class="shot">
-<div class="pic lyr" role="img" aria-label="Lyrics in Nightwave, the current line lit up word by word"><div class="album"><div class="cover"><img loading="lazy" data-i="bg" src="img/bg0.webp?v=17" alt=""><img loading="lazy" data-i="val" src="img/val0.webp?v=17" alt=""></div><div class="now"><b>Night Drive</b><span>Low Tide</span><div class="bar"><i></i></div><div class="ctl"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM18 6v12l-8.5-6z"/></svg><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6v12l8.5-6z"/></svg></div></div></div><div class="lh">Lyrics <span>Live</span></div><div class="win"><div class="roll"><p><span>City</span> <span>lights</span> <span>behind</span></p><p><span>Follow</span> <span>the</span> <span>sound</span></p><p><span>Every</span> <span>wave</span> <span>comes</span></p><p><span>back</span> <span>around</span> <span>again</span></p><p><span>Hold</span> <span>on</span> <span>to</span> <span>the</span> <span>night</span></p><p><span>Keep</span> <span>the</span> <span>volume</span> <span>low</span></p><p><span>Let</span> <span>the</span> <span>chorus</span> <span>stay</span></p><p><span>We</span> <span>were</span> <span>never</span> <span>lost</span></p><p><span>City</span> <span>lights</span> <span>behind</span></p><p><span>Follow</span> <span>the</span> <span>sound</span></p><p><span>Every</span> <span>wave</span> <span>comes</span></p><p><span>back</span> <span>around</span> <span>again</span></p><p><span>Hold</span> <span>on</span> <span>to</span> <span>the</span> <span>night</span></p><p><span>Keep</span> <span>the</span> <span>volume</span> <span>low</span></p><p><span>Let</span> <span>the</span> <span>chorus</span> <span>stay</span></p><p><span>We</span> <span>were</span> <span>never</span> <span>lost</span></p></div></div></div>
+<div class="pic lyr" role="img" aria-label="Lyrics in Nightwave, the current line lit up word by word"><div class="album"><div class="cover"><img loading="lazy" data-i="bg" src="img/bg0.webp?v=18" alt=""><img loading="lazy" data-i="val" src="img/val0.webp?v=18" alt=""></div><div class="now"><b>Night Drive</b><span>Low Tide</span><div class="bar"><i></i></div><div class="ctl"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM18 6v12l-8.5-6z"/></svg><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 6v12l8.5-6z"/></svg></div></div></div><div class="lh">Lyrics <span>Live</span></div><div class="win"><div class="roll"><p><span>City</span> <span>lights</span> <span>behind</span></p><p><span>Follow</span> <span>the</span> <span>sound</span></p><p><span>Every</span> <span>wave</span> <span>comes</span></p><p><span>back</span> <span>around</span> <span>again</span></p><p><span>Hold</span> <span>on</span> <span>to</span> <span>the</span> <span>night</span></p><p><span>Keep</span> <span>the</span> <span>volume</span> <span>low</span></p><p><span>Let</span> <span>the</span> <span>chorus</span> <span>stay</span></p><p><span>We</span> <span>were</span> <span>never</span> <span>lost</span></p><p><span>City</span> <span>lights</span> <span>behind</span></p><p><span>Follow</span> <span>the</span> <span>sound</span></p><p><span>Every</span> <span>wave</span> <span>comes</span></p><p><span>back</span> <span>around</span> <span>again</span></p><p><span>Hold</span> <span>on</span> <span>to</span> <span>the</span> <span>night</span></p><p><span>Keep</span> <span>the</span> <span>volume</span> <span>low</span></p><p><span>Let</span> <span>the</span> <span>chorus</span> <span>stay</span></p><p><span>We</span> <span>were</span> <span>never</span> <span>lost</span></p></div></div></div>
 <div class="text"><p class="eyebrow">Now playing</p><h2>Every word, <em>right on time</em></h2><p class="sub">Lyrics follow the song, line by line.</p>
 <dl class="info"><div><dt class="label">Runs in</dt><dd>Browser</dd></div><div><dt class="label">Screen</dt><dd>Any size</dd></div><div><dt class="label">Log in</dt><dd>Spotify</dd></div></dl>
 <a class="cta" href="https://nightwave.cekistudio.com">Open Nightwave</a><p class="note">Nothing to install.</p></div></section>
@@ -219,15 +226,20 @@ h1,h2{font-size:min(5vw,11vh,6rem)}em{white-space:nowrap}
 <section id="questions" class="plain">
 <div class="text"><p class="eyebrow">Questions</p><h2>Good to <em>know first</em></h2>
 <div class="faq"><details name="q"><summary>Do I need Spotify Premium?</summary><p>Yes. Spotify only lets other players play full songs on Premium accounts.</p></details><details name="q"><summary>Does it work with SoundCloud?</summary><p>Yes. Turn on SoundCloud links in settings, then paste a link in search.</p></details><details name="q"><summary>Where are my stats kept?</summary><p>In your browser, on the device you listen on. They start counting when you start using Nightwave.</p></details><details name="q"><summary>Is this made by Spotify?</summary><p>No. Nightwave is my own project and is not connected to Spotify.</p></details></div></div>
+</section>
+<section id="contact" class="plain">
+<div class="text"><p class="eyebrow">Contact</p><h2>Say <em>hello</em></h2><p class="sub">Ideas, bugs or questions about Nightwave.</p>
+<div class="mail"><div><span class="label">Email</span><a href="mailto:hello@cekistudio.com">hello@cekistudio.com</a></div><button type="button" id="copy">Copy</button></div>
+<a class="cta" href="mailto:hello@cekistudio.com">Send an email</a><p class="note">Write in English or Croatian.</p></div>
 <footer><p>I build my own apps. The first one is Nightwave.</p><div class="cols label"><span>Croatia</span><span>2026</span><a href="#top">Back to top</a></div></footer></section>
 </main>
-<nav id="menu" popover aria-label="Menu"><p class="brand">Ceki Studio</p><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l3-7 4 14 3-9 2 2h3"/></svg>Nightwave</a><a href="#lyrics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h9M5 17h11"/></svg>Lyrics</a><a href="#stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-7M12 19V5M19 19v-10"/></svg>Stats</a><a href="#themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16zM12 4a8 8 0 0 1 0 16"/></svg>Themes</a><a href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>How to start</a><a href="#questions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 3 3v2M12 18v.01"/></svg>Questions</a></nav>
+<nav id="menu" popover aria-label="Menu"><p class="brand">Ceki Studio</p><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l3-7 4 14 3-9 2 2h3"/></svg>Nightwave</a><a href="#lyrics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h9M5 17h11"/></svg>Lyrics</a><a href="#stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-7M12 19V5M19 19v-10"/></svg>Stats</a><a href="#themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16zM12 4a8 8 0 0 1 0 16"/></svg>Themes</a><a href="#start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>How to start</a><a href="#questions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 3 3v2M12 18v.01"/></svg>Questions</a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>Contact</a></nav>
 <script>
 menu.onclick=e=>{if(e.target.closest("a"))menu.hidePopover()}
 const root=document.documentElement,chips=document.querySelectorAll(".chip input"),boja=()=>document.querySelector("meta[name=theme-color]").content=getComputedStyle(root).getPropertyValue("--bg")
 if(root.dataset.t!=0){slike();boja()}
 chips.forEach((c,i)=>{c.checked=i==root.dataset.t;c.onchange=async()=>{try{localStorage.tema=i}catch{}
-await Promise.all(["bg","val"].map(n=>{const im=new Image;im.src=`img/${n}${i}.webp?v=17`;return im.decode().catch(()=>{})}))
+await Promise.all(["bg","val"].map(n=>{const im=new Image;im.src=`img/${n}${i}.webp?v=18`;return im.decode().catch(()=>{})}))
 if(!c.checked)return;const set=()=>{root.dataset.t=i;slike();boja();return document.querySelector(".val img").decode().catch(()=>{})};document.startViewTransition?document.startViewTransition(set):set()}})
 const secs=document.querySelectorAll("section"),lines=document.querySelectorAll(".roll p"),roll=document.querySelector(".roll")
 /* popis je dvaput u stranici: s 11. stiha skoči na isti takav 3., pa se vrti bez prekida */
@@ -240,5 +252,7 @@ if(r>.2&&!s.classList.contains("in")){s.classList.add("in");s.querySelectorAll("
 if(r>.5)document.querySelectorAll(".links a").forEach(a=>a.hash=="#"+s.id?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))}),{threshold:[0,.21,.51]})
 secs.forEach(s=>io.observe(s))
 if(matchMedia("(min-width:1000px)").matches)document.querySelector("details").open=true
+/* "Copied" na sekundu; bez dozvole za međuspremnik označi adresu */
+copy.onclick=async()=>{const a=document.querySelector(".mail a");try{await navigator.clipboard.writeText(a.textContent);copy.textContent="Copied"}catch{getSelection().selectAllChildren(a);copy.textContent="Selected"}setTimeout(()=>copy.textContent="Copy",1200)}
 </script>
 </body></html>
