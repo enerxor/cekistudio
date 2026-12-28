@@ -1,75 +1,82 @@
-// Prašina u pozadini (WebGL) i slušalice kao niz fotografskih slika (2D). Slike radi izvor/slusalice.py.
-const { sin, min, max, round, floor, exp, PI } = Math
-const mix = (a, b, t) => a + (b - a) * t
+// Pozadinska prašina i slušalice u jednom WebGL platnu. Slušalice su niz unaprijed izrađenih slika (izvor/slusalice.py),
+// sve su učitane u grafičku karticu prije nego zatrebaju, pa se dok skrolaš ništa ne slaže i ne dekodira.
+const { sin, cos, min, max, abs, round, floor, exp, sqrt, PI } = Math
+const mix = (a, b, t) => a + (b - a) * t, dva = n => String(n).padStart(2, '0')
 
-export function prasina(c, mob) {
-  const g = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!g) return null
-  const p = g.createProgram(), sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); g.attachShader(p, o) }
-  sh(g.VERTEX_SHADER, `attribute vec3 a;attribute vec2 q;uniform float t,vis,glas,om,f,mx,my;varying float o,z,k;void main(){vec3 p=a;p.x=mod(p.x+t*(.05+q.y*.08)+6.5,13.)-6.5;p.y+=sin(t*.25+q.y*40.)*.25;float d=8.5-p.z;p.xy-=vec2(mx,-my)*(.12+.03*p.z);
-  float dz=abs(d-8.5);z=smoothstep(1.5,6.,dz);gl_Position=vec4(p.x*f/om,p.y*f,0.,d);gl_PointSize=min((.012+q.x*.05)*(1.+z*2.2)*(.85+glas*.35)*vis/d*2.1,vis*.05);o=.95/(1.+z*5.);k=q.y;}`)
-  sh(g.FRAGMENT_SHADER, `precision mediump float;varying float o,z,k;uniform vec3 bm,ba,bl;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;float a=mix(exp(-d*d*4.),smoothstep(1.,.86,d)*.55,z);vec3 c=k<.5?bl:k<.82?bm*1.5:ba;gl_FragColor=vec4(c*a*o,0.);}`)
-  g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return null
-  g.useProgram(p); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE)
-  const N = mob ? 1500 : 3500, d = new Float32Array(N * 5), R = Math.random
+/* Kadrovi po dijelovima 00 do 06. x, y: pomak od sredine ekrana (dio širine i visine); X, Y: isto, ali u mjeri slike m
+   (visina ekrana na računalu, širina na mobitelu); s: veličina u m; f: sličica (slušalica 0-36, kutijica 0-15); r: nagib u stupnjevima. */
+const V = { x: 0, y: 0, X: 0, Y: 0, s: .6, f: 20, r: 0 }
+// poza s početka: kutijica otvorena i nagnuta dolje, slušalice lebde iznad; u = veličina, x i y = mjesto
+const poza = (u, x, y) => ({ l: { x, y, X: -125 * u, Y: -345 * u, s: 549 * u, r: -29 }, d: { x, y, X: 69 * u, Y: -168 * u, s: 549 * u, r: 31 }, k: { x, y, Y: 194 * u, s: 933 * u, f: 0, r: -16 } })
+const slozi = (p, z, k) => Object.fromEntries(['l', 'd', 'k'].map(n => [n, [p[n], ...k[n], z[n]]]))
+const RACUNALO = slozi(poza(.00074, .075, .14), poza(.00036, 0, -.175), {
+  l: [{ x: .29, y: .03, s: 1.2, f: 4, r: -10 }, { x: .45, y: -1.1, s: .9 }, { x: .13, y: -.02, s: .8, f: 36, r: -12 }, { x: .25, y: .04, s: 1.15, f: 0, r: 12 }, { x: .7, y: -.9, s: .7, f: 12 }],
+  d: [{ x: .75, y: -.7, s: .8, f: 30, r: 60 }, { x: .8, y: .9, s: .8 }, { x: .32, y: .06, s: .8, f: 20, r: 18 }, { x: .8, y: .9, s: .8 }, { x: .8, y: .9, s: .6 }],
+  k: [{ x: .14, y: 1.15, s: .95, f: 2, r: -30 }, { x: .2, y: 0, s: 1.15, f: 15, r: -4 }, { x: .2, y: -1.2, s: 1, f: 15, r: 20 }, { y: -1.3, f: 15 }, { y: -1.2, s: .4, f: 4 }]
+})
+const MOBITEL = slozi(poza(.00104, 0, .04), poza(.0007, 0, -.2), {
+  l: [{ x: .14, y: -.27, s: 1, f: 4, r: -10 }, { x: -1, y: -.5, s: 1 }, { x: -.2, y: -.22, s: .78, f: 36, r: -10 }, { x: .16, y: -.27, s: .95, f: 0, r: 12 }, { x: 1, y: -.7, s: .7, f: 12 }],
+  d: [{ x: 1.1, y: -.6, s: .9, f: 30, r: 50 }, { x: 1.1, y: .2, s: .8 }, { x: .2, y: -.2, s: .78, f: 20, r: 16 }, { x: 1.1, y: 0, s: .8 }, { x: 1.1, y: -.7, s: .6 }],
+  k: [{ x: -1.1, y: .3, s: 1, f: 2, r: -30 }, { y: -.21, s: 1.1, f: 15, r: -4 }, { x: 1.2, y: -.3, s: 1, f: 15 }, { y: -1, f: 15 }, { y: -1, s: .6, f: 4 }]
+})
+
+export function scena(c, mob) {
+  const g = c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' }); if (!g) return null
+  const prog = (v, f) => { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); g.attachShader(p, o) } g.linkProgram(p); const L = {}; for (let i = 0; i < g.getProgramParameter(p, g.ACTIVE_UNIFORMS); i++) { const n = g.getActiveUniform(p, i).name; L[n] = g.getUniformLocation(p, n) } return [p, L] }
+  // ---- prašina
+  const [pp, A] = prog(`attribute vec3 a;attribute vec2 q;uniform float t,vis,glas,om,f,mx,my;varying float o,z,k;void main(){vec3 p=a;p.x=mod(p.x+t*(.05+q.y*.08)+6.5,13.)-6.5;p.y+=sin(t*.25+q.y*40.)*.25;float d=8.5-p.z;p.xy-=vec2(mx,-my)*(.12+.03*p.z);
+  float dz=abs(d-8.5);z=smoothstep(1.5,6.,dz);gl_Position=vec4(p.x*f/om,p.y*f,0.,d);gl_PointSize=min((.012+q.x*.05)*(1.+z*2.2)*(.85+glas*.35)*vis/d*2.1,vis*.05);o=.95/(1.+z*5.);k=q.y;}`, `precision mediump float;varying float o,z,k;uniform vec3 bm,ba,bl;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;float a=mix(exp(-d*d*4.),smoothstep(1.,.86,d)*.55,z);vec3 c=k<.5?bl:k<.82?bm*1.5:ba;gl_FragColor=vec4(c*a*o,0.);}`)
+  const N = mob ? 1300 : 2600, d = new Float32Array(N * 5), R = Math.random, vp = g.createVertexArray()
   for (let i = 0; i < N; i++) d.set([(R() - .5) * 13, (R() - .5) * 8, -7 + R() * 11, R() ** 5, R()], i * 5)
-  g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, d, g.STATIC_DRAW)
-  for (const [n, k, o] of [['a', 3, 0], ['q', 2, 12]]) { const l = g.getAttribLocation(p, n); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, k, g.FLOAT, false, 20, o) }
-  const u = n => g.getUniformLocation(p, n), L = Object.fromEntries(['t', 'vis', 'glas', 'om', 'f', 'mx', 'my', 'bm', 'ba', 'bl'].map(n => [n, u(n)])), dpr = min(devicePixelRatio, 1.5)
-  return {
-    velicina() { c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr; g.viewport(0, 0, c.width, c.height); g.uniform1f(L.om, c.width / c.height); g.uniform1f(L.f, 3.73); g.uniform1f(L.vis, c.height * 1.03) },
-    boje(b) { for (const [n, k] of [['bm', 'main'], ['ba', 'accent'], ['bl', 'light']]) g.uniform3fv(L[n], b[k].match(/\d+/g).slice(0, 3).map(v => (v / 255) ** 2.2)) },
-    crtaj(t, glas, mx, my) { g.uniform1f(L.t, t); g.uniform1f(L.glas, glas); g.uniform1f(L.mx, mx); g.uniform1f(L.my, my); g.drawArrays(g.POINTS, 0, N) }
-  }
-}
+  g.bindVertexArray(vp); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, d, g.STATIC_DRAW)
+  for (const [n, k, o] of [['a', 3, 0], ['q', 2, 12]]) { const l = g.getAttribLocation(pp, n); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, k, g.FLOAT, false, 20, o) }
+  // ---- slušalice: svaka slika ima tri siva polja jedno do drugog, osnovu, prozirnost i rubno svjetlo koje se boji temom
+  const [ps, B] = prog(`#version 300 es
+  uniform vec4 m;uniform vec2 c;out vec2 u;void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1);u=q;q-=.5;gl_Position=vec4(c+vec2(m.x*q.x+m.y*q.y,m.z*q.x+m.w*q.y),0.,1.);}`, `#version 300 es
+  precision mediump float;in vec2 u;uniform sampler2D a,b,h;uniform float t,o;uniform vec3 bm,bl;out vec4 z;
+  vec3 p(sampler2D s){float x=clamp(u.x,.003,.997)/3.;return vec3(texture(s,vec2(x,u.y)).r,texture(s,vec2(x+1./3.,u.y)).r,texture(s,vec2(x+2./3.,u.y)).r);}
+  void main(){vec3 v=mix(mix(p(a),p(b),t),p(h),o);v.y=smoothstep(.02,.98,v.y);z=vec4(vec3(min(v.x,v.y))+mix(bm,bl,u.x)*v.z,v.y);}`), vs = g.createVertexArray()
+  const tex = {}, red = []
+  const ucitaj = async n => { try { const o = await createImageBitmap(await (await fetch(`p/${n}.webp`)).blob()); await new Promise(r => red.push([n, o, r])) } catch { } }
+  // najviše jedna slika po osvježenju ekrana ide na karticu
+  const posalji = () => { const e = red.shift(); if (!e) return; const [n, o, gotovo] = e; g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, tex[n] = g.createTexture()); g.pixelStorei(g.UNPACK_ALIGNMENT, 1); g.texImage2D(g.TEXTURE_2D, 0, g.R8, g.RED, g.UNSIGNED_BYTE, o); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); o.close(); gotovo() }
+  const vel = mob ? 'm' : 'v', spremno = Promise.all(['hc00', 'h20'].map(ucitaj))
+  spremno.then(async () => { const n = [...Array.from({ length: 16 }, (_, i) => vel + 'c' + dva(i)), ...Array.from({ length: 37 }, (_, i) => vel + dva(i))].sort((a, b) => parseInt(a.slice(-2)) % 4 - parseInt(b.slice(-2)) % 4); await Promise.all(Array.from({ length: 4 }, async () => { while (n.length) await ucitaj(n.shift()) })); for (const x of ['h04', 'hc15', 'h36', 'h00']) await ucitaj(x) })
+  const ime = (n, f) => (n == 'k' ? 'c' : '') + dva(f)
+  const nadji = (n, f) => { for (let i = 0; i < 37; i++) for (const j of [f - i, f + i]) if (tex[vel + ime(n, j)]) return tex[vel + ime(n, j)]; return tex[n == 'k' ? 'hc00' : 'h20'] }
 
-/* Kadrovi po dijelovima 00 do 06. x i y su udaljenost od sredine ekrana (dio širine i visine), s je veličina slike
-   prema visini (računalo) ili širini (mobitel), f je sličica okreta 0-40, r nagib u stupnjevima. */
-const V = { x: 0, y: 0, s: .6, f: 23, r: 0 }
-const RACUNALO = {
-  l: [{ x: -.1, y: .1, s: .76, r: -13 }, { x: .29, y: .05, s: 1.25, f: 11, r: -8 }, { x: .42, y: -1.1, s: .9, f: 30 }, { x: .13, y: .0, s: .86, f: 38, r: -10 }, { x: .24, y: .04, s: 1.25, f: 2, r: 12 }, { x: .7, y: -.9, s: .8, f: 20 }, { x: -.2, y: -.2, s: .5, r: -16 }],
-  d: [{ x: .1, y: .1, s: .76, r: 13 }, { x: .8, y: -.5, s: 1, f: 30, r: 40 }, { x: .8, y: .9, s: .8, f: 30 }, { x: .31, y: .05, s: .86, f: 23, r: 14 }, { x: .8, y: .9, s: .9, f: 10 }, { x: .8, y: .9, s: .8 }, { x: .2, y: -.2, s: .5, r: 16 }],
-  k: [{ y: 1.3 }, { x: .22, y: 1.3, s: 1 }, { x: .2, y: 0, s: .98, r: -4 }, { x: .2, y: -1.3, s: 1, r: 20 }, { y: -1.3 }, { y: -1.2, s: .5 }, { y: -.2, s: .5 }]
-}
-const MOBITEL = {
-  l: [{ x: -.17, y: .05, s: .98, r: -13 }, { x: .16, y: -.27, s: 1.05, f: 11, r: -8 }, { x: -.9, y: -.5, s: 1, f: 20 }, { x: -.2, y: -.22, s: .8, f: 38, r: -8 }, { x: .16, y: -.27, s: .95, f: 2, r: 12 }, { x: .9, y: -.7, s: .8, f: 12 }, { x: -.33, y: -.2, s: .44, r: -10 }],
-  d: [{ x: .17, y: .05, s: .98, r: 13 }, { x: 1, y: -.6, s: 1, f: 30, r: 40 }, { x: 1, y: .2, s: .8, f: 30 }, { x: .2, y: -.22, s: .8, f: 23, r: 14 }, { x: 1.1, y: 0, s: .8, f: 10 }, { x: 1, y: -.7, s: .8 }, { x: .33, y: -.2, s: .44, r: 10 }],
-  k: [{ x: .3, y: 1 }, { x: 1.1, y: -.2, s: .9 }, { x: 0, y: -.21, s: .9, r: -4 }, { x: -1.1, y: -.3, s: .9 }, { y: -1 }, { y: -1, s: .5 }, { y: -.2, s: .4 }]
-}
-const OSTRE = [23, 11, 38, 2]
-
-export function slusalice(c, mob) {
-  const g = c.getContext('2d'), put = mob ? 'm' : 'v', dva = n => String(n).padStart(2, '0')
-  let K = innerWidth > innerHeight ? RACUNALO : MOBITEL
-  const slike = {}, ucitaj = async n => { try { const [a, b] = await Promise.all([n, n + 'r'].map(async x => createImageBitmap(await (await fetch(`p/${x}.webp`)).blob()))); slike[n] = [a, b] } catch { } }
-  const spremno = ucitaj('h23')
-  spremno.then(async () => { await Promise.all([ucitaj('hcase'), ...Array.from({ length: 41 }, (_, i) => ucitaj(put + dva(i)))]); for (const i of OSTRE.slice(1)) await ucitaj('h' + dva(i)) })
-  const T = Object.fromEntries(['l', 'd', 'k'].map(n => [n, { c: document.createElement('canvas'), kljuc: '', v: { ...V, ...K[n][0] } }]))
-  let P, dpr = 1, W, H
-  // osnovna slika plus rubno svjetlo obojano temom; slaže se samo kad se promijeni sličica ili tema
-  const slozi = (n, o) => {
-    const f = max(0, min(40, round(o.v.f))); let ime = n == 'k' ? 'hcase' : OSTRE.includes(f) && slike['h' + dva(f)] ? 'h' + dva(f) : put + dva(f)
-    if (!slike[ime]) { if (o.kljuc || !(ime = n != 'k' && slike.h23 && 'h23')) return !!o.kljuc }
-    const kljuc = ime + P.main; if (o.kljuc == kljuc) return true
-    const [a, b] = slike[ime], q = o.c, x = q.getContext('2d'); q.width = a.width; q.height = a.height
-    const l = x.createLinearGradient(0, 0, q.width, 0); l.addColorStop(0, P.main); l.addColorStop(1, P.light)
-    x.drawImage(b, 0, 0, q.width, q.height); x.globalCompositeOperation = 'source-in'; x.fillStyle = l; x.fillRect(0, 0, q.width, q.height)
-    x.globalCompositeOperation = 'lighter'; x.drawImage(a, 0, 0); o.kljuc = kljuc; return true
-  }
-  return {
-    spremno, boje(b) { P = b },
-    velicina() { dpr = min(devicePixelRatio, 2); W = c.clientWidth; H = c.clientHeight; K = W > innerHeight ? RACUNALO : MOBITEL; c.width = W * dpr; c.height = H * dpr; g.imageSmoothingQuality = 'high' },
-    crtaj(t, dt, gdje, mx, my, uvod) {
-      const i = min(5, floor(gdje)), f = gdje - i, e = f * f * (3 - 2 * f), l = 1 - exp(-dt * 8), u = 1 - (1 - uvod) ** 4, vis = innerHeight, m = K == MOBITEL ? min(W, vis * .46) : vis
-      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height)
-      ;['k', 'd', 'l'].forEach((n, j) => {
-        const o = T[n], v = o.v; for (const k in V) v[k] += (mix(K[n][i][k] ?? V[k], K[n][i + 1][k] ?? V[k], e) - v[k]) * l
-        const s = v.s * m, faza = t * .9 + j * 2.1, x = W / 2 + v.x * W - mx * s * (.02 + j * .012), y = vis / 2 + v.y * vis - my * s * .02 + sin(faza) * s * .014 + (1 - u) * vis * .5
-        if (x + s < 0 || x - s > W || y + s < 0 || y - s > H || !slozi(n, o)) return
-        const smjer = n == 'd' ? -1 : 1, h = s * o.c.height / o.c.width
-        g.setTransform(dpr, 0, 0, dpr, x * dpr, y * dpr); g.rotate((v.r + sin(faza * .7) * 1.6 + (1 - u) * 25 * -smjer) * PI / 180); g.scale(smjer, 1); g.drawImage(o.c, -s / 2, -h / 2, s, h)
+  let K = RACUNALO, dpr = 1, sporo = 0, W, H, P
+  const T = {}
+  const api = {
+    spremno,
+    boje(b) { P = Object.fromEntries(['main', 'accent', 'light'].map(k => [k, b[k].match(/\d+/g).slice(0, 3).map(v => v / 255)])); g.useProgram(pp); for (const [n, k] of [['bm', 'main'], ['ba', 'accent'], ['bl', 'light']]) g.uniform3fv(A[n], P[k].map(v => v ** 2.2)); g.useProgram(ps); g.uniform3fv(B.bm, P.main); g.uniform3fv(B.bl, P.light) },
+    velicina(k = 1) {
+      W = c.clientWidth; H = c.clientHeight; K = W > innerHeight ? RACUNALO : MOBITEL; dpr = k * min(devicePixelRatio, 2, sqrt((mob ? 1.6e6 : 2.8e6) / W / H)); c.width = round(W * dpr); c.height = round(H * dpr); g.viewport(0, 0, c.width, c.height)
+      g.useProgram(pp); g.uniform1f(A.om, W / H); g.uniform1f(A.f, 3.73); g.uniform1f(A.vis, c.height * 1.03); g.useProgram(ps); g.uniform1i(B.a, 0); g.uniform1i(B.b, 1); g.uniform1i(B.h, 2)
+      for (const n of 'ldk') T[n] ??= { ...V, ...K[n][0], h: 0 }
+    },
+    crtaj(t, dt, gdje, mx, my, uvod, glas) {
+      posalji(); if (dt < .1) { sporo = max(0, sporo + (dt > .024 ? 1 : -1)); if (sporo > 60 && api.kv !== .6) { sporo = 0; api.velicina(api.kv = api.kv ? .6 : .8) } } // spor uređaj: manje piksela
+      g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.enable(g.BLEND)
+      g.useProgram(pp); g.bindVertexArray(vp); g.blendFunc(g.ONE, g.ONE); g.uniform1f(A.t, t); g.uniform1f(A.glas, glas); g.uniform1f(A.mx, mx); g.uniform1f(A.my, my); g.drawArrays(g.POINTS, 0, N)
+      if (!tex.h20 || !tex.hc00) return
+      g.useProgram(ps); g.bindVertexArray(vs); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA)
+      const i = min(5, floor(gdje)), q = gdje - i, e = q * q * (3 - 2 * q), l = 1 - exp(-dt * 9), u = 1 - (1 - uvod) ** 4, vis = innerHeight, m = K == MOBITEL ? min(W, vis * .46) : vis
+      ;['k', 'l', 'd'].forEach((n, j) => {
+        const v = T[n], a = K[n][i], b = K[n][i + 1]
+        for (const k in V) { const cilj = mix(a[k] ?? V[k], b[k] ?? V[k], e); v[k] += ((k == 'f' ? round(cilj) : cilj) - v[k]) * l } // sličica se uvijek smiri na cijelom broju, pa nema dvostruke slike
+        const s = v.s * m, faza = t * .9 + j * 2.1, x = W / 2 + v.x * W + v.X * m - mx * s * (.015 + j * .012), y = vis / 2 + v.y * vis + v.Y * m - my * s * .02 + sin(faza) * s * .012 + (1 - u) * vis * (n == 'k' ? .35 : -.25)
+        const f0 = floor(v.f + .001), f1 = min(f0 + 1, n == 'k' ? 15 : 36), fr = round(v.f), ostra = tex['h' + ime(n, fr)], blizu = abs(v.f - fr) < .06
+        v.h = max(0, min(1, v.h + (ostra && blizu ? dt * 4 : -dt * 12)))
+        if (x + s < 0 || x - s > W || y + s < 0 || y - s > H) return
+        const mr = n == 'd' ? -1 : 1, kt = (v.r + sin(faza * .7) * 1.4 + (1 - u) * 14 * -mr) * PI / 180, X = 2 * s / W, Y = 2 * s / H
+        g.uniform4f(B.m, cos(kt) * mr * X, -sin(kt) * X, -sin(kt) * mr * Y, -cos(kt) * Y); g.uniform2f(B.c, x / W * 2 - 1, 1 - y / H * 2)
+        g.uniform1f(B.t, blizu ? round(v.f - f0) : v.f - f0); g.uniform1f(B.o, ostra ? v.h : 0)
+        ;[nadji(n, f0), nadji(n, f1), ostra ?? tex.h20].forEach((x, k) => { g.activeTexture(g.TEXTURE0 + k); g.bindTexture(g.TEXTURE_2D, x) }); g.drawArrays(g.TRIANGLE_STRIP, 0, 4)
       })
     }
   }
+  return api
 }
 
 // ---------- zvuk: mala petlja složena u pregledniku; prašina diše s njom

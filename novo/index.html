@@ -3,7 +3,7 @@
 <title>Ceki Studio | Home of Nightwave</title>
 <meta name="description" content="Ceki Studio is where I put the apps I build. Right now that's Nightwave, a Spotify player for your browser.">
 <meta name="theme-color" content="#0b0514"><link rel="icon" href="../icon.png">
-<link rel="preload" href="p/h23.webp" as="fetch" crossorigin><link rel="modulepreload" href="scena.js?v=4">
+<link rel="preload" href="p/h20.webp" as="fetch" crossorigin><link rel="preload" href="p/hc00.webp" as="fetch" crossorigin><link rel="modulepreload" href="scena.js?v=5">
 <script>{let t;try{t=localStorage.tema}catch{}document.documentElement.dataset.t=/^[0-5]$/.test(t)?t:0}</script>
 <style>
 /* isti font kao u Nightwaveu na Windowsima; Pagella je njegov slobodni parnjak za ostale uređaje */
@@ -24,7 +24,7 @@ body{font:400 1rem/1.5 Inter,system-ui,sans-serif;color:var(--text);overflow-x:c
 /* slojevi: pozadina, naziv, 3D scena preko naziva, tekst */
 .nebo,.scena{position:fixed;inset:0;width:100%;height:100vh;height:100lvh}
 .nebo{z-index:-2;background:radial-gradient(60% 55% at 50% 60%,color-mix(in srgb,var(--main) 42%,var(--dark)),var(--dark) 38%,color-mix(in srgb,var(--bg) 75%,#000) 74%,color-mix(in srgb,var(--bg) 35%,#000))}
-.nebo::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:calc(var(--mrak,0)*.5)}
+.nebo i{position:absolute;inset:0;background:var(--bg);opacity:0;will-change:opacity}
 .scena{z-index:1;pointer-events:none}
 h1{position:absolute;z-index:0;left:0;right:0;top:calc(env(safe-area-inset-top) + 76px);text-align:center;font:400 37vw/.78 "Palatino Linotype",Pagella,Georgia,serif;letter-spacing:-.04em;color:var(--text)}
 h1>*{display:block}
@@ -42,6 +42,8 @@ small,.note{font-size:.75rem;line-height:1.4}
 .hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* rub ekrana */
 header{position:fixed;z-index:4;top:calc(env(safe-area-inset-top) + 8px);left:var(--pad);right:12px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:.875rem}
+/* tamni rub ispod zaglavlja, da se tekst koji prolazi ne miješa s logom */
+header::before{content:"";position:fixed;z-index:-1;inset:0 0 auto;height:calc(env(safe-area-inset-top) + 104px);background:linear-gradient(color-mix(in srgb,var(--bg) 60%,#000) 58%,transparent);opacity:0;transition:opacity .3s;pointer-events:none}header.dolje::before{opacity:1}
 header a.logo{display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap}.logo img{border-radius:8px}
 .broj{font-variant-numeric:tabular-nums}.broj i{font-style:normal;color:var(--muted)}
 .des{display:flex;justify-content:flex-end}
@@ -90,7 +92,7 @@ h1{top:max(5.5rem,10vh);font-size:min(22.4vw,56vh);line-height:.8}h1>*{display:i
 .popis{display:block;position:fixed;z-index:3;right:var(--pad);bottom:2.2rem;font-size:.875rem}.popis a{flex-direction:row-reverse;min-height:2rem;gap:.75rem;color:var(--muted);transition:color .2s,transform .2s}.popis a:hover,.popis a[aria-current]{color:var(--text);transform:translateX(-6px)}
 section{justify-content:center;padding:6.5rem var(--pad) 3rem;align-items:flex-start}
 h2{font-size:min(6.2vw,13vh)}h2 em{display:block}
-#top{justify-content:flex-end;padding-bottom:2.6rem}#top h2{font-size:min(4.4vw,8vh)}#top .cta{width:auto;min-width:17rem}.cta{min-height:3.6rem}
+#top{justify-content:flex-end;align-items:flex-start;text-align:left;padding-bottom:3.4rem}#top::before{background:radial-gradient(48% 62% at 12% 60%,color-mix(in srgb,var(--bg) 80%,#000) 10%,transparent)}#top h2{font-size:min(4.6vw,9vh);max-width:7.6em}#top .sub{max-width:22em}#top .cta{width:auto;min-width:17rem}.cta{min-height:3.6rem}
 .win{height:min(56vh,32rem);width:60vw}.roll{--r:min(8vw,14vh)}.roll p{font-size:min(6.6vw,11.5vh)}#lyrics h2{font-size:min(3.4vw,6vh)}#lyrics h2 em{display:inline}
 .golem{font-size:min(13vw,28vh)}dl{gap:3.5rem}dd{font-size:3rem}
 fieldset,ol,.faq{max-width:min(44vw,40rem)}li{grid-template-columns:4rem 1fr;padding:1.1rem 0}li b{font-size:2.2rem}li::before{font-size:3rem}
@@ -100,9 +102,9 @@ fieldset,ol,.faq{max-width:min(44vw,40rem)}li{grid-template-columns:4rem 1fr;pad
 @media(hover:hover){.cta:hover{transform:translateY(-3px)}.chip:hover{border-color:color-mix(in srgb,var(--light) 55%,transparent)}.adresa:hover{color:var(--accent)}summary:hover{color:var(--light)}}
 @media(max-height:560px) and (max-width:899px) and (orientation:landscape){h1{font-size:20vw;top:44px}h1>*{display:inline}#top h2{font-size:28px}#top .cta{width:auto;min-width:260px}section{padding-top:64px}}
 </style></head><body>
-<div class="nebo"></div>
+<div class="nebo"><i></i></div>
 <h1><span>Night</span><em>wave</em></h1>
-<canvas class="scena" id="prah" aria-hidden="true"></canvas><canvas class="scena" id="pods" aria-hidden="true"></canvas>
+<canvas class="scena" aria-hidden="true"></canvas>
 <header><a class="logo" href="#top"><img src="../icon.png" width="28" height="28" alt="">Ceki Studio</a><span class="broj" aria-hidden="true"><b>00</b> <i>/ 06</i></span><div class="des"><button id="zvuk" aria-pressed="false" aria-label="Sound"><span class="stup" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="zv">Sound <i style="font-style:normal">off</i></span></button><button popovertarget="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div></header>
 <nav class="popis" aria-label="Sections"><a href="#lyrics"><small>01</small>Lyrics</a><a href="#stats"><small>02</small>Stats</a><a href="#themes"><small>03</small>Themes</a><a href="#start"><small>04</small>Start</a><a href="#questions"><small>05</small>Questions</a><a href="#contact"><small>06</small>Contact</a></nav>
 <main>
@@ -117,7 +119,7 @@ fieldset,ol,.faq{max-width:min(44vw,40rem)}li{grid-template-columns:4rem 1fr;pad
 </main>
 <nav id="menu" popover aria-label="Menu"><a href="#lyrics"><small>01</small>Lyrics</a><a href="#stats"><small>02</small>Stats</a><a href="#themes"><small>03</small>Themes</a><a href="#start"><small>04</small>Start</a><a href="#questions"><small>05</small>Questions</a><a href="#contact"><small>06</small>Contact</a></nav>
 <script type="module">
-import{prasina,slusalice,zvuk}from"./scena.js?v=4"
+import{scena,zvuk}from"./scena.js?v=5"
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,mob=()=>innerWidth<900
 root.classList.add("js")
 const secs=$$("section"),links=$$("nav a"),lines=$$(".roll p"),roll=$(".roll"),dva=n=>String(n).padStart(2,"0")
@@ -130,22 +132,25 @@ let i=2,w=2;const stih=()=>{roll.style.setProperty("--i",i);lines.forEach((p,j)=
 setInterval(()=>{if(document.hidden||!$("#lyrics").classList.contains("in"))return;if(w<lines[i].children.length)w++;else{if(i==10){roll.classList.add("jump");i=2;stih();roll.offsetHeight;roll.classList.remove("jump")}i++;w=1}stih()},430)
 $("#copy").onclick=async()=>{const a=$(".adresa"),c=$("#copy");try{await navigator.clipboard.writeText(a.textContent);c.textContent="Copied"}catch{getSelection().selectAllChildren(a);c.textContent="Selected"}setTimeout(()=>c.textContent="Copy",1200)}
 /* mjesto na stranici kao broj od 0 do 6 */
-let vrh=[];const mjeri=()=>vrh=secs.map(s=>s.offsetTop),max=()=>root.scrollHeight-innerHeight
-const gdje=()=>{const y=Math.min(scrollY,max());let k=0;while(k<vrh.length-2&&y>=vrh[k+1])k++;return Math.min(6,k+Math.min(1,(y-vrh[k])/(Math.min(vrh[k+1],max())-vrh[k])))}
+/* mjere se čitaju samo kad se raspored promijeni, ne pri svakom osvježenju */
+let vrh=[],dno=0;const mjeri=()=>{vrh=secs.map(s=>s.offsetTop);dno=root.scrollHeight-innerHeight}
+const gdje=()=>{const y=Math.min(scrollY,dno);let k=0;while(k<vrh.length-2&&y>=vrh[k+1])k++;return Math.min(6,k+Math.min(1,(y-vrh[k])/(Math.min(vrh[k+1],dno)-vrh[k])))}
 let prije=-1;const oznaci=v=>{const n=Math.round(v);if(n==prije)return;prije=n;$(".broj b").textContent=dva(n);links.forEach(a=>a.hash=="#"+secs[n].id?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))}
-mjeri();new ResizeObserver(mjeri).observe(document.body)
+mjeri();new ResizeObserver(mjeri).observe(document.body);addEventListener("resize",mjeri)
 const PAL=$$(".chip").map(c=>{const b=[...c.querySelectorAll("i")].map(x=>x.style.backgroundColor);return{dark:b[0],main:b[1],light:b[2],accent:b[3]}})
-let sc=[],zv,svira=false
-const tema=t=>{root.dataset.t=t;sc.forEach(s=>s.boje(PAL[t]))}
+let zv,svira=false
+const sc=scena($(".scena"),mob()),mrak=$(".nebo i")
+const tema=t=>{root.dataset.t=t;sc?.boje(PAL[t])}
 $$(".chip input").forEach((c,n)=>{c.checked=n==root.dataset.t;c.onchange=()=>{try{localStorage.tema=n}catch{}tema(n)}})
-const pr=prasina($("#prah"),mob()),sl=slusalice($("#pods"),mob());sc=[pr,sl].filter(Boolean);tema(root.dataset.t)
-const velicina=()=>sc.forEach(s=>s.velicina());velicina()
-let sir=innerWidth;addEventListener("resize",()=>{if(innerWidth!=sir||!mob()){sir=innerWidth;velicina()}})
+tema(root.dataset.t)
+sc?.velicina()
+let sir=innerWidth;addEventListener("resize",()=>{if(innerWidth!=sir||!mob()){sir=innerWidth;sc?.velicina()}})
 let mx=0,my=0,cx=0,cy=0;if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1})
 $("#zvuk").onclick=()=>{zv??=zvuk();svira=!svira;svira?zv.pali():zv.gasi();$("#zvuk").setAttribute("aria-pressed",svira);$(".zv i").textContent=svira?"on":"off"}
-let zad=0,t=0,uvod=0,glas=0,ima=false;sl.spremno.then(()=>ima=true)
+let zad=0,t=0,uvod=0,glas=0,tama=-1,ima=false;sc?.spremno.then(()=>ima=true)
 const petlja=n=>{const dt=Math.min((n-zad)/1000,.25),v=gdje();zad=n;t+=dt;if(ima)uvod=Math.min(1,uvod+dt/1.6);oznaci(v);glas+=((svira?zv.razina()*6:0)-glas)*.3;cx+=(mx-cx)*Math.min(1,dt*4);cy+=(my-cy)*Math.min(1,dt*4)
-root.style.setProperty("--mrak",Math.min(1,v).toFixed(2));pr?.crtaj(t,glas,cx,cy);sl.crtaj(t,dt,v,cx,cy,uvod);requestAnimationFrame(petlja)}
+const m=Math.round(Math.min(1,v)*50)/100;if(m!=tama){mrak.style.opacity=tama=m;$("header").classList.toggle("dolje",m>.06)}
+sc?.crtaj(t,dt,v,cx,cy,uvod,glas);requestAnimationFrame(petlja)}
 requestAnimationFrame(n=>{zad=n;petlja(n)})
 </script>
 </body></html>
