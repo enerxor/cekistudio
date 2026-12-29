@@ -28,7 +28,7 @@ Ne koriste se više: `img/`, `playfair*.woff2`, `syne-lyrics.woff2` i sve u `nov
 
 Slojevi od dna prema gore: `.nebo` (pozadina), `.naziv` (veliki naslov), `canvas.scena`, `main` (tekst), zaglavlje. Slušalice zato prelaze preko naslova, a tekst preko slušalica.
 
-Dijelovi su `.dio` s oznakama `top`, `lyrics`, `stats`, `themes`, `start`, `questions`, `contact`, brojčano 00 do 06. Stilovi pojedinog dijela idu na `.s-ime`. Dodaš li ili makneš dio, promijeni i kadrove u `scena.js`, oba popisa u navigaciji, `00 / 06` i brojeve 6 u `gdje()`.
+Dijelovi su `.dio` s oznakama `top`, `lyrics`, `stats`, `themes`, `start`, `questions`, `contact`, brojčano 00 do 06. Stilovi pojedinog dijela idu na `.s-ime`. Dodaš li ili makneš dio, promijeni i kadrove u `scena.js`, oba popisa u navigaciji (`.popis` na računalu, `.tabs` na mobitelu), `00 / 06` i brojeve 6 u `gdje()`.
 
 ### Scena
 
@@ -57,6 +57,7 @@ Stanje prije velikog redizajna od 29. 12. 2026. je na grani `stara-verzija-2026-
 ## Dizajn
 
 - Na početku je pravi izgled aplikacije: na mobitelu telefon (`.fon`), na računalu prozor (`.prozor`) i telefon, a slušalice lebde ispred njih.
+- Ne ponavljaj gumbe: vlasniku je smetalo. „Open Nightwave“ je samo na početku i kao klizač u dijelu Start; zvuk i kontakt su na mobitelu samo pod plusom, na računalu samo u zaglavlju.
 - Gumbi i izbornici (klizač, držanje, srce, plus, donja traka, prekidač, rast preko ekrana) su na kraju glavne skripte, a stilovi pod „gumbi i izbornici iz videa“.
 
 - Tekst na stranici je na engleskom, u prvom licu jednine („I built“, nikad „we“), kratak i jednostavan.
