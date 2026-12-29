@@ -1,5 +1,5 @@
-import{scena}from"./scena.js?v=1"
-import{pjesma,STIHOVI,KORAK,TAKT,TRAJANJE}from"./pjesma.js?v=1"
+import{scena}from"./scena.js?v=2"
+import{pjesma,STIHOVI,KORAK,TAKT,TRAJANJE}from"./pjesma.js?v=2"
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,mob=()=>innerWidth<900
 root.classList.add("js")
 const secs=$$("section"),links=$$("nav a"),dva=n=>String(n).padStart(2,"0")
@@ -39,17 +39,19 @@ const sc=scena($(".scena"),mob()),mrak=$(".nebo i")
 const tema=t=>{root.dataset.t=t;sc?.boje(PAL[t])}
 $$(".chip input").forEach((c,n)=>{c.checked=n==root.dataset.t;c.onchange=()=>{try{localStorage.tema=n}catch{}tema(n)}})
 tema(root.dataset.t)
-sc?.velicina()
+sc?.velicina();
 let sir=innerWidth;addEventListener("resize",()=>{if(innerWidth!=sir||!mob()){sir=innerWidth;sc?.velicina()}})
 let mx=0,my=0,cx=0,cy=0;if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1})
 /* jedan zvuk za cijelu stranicu: prekidač, gumb u prozoru i gumb na telefonu rade isto */
 const zvuk=async()=>{const v=!pj.svira;$$("#zvuk,button.sviraj").forEach(b=>b.setAttribute("aria-pressed",v));$(".prek").setAttribute("aria-checked",v);$(".zv i").textContent=v?"on":"off";root.classList.toggle("svira",v)
 $$(".sviraj use").forEach(u=>u.setAttribute("href",v?"#i-pauza":"#i-start"));$$("button.sviraj").forEach(b=>b.setAttribute("aria-label",v?"Pause City Lights":"Play City Lights"));v?await pj.pali():pj.gasi()}
 $("#zvuk").onclick=zvuk;$$("button.sviraj").forEach(b=>b.onclick=()=>{zuj(10);zvuk()})
+let secs2=0;new ResizeObserver(()=>secs2=secs[2].offsetHeight).observe(secs[2])
 let zad=0,t=0,uvod=0,glas=0,tama=-1,ima=false,modro=-1;sc?.spremno.then(()=>ima=true)
 const petlja=n=>{const dt=Math.min((n-zad)/1000,.25),v=gdje();zad=n;t+=dt;if(ima)uvod=Math.min(1,uvod+dt/1.6);oznaci(v);stihovi();vrijeme();glas+=((pj.svira?pj.razina()*6:0)-glas)*.3;cx+=(mx-cx)*Math.min(1,dt*4);cy+=(my-cy)*Math.min(1,dt*4)
 const m=Math.round(Math.min(1,v)*50)/100;if(m!=tama){mrak.style.opacity=tama=m;$("header").classList.toggle("dolje",m>.06)}
 const w=Math.max(0,Math.min(1,v-4,7-v)),b=Math.round(w*50)/50;if(b!=modro){$(".nebo b").style.opacity=modro=b;b>.5?root.dataset.app="m":delete root.dataset.app}
+if(sc)sc.pomak=v>=2&&v<3?Math.max(Math.min(0,innerHeight-secs2),vrh[2]-scrollY):0 // visok dio se na malom ekranu odskrola, a kutijica ide sa stupcem
 sc?.crtaj(t,dt,v,stoj,cx,cy,uvod,glas,w);requestAnimationFrame(petlja)}
 /* ---- gumbi i izbornici iz videa ---- */
 const zuj=n=>navigator.vibrate?.(n)
@@ -57,8 +59,9 @@ const zuj=n=>navigator.vibrate?.(n)
 function rastegni(el,k,n){const p=el.k??k,o=(a,b)=>`inset(0 ${100-(b+1)*100/n}% 0 ${a*100/n}% round 999px)`;el.k=k;el.animate([{clipPath:o(p,p)},{clipPath:o(Math.min(p,k),Math.max(p,k)),offset:.45},{clipPath:o(k,k)}],{duration:p==k?1:420,easing:"ease-out",fill:"forwards"})}
 const PERIOD=[["week",533,114,16,[["M",64],["T",48],["W",95],["T",71],["F",88],["S",112],["S",55]]],["month",2318,486,71,[["1st",498],["2nd",612],["3rd",574],["4th",634]]]]
 const puni=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],hm=v=>v<60?v+"m":`${v/60|0}h ${v%60}m`
-const graf=k=>{const g=$(".graf"),d=PERIOD[k][4],n=Math.max(...d.map(x=>x[1]));g.innerHTML=d.map(([a,v],j)=>`<button type="button" aria-pressed="${v==n}" aria-label="${k?a+" week":puni[j]}, ${hm(v)}" style="--j:${j}"><b>${hm(v)}</b><i style="--v:${v/n*70}%"></i><span>${a}</span></button>`).join("");g.setAttribute("aria-label","Listening by "+(k?"week":"day"))}
-$(".graf").onclick=e=>{const b=e.target.closest("button");if(!b)return;$$(".graf button").forEach(x=>x.setAttribute("aria-pressed",x==b));zuj(6)};graf(0)
+const naStupac=()=>{const b=$('.graf [aria-pressed="true"]');if(!b)return;const g=$(".graf"),i=b.querySelector("i");sc?.naStupac(g.offsetLeft+b.offsetLeft+b.offsetWidth/2,g.offsetTop+b.offsetTop+i.offsetTop,Math.min(b.offsetWidth*(mob()?2:2.1),260))}
+const graf=k=>{const g=$(".graf"),d=PERIOD[k][4],n=Math.max(...d.map(x=>x[1]));g.innerHTML=d.map(([a,v],j)=>`<button type="button" aria-pressed="${v==n}" aria-label="${k?a+" week":puni[j]}, ${hm(v)}" style="--j:${j}"><i style="--v:${v/n*100}%"><b>${hm(v).replace(" ","<br>")}</b></i><span>${a}</span></button>`).join("");g.setAttribute("aria-label","Listening by "+(k?"week":"day"));naStupac()}
+$(".graf").onclick=e=>{const b=e.target.closest("button");if(!b)return;$$(".graf button").forEach(x=>x.setAttribute("aria-pressed",x==b));naStupac();zuj(6)};graf(0);new ResizeObserver(naStupac).observe($(".s-stats"))
 $$(".seg button").forEach((b,k,sv)=>b.onclick=()=>{sv.forEach(x=>x.setAttribute("aria-pressed",x==b));rastegni($(".seg .istak"),k,2);const p=PERIOD[k];$("#razd").textContent=p[0];graf(k);$$(".s-stats [data-n]").forEach((e,j)=>{e.dataset.n=p[j+1];broji(e)});zuj(8)})
 rastegni($(".seg .istak"),0,2)
 $(".srce").onclick=e=>{const b=e.currentTarget,on=b.getAttribute("aria-pressed")!="true";b.setAttribute("aria-pressed",on);if(!on)return;zuj([12,40,18]);for(let k=0;k<9;k++){const c=document.createElement("b"),u=k/9*6.283;c.style.cssText=`--dx:${Math.cos(u)*40}px;--dy:${Math.sin(u)*40}px`;b.append(c);c.onanimationend=()=>c.remove()}}

@@ -154,6 +154,7 @@ main,main section{pointer-events:none}main section>*{pointer-events:auto}
 .veliki{--r:58px;top:var(--r)}
 .veliki p{height:var(--r);padding:0;border:0;background:none;color:var(--text);font:400 min(9.6vw,2.7rem)/var(--r) "Palatino Linotype",Pagella,Georgia,serif;letter-spacing:-.02em;cursor:pointer}
 /* ===== Nightwave složen u HTML-u: iste mjere kao u aplikaciji, sve u cqw, boje iz teme ===== */
+/* sjene do 60px: veće preglednik na oštrim ekranima odreže u vidljiv pravokutnik */
 .np{content-visibility:auto;container-type:inline-size;position:relative;overflow:hidden;color:#fff;font-family:Inter,sans-serif;background:radial-gradient(90% 80% at 85% 10%,color-mix(in srgb,var(--light) 42%,transparent),transparent),linear-gradient(200deg,color-mix(in srgb,var(--main) 78%,var(--dark)),color-mix(in srgb,var(--main) 38%,var(--dark)) 70%,var(--dark))}
 .np p,.np b,.np span,.np small{margin:0;line-height:1.2}
 .omot{position:relative;overflow:hidden;background:radial-gradient(circle at 70% 36%,#fff 0 4%,color-mix(in srgb,var(--light) 85%,#fff) 12%,color-mix(in srgb,var(--main) 80%,transparent) 32%,transparent 58%),linear-gradient(var(--dark),color-mix(in srgb,var(--main) 92%,#fff) 58%,var(--dark))}
@@ -169,7 +170,7 @@ button.sviraj[aria-pressed=false]::before{content:"";position:absolute;inset:0;b
 .eq{display:inline-flex;gap:.25em;align-items:center;height:1em}.eq i{width:.2em;height:100%;border-radius:9px;background:var(--light);animation:stup .5s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.15s}.eq i:nth-child(4){animation-delay:-.42s}
 .np-l{display:flex;align-items:center;gap:1cqw;font-weight:600;font-size:1.25cqw}.np-l small{padding:.45cqw .9cqw;border-radius:99px;background:rgb(255 255 255/.16);font-weight:700;letter-spacing:.06em}
 .np .stihovi{color:#fff;font-weight:700;letter-spacing:-.01em}
-.prozor{aspect-ratio:1.6;border-radius:16px;box-shadow:0 0 0 1px color-mix(in srgb,var(--light) 40%,transparent),0 40px 100px rgb(0 0 0/.6),0 0 140px color-mix(in srgb,var(--main) 40%,transparent)}
+.prozor{aspect-ratio:1.6;border-radius:16px;box-shadow:0 0 0 1px color-mix(in srgb,var(--light) 40%,transparent),0 40px 60px rgb(0 0 0/.6),0 0 60px 12px color-mix(in srgb,var(--main) 40%,transparent)}
 .prozor>*{position:absolute}
 .np-ob{left:4.5cqw;top:4.6cqw;width:34cqw;height:25.6cqw;border-radius:1.4cqw;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255/.22),0 1.4cqw 3cqw rgb(0 0 0/.35)}.np-ob .omot{height:100%}
 .sad{position:absolute;left:1.1cqw;top:.9cqw;padding:.55cqw 1cqw;border-radius:99px;background:rgb(10 5 20/.6);font-size:1.05cqw;font-weight:600}
@@ -181,9 +182,9 @@ button.sviraj[aria-pressed=false]::before{content:"";position:absolute;inset:0;b
 .np-g{display:flex;align-items:center;justify-content:center;gap:1.6cqw}.np-g>.ik{width:2cqw;height:2cqw;fill:currentColor}
 .np-b .np-g{margin-left:5cqw}.np-b .sviraj{width:4.8cqw;height:4.8cqw}.np-b .sviraj .ik{width:2.2cqw;height:2.2cqw}.np-b .np-tr{flex:1;margin-left:2cqw}
 /* telefon, isti raspored kao na mobitelu */
-.fon{aspect-ratio:390/844;border:6px solid #0a0a0c;border-radius:38px;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--light) 38%,#222),0 30px 80px rgb(0 0 0/.6),0 0 120px color-mix(in srgb,var(--main) 45%,transparent)}
+.fon{aspect-ratio:390/844;border:6px solid #0a0a0c;border-radius:38px;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--light) 38%,#222),0 30px 60px rgb(0 0 0/.6),0 0 60px 12px color-mix(in srgb,var(--main) 45%,transparent)}
 .fon>*{position:absolute;left:4cqw;right:4cqw}
-.np-otok{top:3cqw;left:17cqw!important;right:17cqw!important;height:11cqw;display:flex;align-items:center;gap:2.5cqw;padding:0 3.5cqw 0 1.4cqw;border-radius:99px;background:#000;font-size:3cqw}.np-otok .omot{width:8cqw;height:8cqw;border-radius:50%}.np-otok p{flex:1}.np-otok b,.np-otok span{display:block}.np-otok p span{font-size:2.6cqw;opacity:.7}
+.np-otok{top:3cqw;left:17cqw!important;right:17cqw!important;height:11cqw;display:flex;align-items:center;gap:2.5cqw;padding:0 3.5cqw 0 1.4cqw;border-radius:99px;background:#000;font-size:3cqw}.np-otok .omot{width:8cqw;height:8cqw;border-radius:50%}.np-otok p{flex:1}.np-otok .eq{display:inline-flex;font-size:3.4cqw}.np-otok b,.np-otok span{display:block}.np-otok p span{font-size:2.6cqw;opacity:.7}
 .fon>.omot{top:17cqw;height:92cqw;border-radius:5cqw;box-shadow:0 5cqw 12cqw rgb(0 0 0/.35)}
 .np-n{top:114cqw;font:800 7cqw/1.1 Syne,Inter,sans-serif;white-space:nowrap}.np-i{top:123cqw;font-size:4.2cqw;opacity:.8}
 .fon .np-tr{top:132.5cqw;height:10cqw;justify-content:space-between;padding:0 4cqw}.fon .np-tr small{position:relative;font-size:3.2cqw;font-weight:600}.fon .np-tr .poz{color:var(--dark)}.fon .np-bar{position:absolute;inset:0;height:auto;border-radius:99px}.fon .np-bar i{border-radius:0}
@@ -213,13 +214,14 @@ button.sviraj[aria-pressed=false]::before{content:"";position:absolute;inset:0;b
 }
 @media(hover:hover){.veliki p:hover span{opacity:.8}.veliki p:hover .sung{opacity:1}.sviraj:hover{transform:scale(1.06)}}.sviraj{transition:transform .2s}
 @media(max-width:899px) and (max-height:720px){.s-mytrips .sub,.s-map .note,.s-themes .sub,.s-stats .sub{display:none}.mali{width:min(88vw,36svh)}.ek-f{width:min(44vw,18svh)}.s-mytrips h2{font-size:30px;margin:6px 0 0}.s-mytrips .cta{margin-top:14px;min-height:52px}.kugla{bottom:46%}
-.ek-f{border-width:4px;border-radius:24px}.s-map h2{font-size:28px;margin:4px 0}.s-map .biraj{margin-top:4px}.graf{height:88px}}
-/* ===== graf ===== */
-.graf{display:flex;align-items:flex-end;gap:8px;width:100%;height:112px;margin-top:14px}
-.graf button{position:relative;flex:1;min-width:0;height:100%;padding:0 0 20px;border:0;background:none;color:var(--muted);font:500 .75rem/1 Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}
-.graf i{display:block;height:var(--v);border-radius:8px 8px 3px 3px;background:color-mix(in srgb,var(--light) 30%,transparent);transform-origin:0 100%;transform:scaleY(.04);transition:transform .8s cubic-bezier(.2,1.2,.3,1) calc(var(--j)*60ms),background .25s}
-.in .graf i{transform:none}.graf [aria-pressed=true] i{background:var(--accent)}.graf [aria-pressed=true]{color:var(--text)}
-.graf span{position:absolute;left:0;right:0;bottom:0;text-align:center}.graf b{margin-bottom:6px;text-align:center;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .25s}.graf [aria-pressed=true] b{opacity:1}
+.ek-f{border-width:4px;border-radius:24px}.s-map h2{font-size:28px;margin:4px 0}.s-map .biraj{margin-top:4px}.graf{--mj:62px;height:160px}}
+/* ===== graf: kutijica slušalica stoji na odabranom stupcu, pa iznad stupaca treba mjesta ===== */
+.graf{--mj:74px;position:relative;display:flex;align-items:flex-end;gap:6px;width:100%;height:calc(var(--mj) + 22px + max(108px,17svh));margin-top:4px}
+.graf button{position:relative;flex:1;min-width:0;height:100%;padding:var(--mj) 0 22px;border:0;background:none;color:var(--muted);font:500 .75rem/1 Inter,sans-serif;cursor:pointer;display:flex;align-items:flex-end}
+.graf i{display:block;position:relative;overflow:hidden;width:100%;height:var(--v);border-radius:9px 9px 3px 3px;font-style:normal;background:linear-gradient(color-mix(in srgb,var(--light) 38%,transparent),color-mix(in srgb,var(--light) 10%,transparent));transform-origin:0 100%;transform:scaleY(.04);transition:transform .8s cubic-bezier(.2,1.1,.3,1) calc(var(--j)*60ms)}
+.graf i::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--accent) 40%,color-mix(in srgb,var(--accent) 45%,var(--main)));opacity:0;transition:opacity .3s}.graf [aria-pressed=true] i::before{opacity:1}
+.in .graf i{transform:none}.graf [aria-pressed=true]{color:var(--text)}
+.graf span{position:absolute;left:0;right:0;bottom:0;text-align:center}.graf b{position:absolute;left:0;right:0;top:9px;text-align:center;font-weight:700;line-height:1.15;color:var(--on-accent);opacity:0;transition:opacity .25s}.graf [aria-pressed=true] b{opacity:1}
 /* ===== Mytrips ===== */
 .s-mytrips h2{font-size:clamp(34px,9.4vw,64px)}
 .kugla{position:absolute;inset:90px 0 38%;touch-action:pan-y;cursor:grab}.kugla.vuce{cursor:grabbing}.js section>.kugla{opacity:1;transform:none}
@@ -227,7 +229,7 @@ button.sviraj[aria-pressed=false]::before{content:"";position:absolute;inset:0;b
 .bio{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:10px 16px;border-radius:18px}.bio>b{font:400 2.6rem/1 "Palatino Linotype",Pagella,Georgia,serif;font-variant-numeric:lining-nums;min-width:1.1ch;text-align:center}.bio.puk>b{animation:pukni .45s cubic-bezier(.2,1.8,.4,1)}.bio p{min-width:0;font-weight:600;font-size:.875rem}.bio small{display:block;font-weight:400;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .ime-d{position:fixed;z-index:3;left:0;top:0;padding:8px 14px;border-radius:99px;background:var(--text);color:#0c1a2c;font-weight:600;font-size:.875rem;white-space:nowrap;pointer-events:none;opacity:0}
 .s-map>.ekrani{position:relative}.ekrani img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.ekrani img.vidi{opacity:1}
-.ek-p,.ek-f{overflow:hidden;background:#16243a;box-shadow:0 0 0 1px rgb(185 210 236/.35),0 40px 100px rgb(4 10 20/.6),0 0 120px rgb(91 139 224/.3)}
+.ek-p,.ek-f{overflow:hidden;background:#16243a;box-shadow:0 0 0 1px rgb(185 210 236/.35),0 40px 60px rgb(4 10 20/.6),0 0 60px 12px rgb(91 139 224/.3)}
 .ek-p{display:none;aspect-ratio:1.6;border-radius:16px}.ek-f{position:relative;width:min(46vw,22svh);aspect-ratio:390/844;margin:0 auto;border:6px solid #0a0a0c;border-radius:34px}
 .s-map>.ekrani{order:-1;align-self:center;margin-bottom:10px}
 .s-map::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:70%;background:linear-gradient(transparent,color-mix(in srgb,#0b1422 90%,transparent) 34%);pointer-events:none}.s-map h2{font-size:clamp(32px,9vw,64px)}
@@ -241,7 +243,7 @@ button.sviraj[aria-pressed=false]::before{content:"";position:absolute;inset:0;b
 .s-map::before{height:100%;background:linear-gradient(90deg,rgb(11 20 34/.92) 22%,transparent 60%)}.s-map{display:grid;grid-template-columns:minmax(0,36vw) 1fr;align-items:center;align-content:center;gap:4vw}.s-map h2{font-size:min(4.6vw,9vh)}
 .s-map>.ekrani{order:0;align-self:center;justify-self:end;width:min(50vw,96vh);padding:0 0 6% 0;margin:0;-webkit-mask:none;mask:none}.ek-p{display:block;position:relative;width:92%}.ek-f{position:absolute;right:0;bottom:0;width:23%;border-width:5px;border-radius:min(2vw,3.4vh)}
 .biraj button{min-height:4.4rem;padding-left:1.4rem}.biraj b{font-size:1.7rem}.biraj span,.biraj [aria-pressed=true] span{display:inline;font-size:1rem}
-.graf{max-width:min(38vw,36rem);height:10.5rem}.popis{gap:1.4rem}
+.graf{--mj:min(24vh,13rem);position:absolute!important;right:var(--pad);bottom:12vh;width:46vw;height:70vh;margin:0;gap:.75rem}.graf button{padding-bottom:2rem;font-size:.875rem}.graf i{border-radius:14px 14px 4px 4px}.graf b{top:1rem;font-size:1.05rem}.popis{gap:1.4rem}
 .s-stats .golem{font-size:min(10.5vw,22vh)}
 }
 @media(min-width:900px) and (max-width:1180px){.popis small{display:none}.popis{gap:1rem}}

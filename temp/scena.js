@@ -27,12 +27,14 @@ const GLOBUS_M = [ISPOD, ISPOD, ISPOD, ISPOD, { x: 0, y: 1.25, s: 1.35, t: 52, u
 const GLOBUS_L = GLOBUS_R.map((g, i) => i == 5 ? { ...g, x: .25, y: .04, s: .4 } : g) // položen mobitel: globus desno, tekst lijevo
 const SUMRAK = { main: [.357, .545, .878], accent: [.561, .827, 1], light: [.725, .824, .925] }
 
+const PRASINA = [.45, 1, .8, .45, 1, .9, .6, 1, 1] // gdje je aplikacija na ekranu prašine je manje, da ne prlja sučelje
+
 export function scena(c, mob) {
   const g = c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' }); if (!g) return null
   const prog = (v, f) => { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); g.attachShader(p, o) } g.linkProgram(p); const L = {}; for (let i = 0; i < g.getProgramParameter(p, g.ACTIVE_UNIFORMS); i++) { const n = g.getActiveUniform(p, i).name; L[n] = g.getUniformLocation(p, n) } return [p, L] }
   // ---- prašina
-  const [pp, A] = prog(`attribute vec3 a;attribute vec2 q;uniform float t,vis,glas,om,f,mx,my;varying float o,z,k;void main(){vec3 p=a;p.x=mod(p.x+t*(.05+q.y*.08)+6.5,13.)-6.5;p.y+=sin(t*.25+q.y*40.)*.25;float d=8.5-p.z;p.xy-=vec2(mx,-my)*(.12+.03*p.z);
-  float dz=abs(d-8.5);z=smoothstep(1.5,6.,dz);gl_Position=vec4(p.x*f/om,p.y*f,0.,d);gl_PointSize=min((.012+q.x*.05)*(1.+z*2.2)*(.85+glas*.35)*vis/d*2.1,vis*.05);o=.95/(1.+z*5.);k=q.y;}`, `precision mediump float;varying float o,z,k;uniform vec3 bm,ba,bl;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;float a=mix(exp(-d*d*4.),smoothstep(1.,.86,d)*.55,z);vec3 c=k<.5?bl:k<.82?bm*1.5:ba;gl_FragColor=vec4(c*a*o,0.);}`)
+  const [pp, A] = prog(`attribute vec3 a;attribute vec2 q;uniform float t,vis,glas,om,f,mx,my,ja;varying float o,z,k;void main(){vec3 p=a;p.x=mod(p.x+t*(.05+q.y*.08)+6.5,13.)-6.5;p.y+=sin(t*.25+q.y*40.)*.25;float d=8.5-p.z;p.xy-=vec2(mx,-my)*(.12+.03*p.z);
+  float dz=abs(d-8.5);z=smoothstep(1.5,6.,dz);gl_Position=vec4(p.x*f/om,p.y*f,0.,d);gl_PointSize=min((.012+q.x*.05)*(1.+z*2.2)*(.85+glas*.35)*vis/d*2.1,vis*.05);o=.95*ja/(1.+z*5.);k=q.y;}`, `precision mediump float;varying float o,z,k;uniform vec3 bm,ba,bl;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;float a=mix(exp(-d*d*4.),smoothstep(1.,.86,d)*.55,z);vec3 c=k<.5?bl:k<.82?bm*1.5:ba;gl_FragColor=vec4(c*a*o,0.);}`)
   const N = mob ? 1300 : 2600, d = new Float32Array(N * 5), R = Math.random, vp = g.createVertexArray()
   for (let i = 0; i < N; i++) d.set([(R() - .5) * 13, (R() - .5) * 8, -7 + R() * 11, R() ** 5, R()], i * 5)
   g.bindVertexArray(vp); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, d, g.STATIC_DRAW)
@@ -97,10 +99,11 @@ export function scena(c, mob) {
   const nadji = (n, f) => { for (let i = 0; i < 37; i++) for (const j of [f - i, f + i]) if (tex[vel + ime(n, j)]) return tex[vel + ime(n, j)]; return tex[n == 'k' ? 'hc00' : 'h20'] }
 
   let K = RACUNALO, mir = 0, vis = 1, dpr = 1, sporo = 0, W, H, P
+  let stup = RACUNALO.k[2]
   const T = {}, G = { ...ISPOD, l: .26, vl: 0, vt: 0, dt: 0, drzi: false, R: 1, X: 0, Y: 0, zad: 0, val: [0, 0, 1, 9] }, omotaj = a => a - 2 * PI * round(a / 2 / PI)
   const naKugli = (x, y) => { const p = (x - G.X) / G.R, q = (G.Y - y) / G.R, r = p * p + q * q; if (r > 1) return null; const z = sqrt(1 - r), f = G.fi, w = [p, q * cos(f) + z * sin(f), z * cos(f) - q * sin(f)]; return [omotaj(Math.atan2(w[0], w[2]) + G.la), Math.asin(max(-1, min(1, w[1])))] }
   const api = {
-    spremno, bio, naKugli: (x, y) => !!naKugli(x, y),
+    spremno, bio, pomak: 0, naKugli: (x, y) => !!naKugli(x, y),
     // dodir na globus: vrati državu pod prstom, ili najbližu ako je prst malo promašio
     dodir(x, y) {
       const p = naKugli(x, y); if (!p || !ids) return null
@@ -110,6 +113,8 @@ export function scena(c, mob) {
       bio[n] = bio[n] ? 0 : 255; biloJe(); G.zad = n; G.val = [cos(p[1]) * sin(p[0]), sin(p[1]), cos(p[1]) * cos(p[0]), bio[n] ? 0 : 9]
       return { ime: imena[n], bio: !!bio[n] }
     },
+    // kutijica stoji na stupcu grafa: x je sredina stupca, y njegov vrh, w željena širina kutijice u pikselima
+    naStupac(x, y, w) { const m = K == MOBITEL ? min(W, vis * .46) : vis, s = w / .717; stup = { x: x / W - .5, y: (y - s * .285) / vis - .5, s: s / m, f: 15, r: 5 } },
     vuci(dx, dy, dt) { const k = 1 / G.R; G.l -= dx * k; G.dt = max(-.6, min(.7, G.dt + dy * k)); G.vl = mix(G.vl, -dx * k / max(dt, .004), .5) },
     drzi(v) { G.drzi = v; if (v) G.vl = 0 },
     boje(b) { P = Object.fromEntries(['main', 'accent', 'light'].map(k => [k, b[k].match(/\d+/g).slice(0, 3).map(v => v / 255)])); g.useProgram(pp); for (const [n, k] of [['bm', 'main'], ['ba', 'accent'], ['bl', 'light']]) g.uniform3fv(A[n], P[k].map(v => v ** 2.2)); g.useProgram(ps); g.uniform3fv(B.bm, P.main); g.uniform3fv(B.bl, P.light) },
@@ -121,7 +126,7 @@ export function scena(c, mob) {
     crtaj(t, dt, gdje, stoj, mx, my, uvod, glas, plavo) {
       posalji(); if (dt < .1) { sporo = max(0, sporo + (dt > .024 ? 1 : -1)); if (sporo > 60 && api.kv !== .6) { sporo = 0; api.velicina(api.kv = api.kv ? .6 : .8) } } // spor uređaj: manje piksela
       g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.enable(g.BLEND)
-      g.useProgram(pp); g.bindVertexArray(vp); g.blendFunc(g.ONE, g.ONE); g.uniform1f(A.t, t); g.uniform1f(A.glas, glas); g.uniform1f(A.mx, mx); g.uniform1f(A.my, my); for (const [n, k] of [['bm', 'main'], ['ba', 'accent'], ['bl', 'light']]) g.uniform3fv(A[n], P[k].map((v, i) => mix(v, SUMRAK[k][i], plavo) ** 2.2)); g.drawArrays(g.POINTS, 0, N)
+      g.useProgram(pp); g.bindVertexArray(vp); g.blendFunc(g.ONE, g.ONE); g.uniform1f(A.t, t); g.uniform1f(A.glas, glas); g.uniform1f(A.mx, mx); g.uniform1f(A.my, my); for (const [n, k] of [['bm', 'main'], ['ba', 'accent'], ['bl', 'light']]) g.uniform3fv(A[n], P[k].map((v, i) => mix(v, SUMRAK[k][i], plavo) ** 2.2)); g.uniform1f(A.ja, mix(PRASINA[floor(gdje)], PRASINA[min(8, floor(gdje) + 1)], gdje % 1)); g.drawArrays(g.POINTS, 0, N)
       mir += (stoj - mir) * (1 - exp(-dt * 9)) // dok dio stoji, slušalice se i dalje lagano miču sa skrolom
       const zadnji = K.l.length - 1, i = min(zadnji - 1, floor(gdje)), q = gdje - i, e = q * q * (3 - 2 * q), l = 1 - exp(-dt * 9), m = K == MOBITEL ? min(W, vis * .46) : vis
       if (gdje > 2.6) ucitajSvijet()
@@ -142,8 +147,8 @@ export function scena(c, mob) {
       g.useProgram(ps); g.bindVertexArray(vs); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA)
       const u = 1 - (1 - uvod) ** 4
       ;['k', 'l', 'd'].forEach((n, j) => {
-        const v = T[n], a = K[n][i], b = K[n][i + 1]
-        for (const k in V) { const cilj = mix(a[k] ?? V[k], b[k] ?? V[k], e); v[k] += ((k == 'f' ? round(cilj) : cilj) - v[k]) * l } // sličica se uvijek smiri na cijelom broju, pa nema dvostruke slike
+        const v = T[n], a = n == 'k' && i == 2 ? stup : K[n][i], b = n == 'k' && i == 1 ? stup : K[n][i + 1]
+        for (const k in V) { const cilj = mix(a[k] ?? V[k], b[k] ?? V[k], e) + (n == 'k' && k == 'y' && i == 2 ? api.pomak / vis * (1 - e) : 0); v[k] += ((k == 'f' ? round(cilj) : cilj) - v[k]) * l } // sličica se uvijek smiri na cijelom broju, pa nema dvostruke slike
         const s = v.s * m * (1 + mir * .035 + glas * .018), faza = t * .9 + j * 2.1, x = W / 2 + v.x * W + v.X * m - mx * s * (.015 + j * .012), y = vis / 2 + v.y * vis + v.Y * m - my * s * .02 + sin(faza) * s * .012 + (1 - u) * vis * (n == 'k' ? .35 : -.25)
         const f0 = floor(v.f + .001), f1 = min(f0 + 1, n == 'k' ? 15 : 36), fr = round(v.f), ostra = tex['h' + ime(n, fr)], blizu = abs(v.f - fr) < .06
         v.h = max(0, min(1, v.h + (ostra && blizu ? dt * 4 : -dt * 12)))
