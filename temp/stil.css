@@ -13,7 +13,7 @@
 *{box-sizing:border-box;margin:0}
 /* bez plavog bljeska i označavanja teksta kad dodirneš gumb; adresa se i dalje može označiti */
 html{-webkit-tap-highlight-color:transparent}a,button,label,summary{-webkit-user-select:none;user-select:none}a.adresa{-webkit-user-select:text;user-select:text}
-html{overflow-anchor:none;background:#07030d;scroll-behavior:smooth;-webkit-text-size-adjust:100%;transition:--main .7s,--accent .7s,--light .7s,--dark .7s,--bg .7s,--text .7s,--muted .7s,--panel .7s}
+html{overflow-anchor:none;background:#07030d;scroll-behavior:smooth;-webkit-text-size-adjust:100%;transition:--main .4s,--accent .4s,--light .4s,--dark .4s,--bg .4s,--text .4s,--muted .4s,--panel .4s}
 body{font:400 1rem/1.5 Inter,system-ui,sans-serif;color:var(--text);overflow-x:clip}
 /* slojevi: pozadina, naziv, 3D scena preko naziva, tekst */
 .nebo,.scena{position:fixed;inset:0;width:100%;height:100vh;height:100lvh}
@@ -154,7 +154,7 @@ main,main section{pointer-events:none}main section>*{pointer-events:auto}
 .veliki{--r:58px;top:var(--r)}
 .veliki p{height:var(--r);padding:0;border:0;background:none;color:var(--text);font:400 min(9.6vw,2.7rem)/var(--r) "Palatino Linotype",Pagella,Georgia,serif;letter-spacing:-.02em;cursor:pointer}
 /* ===== Nightwave složen u HTML-u: iste mjere kao u aplikaciji, sve u cqw, boje iz teme ===== */
-.np{container-type:inline-size;position:relative;overflow:hidden;color:#fff;font-family:Inter,sans-serif;background:radial-gradient(90% 80% at 85% 10%,color-mix(in srgb,var(--light) 42%,transparent),transparent),linear-gradient(200deg,color-mix(in srgb,var(--main) 78%,var(--dark)),color-mix(in srgb,var(--main) 38%,var(--dark)) 70%,var(--dark))}
+.np{content-visibility:auto;container-type:inline-size;position:relative;overflow:hidden;color:#fff;font-family:Inter,sans-serif;background:radial-gradient(90% 80% at 85% 10%,color-mix(in srgb,var(--light) 42%,transparent),transparent),linear-gradient(200deg,color-mix(in srgb,var(--main) 78%,var(--dark)),color-mix(in srgb,var(--main) 38%,var(--dark)) 70%,var(--dark))}
 .np p,.np b,.np span,.np small{margin:0;line-height:1.2}
 .omot{position:relative;overflow:hidden;background:radial-gradient(circle at 70% 36%,#fff 0 4%,color-mix(in srgb,var(--light) 85%,#fff) 12%,color-mix(in srgb,var(--main) 80%,transparent) 32%,transparent 58%),linear-gradient(var(--dark),color-mix(in srgb,var(--main) 92%,#fff) 58%,var(--dark))}
 /* krugovi na omotu šire se kao zvuk */
