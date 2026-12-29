@@ -22,6 +22,8 @@
 :root[data-t="4"]{--main:#bc164d;--accent:#ffe164;--light:#ffd0df;--dark:#4a0820;--bg:#240612;--text:#ffeff4;--muted:#bd98a4;--panel:#ac1447}
 :root[data-t="5"]{--main:#f1d9a8;--accent:#ffc34d;--light:#f1d9a8;--dark:#603e1e;--bg:#2e1e11;--text:#faf2e1;--muted:#b8a483;--panel:#71512f}
 *{box-sizing:border-box;margin:0}
+/* bez plavog bljeska i označavanja teksta kad dodirneš gumb; adresa se i dalje može označiti */
+html{-webkit-tap-highlight-color:transparent}a,button,label,summary{-webkit-user-select:none;user-select:none}a.adresa{-webkit-user-select:text;user-select:text}
 html{overflow-anchor:none;background:#07030d;scroll-behavior:smooth;-webkit-text-size-adjust:100%;transition:--main .7s,--accent .7s,--light .7s,--dark .7s,--bg .7s,--text .7s,--muted .7s,--panel .7s}
 body{font:400 1rem/1.5 Inter,system-ui,sans-serif;color:var(--text);overflow-x:clip}
 /* slojevi: pozadina, naziv, 3D scena preko naziva, tekst */
