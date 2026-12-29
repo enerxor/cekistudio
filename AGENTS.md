@@ -11,7 +11,7 @@ Repozitorij je javan, a GitHub Pages poslužuje svaku datoteku iz njega, i ovu. 
 - Prije rada povuci zadnje stanje (`git pull`), jer se na stranici može raditi i s drugog mjesta.
 - Ne diraj `CNAME` ni `.nojekyll`. Bez `CNAME` domena prestane raditi.
 - Ne seli hosting na Netlify: vlasnik ne želi oznaku „Powered by Netlify“ ni na jednoj javnoj stranici.
-- Kad promijeniš `scena.js` ili slike u `p/`, povećaj `?v=20` na svim mjestima u `index.html` i `scena.js`, inače posjetitelji vide staro. Kad promijeniš `og.jpg`, povećaj i njegov `?v=`.
+- Kad promijeniš `scena.js` ili slike u `p/`, povećaj `?v=21` na svim mjestima u `index.html` i `scena.js`, inače posjetitelji vide staro. Kad promijeniš `og.jpg`, povećaj i njegov `?v=`.
 
 ## Kako je složeno
 
@@ -19,7 +19,7 @@ Repozitorij je javan, a GitHub Pages poslužuje svaku datoteku iz njega, i ovu. 
 |---|---|
 | `index.html` | cijela stranica: sadržaj, CSS i glavna skripta |
 | `scena.js` | WebGL2 platno (`scena`: prašina i slušalice) i glazba za gumb Sound (`zvuk`) |
-| `p/` | unaprijed izrađene slike slušalica i kutijice |
+| `p/` | unaprijed izrađene slike slušalica i kutijice; `app0`-`5` i `pc0`-`5` su snimke Nightwavea za mobitel i računalo, po jedna za svaku temu (pjesma je izmišljena) |
 | `pagella-*.woff2`, `inter.woff2` | fontovi |
 | `izvor/` | Blender skripte kojima su nastale slike; stranica ih ne učitava |
 | `novo/index.html` | samo preusmjerava staru probnu adresu na početnu |
@@ -50,7 +50,14 @@ Stranica je prije zapinjala, pa čuvaj ovo:
 - animiraj samo `transform` i `opacity`
 - slike idu na grafičku karticu najviše jedna po kadru
 
+## Povratak na staru verziju
+
+Stanje prije velikog redizajna od 29. 12. 2026. je na grani `stara-verzija-2026-12-29`. Ne briši je. Za povratak vrati njezine datoteke novim commitom na `main` (`git checkout origin/stara-verzija-2026-12-29 -- .`), bez force pusha.
+
 ## Dizajn
+
+- Na početku je pravi izgled aplikacije: na mobitelu telefon (`.fon`), na računalu prozor (`.prozor`) i telefon, a slušalice lebde ispred njih.
+- Gumbi i izbornici (klizač, držanje, srce, plus, donja traka, prekidač, rast preko ekrana) su na kraju glavne skripte, a stilovi pod „gumbi i izbornici iz videa“.
 
 - Tekst na stranici je na engleskom, u prvom licu jednine („I built“, nikad „we“), kratak i jednostavan.
 - Naslovi: `"Palatino Linotype", Pagella`, isti izgled kao naslov pjesme u Nightwaveu, s dijelom u kurzivu. Ostalo: Inter.

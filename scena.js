@@ -9,12 +9,12 @@ const V = { x: 0, y: 0, X: 0, Y: 0, s: .6, f: 20, r: 0 }
 // poza s početka: kutijica otvorena i nagnuta dolje, slušalice lebde iznad; u = veličina, x i y = mjesto
 const poza = (u, x, y) => ({ l: { x, y, X: -125 * u, Y: -345 * u, s: 549 * u, r: -29 }, d: { x, y, X: 69 * u, Y: -168 * u, s: 549 * u, r: 31 }, k: { x, y, Y: 194 * u, s: 933 * u, f: 0, r: -16 } })
 const slozi = (p, z, k) => Object.fromEntries(['l', 'd', 'k'].map(n => [n, [p[n], ...k[n], z[n]]]))
-const RACUNALO = slozi(poza(.00074, .075, .14), poza(.00036, 0, -.175), {
+const RACUNALO = slozi({ l: { x: -.13, y: -.13, s: .36, f: 36, r: -14 }, d: { x: .43, y: -.13, s: .34, f: 20, r: 20 }, k: { x: .1, y: 1.4, s: .8, f: 0, r: -16 } }, poza(.00036, 0, -.175), {
   l: [{ x: .29, y: .03, s: 1.2, f: 4, r: -10 }, { x: .45, y: -1.1, s: .9 }, { x: .13, y: -.02, s: .8, f: 36, r: -12 }, { x: .25, y: .04, s: 1.15, f: 0, r: 12 }, { x: .7, y: -.9, s: .7, f: 12 }],
   d: [{ x: .75, y: -.7, s: .8, f: 30, r: 60 }, { x: .8, y: .9, s: .8 }, { x: .32, y: .06, s: .8, f: 20, r: 18 }, { x: .8, y: .9, s: .8 }, { x: .8, y: .9, s: .6 }],
   k: [{ x: .14, y: 1.15, s: .95, f: 2, r: -30 }, { x: .2, y: 0, s: 1.15, f: 15, r: -4 }, { x: .2, y: -1.2, s: 1, f: 15, r: 20 }, { y: -1.3, f: 15 }, { y: -1.2, s: .4, f: 4 }]
 })
-const MOBITEL = slozi(poza(.00104, .02, .06), poza(.0007, 0, -.2), {
+const MOBITEL = slozi({ l: { x: -.32, y: .1, s: .52, f: 36, r: -16 }, d: { x: .33, y: -.13, s: .5, f: 20, r: 22 }, k: { y: 1.2, s: 1, f: 0, r: -16 } }, poza(.0007, 0, -.2), {
   l: [{ x: .14, y: -.27, s: 1, f: 4, r: -10 }, { x: -1, y: -.5, s: 1 }, { x: -.2, y: -.22, s: .78, f: 36, r: -10 }, { x: .16, y: -.27, s: .95, f: 0, r: 12 }, { x: .02, y: -.25, s: .7, f: 12, r: 18 }],
   d: [{ x: 1.1, y: -.6, s: .9, f: 30, r: 50 }, { x: 1.1, y: .2, s: .8 }, { x: .2, y: -.2, s: .78, f: 20, r: 16 }, { x: 1.1, y: 0, s: .8 }, { x: 1.1, y: -.7, s: .6 }],
   k: [{ x: -1.1, y: .3, s: 1, f: 2, r: -30 }, { y: -.21, s: 1.1, f: 15, r: -4 }, { x: 1.2, y: -.3, s: 1, f: 15 }, { y: -1, f: 15 }, { y: -1, s: .6, f: 4 }]
@@ -37,7 +37,7 @@ export function scena(c, mob) {
   vec3 p(sampler2D s){float x=clamp(u.x,.003,.997)/3.;return vec3(texture(s,vec2(x,u.y)).r,texture(s,vec2(x+1./3.,u.y)).r,texture(s,vec2(x+2./3.,u.y)).r);}
   void main(){vec3 v=mix(mix(p(a),p(b),t),p(h),o);v.y=smoothstep(.02,.98,v.y);z=vec4(vec3(min(v.x,v.y))+mix(bm,bl,u.x)*v.z,v.y);}`), vs = g.createVertexArray()
   const tex = {}, red = []
-  const ucitaj = async n => { try { const o = await createImageBitmap(await (await fetch(`p/${n}.webp?v=20`)).blob()); await new Promise(r => red.push([n, o, r])) } catch { } }
+  const ucitaj = async n => { try { const o = await createImageBitmap(await (await fetch(`p/${n}.webp?v=21`)).blob()); await new Promise(r => red.push([n, o, r])) } catch { } }
   // najviše jedna slika po osvježenju ekrana ide na karticu
   const posalji = () => { const e = red.shift(); if (!e) return; const [n, o, gotovo] = e; g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, tex[n] = g.createTexture()); g.pixelStorei(g.UNPACK_ALIGNMENT, 1); g.texImage2D(g.TEXTURE_2D, 0, g.R8, g.RED, g.UNSIGNED_BYTE, o); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); o.close(); gotovo() }
   const vel = mob ? 'm' : 'v', spremno = Promise.all(['hc00', 'h20'].map(ucitaj))
