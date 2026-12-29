@@ -199,9 +199,9 @@ button.sviraj[aria-pressed=false]::before{content:"";position:absolute;inset:0;b
 .naziv .prozor{display:none}.mali{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 72px);width:min(88vw,42svh);transform:translateX(-50%);border-radius:10px}
 .cujes{display:none}
 @media(max-width:899px) and (orientation:portrait){h1{font-size:22.6vw;line-height:.9;top:calc(env(safe-area-inset-top) + 62px)}h1>*{display:inline}
-.fon>.omot{height:62cqw}.fon .np-n{top:84cqw}.fon .np-i{top:93cqw}.fon .np-tr{top:101cqw}.fon .np-g{top:115cqw}.fon .np-d{top:140cqw}
+.naziv .fon{--om:62cqw}.fon>.omot{height:var(--om)}.fon .np-n{top:calc(var(--om) + 22cqw)}.fon .np-i{top:calc(var(--om) + 31cqw)}.fon .np-tr{top:calc(var(--om) + 39cqw)}.fon .np-g{top:calc(var(--om) + 53cqw)}.fon .np-d{top:calc(var(--om) + 78cqw)}
 .s-top::before{height:92vh;background:linear-gradient(transparent var(--od,22%),color-mix(in srgb,var(--bg) 82%,#000) var(--do,37%));-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);opacity:1!important;pointer-events:none}}
-@media(max-width:899px) and (max-height:720px){.s-top{--od:12%;--do:27%}}
+@media(max-width:899px) and (max-height:720px){.s-top{--od:13%;--do:23%}.naziv .fon{--om:34cqw;top:calc(env(safe-area-inset-top) + 62px + 20vw)}}
 @media(max-width:899px) and (orientation:landscape){.naziv .fon,.mali{display:none}}
 @media(min-width:900px){
 .naziv .prozor{display:block;position:absolute;right:14vw;bottom:7vh;width:min(52vw,84vh)}
@@ -212,6 +212,8 @@ button.sviraj[aria-pressed=false]::before{content:"";position:absolute;inset:0;b
 .golemi{top:max(6.6rem,12vh);font-size:min(27vw,54vh);line-height:.8}
 }
 @media(hover:hover){.veliki p:hover span{opacity:.8}.veliki p:hover .sung{opacity:1}.sviraj:hover{transform:scale(1.06)}}.sviraj{transition:transform .2s}
+@media(max-width:899px) and (max-height:720px){.s-mytrips .sub,.s-map .note,.s-themes .sub,.s-stats .sub{display:none}.mali{width:min(88vw,36svh)}.ek-f{width:min(44vw,18svh)}.s-mytrips h2{font-size:30px;margin:6px 0 0}.s-mytrips .cta{margin-top:14px;min-height:52px}.kugla{bottom:46%}
+.ek-f{border-width:4px;border-radius:24px}.s-map h2{font-size:28px;margin:4px 0}.s-map .biraj{margin-top:4px}.graf{height:88px}}
 /* ===== graf ===== */
 .graf{display:flex;align-items:flex-end;gap:8px;width:100%;height:112px;margin-top:14px}
 .graf button{position:relative;flex:1;min-width:0;height:100%;padding:0 0 20px;border:0;background:none;color:var(--muted);font:500 .75rem/1 Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}
@@ -243,3 +245,9 @@ button.sviraj[aria-pressed=false]::before{content:"";position:absolute;inset:0;b
 .s-stats .golem{font-size:min(10.5vw,22vh)}
 }
 @media(min-width:900px) and (max-width:1180px){.popis small{display:none}.popis{gap:1rem}}
+/* položen mobitel */
+@media(max-width:899px) and (max-height:560px) and (orientation:landscape){.golemi{display:none}.s-mytrips>.opis-m,.s-mytrips>.bio{width:46%}.s-mytrips h2{font-size:26px}.s-mytrips .cta{min-height:48px;margin-top:10px}.s-mytrips .bio{padding:4px 14px;margin-top:8px}.kugla{inset:50px 0 80px 50%}.s-mytrips::before{height:100%;background:linear-gradient(90deg,rgb(11 20 34/.8) 30%,transparent 60%)}
+.s-map>.ekrani{position:absolute;right:60px;top:64px;margin:0}.s-map>.ekrani .ek-f{width:auto;height:calc(100svh - 160px)}.s-map>.opis-m{max-width:60%}}
+/* tamna podloga ispod teksta blijedi na oba kraja, da se pri skrolanju ne vidi njezin rub */
+.s-mytrips::before,.s-map::before{bottom:-32vh;height:94%;background:linear-gradient(transparent,rgb(11 20 34/.88) 34%,rgb(11 20 34/.88) 66%,transparent)}
+@media(min-width:900px){.s-mytrips::before,.s-map::before{top:-26vh;bottom:-26vh;height:auto;background:linear-gradient(90deg,rgb(11 20 34/.9) 20%,transparent 58%);-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}.s-map::before{top:0}.s-mytrips::before{background:radial-gradient(42% 34% at 6% 66%,rgb(11 20 34/.85),transparent)}}

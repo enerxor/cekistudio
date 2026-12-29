@@ -89,6 +89,8 @@ $("#plus").onclick=()=>{plus($("#plus").getAttribute("aria-expanded")!="true");z
 addEventListener("click",e=>{if(e.isTrusted&&!e.target.closest(".plus"))plus(false)});addEventListener("keydown",e=>{if(e.key=="Escape")plus(false)})
 $("#akcije").onclick=e=>{if(e.target.closest("a"))plus(false)}
 $(".prek").onclick=zvuk
+/* u pozadini preglednik uspori tajmere pa bi glazba štucala; zato stane kad odeš s kartice */
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&pj.svira)zvuk()})
 /* ---- globus: povuci ga da se okrene, dodirni državu da je označiš ---- */
 const ku=$(".kugla"),ime=$(".ime-d"),moje=[];let hv=null
 ku.onpointerdown=e=>{if(e.button||!sc?.naKugli(e.clientX,e.clientY))return;hv={x:e.clientX,y:e.clientY,put:0,t:e.timeStamp};sc.drzi(true);ku.setPointerCapture(e.pointerId);ku.classList.add("vuce")}

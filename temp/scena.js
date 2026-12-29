@@ -24,6 +24,7 @@ const MOBITEL = slozi({ l: { x: -.32, y: .1, s: .52, f: 36, r: -16 }, d: { x: .3
 const ISPOD = { x: 0, y: 2.6, s: 1.5, t: 30, u: 0 }
 const GLOBUS_R = [ISPOD, ISPOD, ISPOD, ISPOD, { x: 0, y: 2.1, s: 1.5, t: 52, u: 1 }, { x: .02, y: .14, s: .37, t: 38, u: 0 }, { x: .26, y: .6, s: .92, t: 8, u: 1 }, { x: 1, y: .9, s: .8, t: 20, u: 0 }, { x: .36, y: -.2, s: .13, t: 24, u: 0 }]
 const GLOBUS_M = [ISPOD, ISPOD, ISPOD, ISPOD, { x: 0, y: 1.25, s: 1.35, t: 52, u: 1 }, { x: 0, y: -.1, s: .47, t: 38, u: 0 }, { x: .1, y: .1, s: 1.05, t: 6, u: 1 }, { x: 1.6, y: -.4, s: .8, t: 20, u: 0 }, { x: .3, y: -.33, s: .13, t: 24, u: 0 }]
+const GLOBUS_L = GLOBUS_R.map((g, i) => i == 5 ? { ...g, x: .25, y: .04, s: .4 } : g) // položen mobitel: globus desno, tekst lijevo
 const SUMRAK = { main: [.357, .545, .878], accent: [.561, .827, 1], light: [.725, .824, .925] }
 
 export function scena(c, mob) {
@@ -55,8 +56,8 @@ export function scena(c, mob) {
     vec3 w=vec3(p.x,p.y*cf+z*sf,z*cf-p.y*sf);
     float lo=atan(w.x,w.z)+la,l=asin(clamp(w.y,-1.,1.));vec2 u=vec2(lo/6.2831853+.5,.5-l/3.14159265);
     vec2 dx=dFdx(u),dy=dFdy(u);dx.x-=round(dx.x);dy.x-=round(dy.x); // šav na 180. meridijanu
-    float sir=max(length(dx*vec2(4096.,2048.)),length(dy*vec2(4096.,2048.)));sir=clamp(sir,.12,8.);
-    float d=(textureGrad(ru,u,dx,dy).r*255.-128.)/14.;
+    float d=(textureGrad(ru,u,dx,dy).r*255.-128.)/14.,sx=length(dx*vec2(4096.,2048.)),sy=length(dy*vec2(4096.,2048.));
+    float sir=clamp(length(vec2(dFdx(d),dFdy(d))),clamp(min(sx,sy),.12,8.),8.); // točaka slike po pikselu, mjereno poprijeko na rub
     float k=smoothstep(-.5,.5,d/sir+.5),crta=1.-smoothstep(.35,1.25,abs(d)/sir);
     float R=(textureGrad(re,u,dx,dy).r-.808)*2.4;
     int id=int(texture(dr,vec2(fract(u.x),u.y)).r*255.+.5);float b=texelFetch(bi,ivec2(id,0),0).r*k;
@@ -125,7 +126,7 @@ export function scena(c, mob) {
       const zadnji = K.l.length - 1, i = min(zadnji - 1, floor(gdje)), q = gdje - i, e = q * q * (3 - 2 * q), l = 1 - exp(-dt * 9), m = K == MOBITEL ? min(W, vis * .46) : vis
       if (gdje > 2.6) ucitajSvijet()
       if (gdje > 3.9 && tex.drzave) {
-        const S = K == MOBITEL ? GLOBUS_M : GLOBUS_R, a = S[i], b = S[i + 1]
+        const S = K == MOBITEL ? GLOBUS_M : vis < 560 ? GLOBUS_L : GLOBUS_R, a = S[i], b = S[i + 1]
         for (const k in ISPOD) G[k] += (mix(a[k], b[k], e) - G[k]) * l
         if (!G.drzi) { G.l += (G.vl + .035) * dt; G.vl *= exp(-dt * 2.2); G.dt *= exp(-dt * .5) }
         G.val[3] += dt * .55
