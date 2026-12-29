@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],proxy:{server:process.env.HTTPS_PROXY}});
+const oz={};for(const [k,n] of [['HR','Croatia'],['SI','Slovenia'],['AT','Austria']])oz['c'+k]={id:'c'+k,ime:n,k,stanje:'bio',kad:1};
+await Promise.all([['m',390,844],['d',1280,800]].map(async([o,w,h])=>{const p=await (await b.newContext({viewport:{width:w,height:h},isMobile:w<900,hasTouch:w<900,deviceScaleFactor:w<900?2:1.25})).newPage();
+p.on('response',r=>/wiki/.test(r.url())&&console.log(r.status(),r.url().slice(0,150)));
+const D=require('./dub.json');await p.route(/w\/api\.php/,r=>r.fulfill({json:/en.wikipedia/.test(r.request().url())&&/Dubrovnik/.test(r.request().url())?{query:{pages:[{pageid:1,index:1,title:'Dubrovnik',extract:D.extract,fullurl:'https://en.wikipedia.org/wiki/Dubrovnik'}]}}:{}}));
+await p.addInitScript(o=>{localStorage.mytrips??=o},JSON.stringify(oz));
+await p.goto('https://mytrips.cekistudio.com/',{waitUntil:'domcontentloaded',timeout:40000});await p.waitForTimeout(6000);
+const t=async(q,i)=>{await p.click('[data-a=trazi]');await p.fill('#upit',q);await p.waitForTimeout(1800);const l=await p.evaluate(()=>[...document.querySelectorAll('#nadeno li')].map(e=>e.innerText));const n=l.findIndex(x=>i.test(x));console.log(o,JSON.stringify(l).slice(0,200),n);await p.locator('#nadeno li').nth(n).click({timeout:4000});await p.waitForTimeout(6500)};
+await t('Croatia',/^Croatia/);await p.screenshot({path:`s/${o}1.png`});
+await t('Dubrovnik',/Population/);await p.click('[data-a=bio]');await p.click('[data-a=ocjena][data-s="5"]');await p.waitForTimeout(500);await p.fill('[data-p=biljeska]','Walked the walls at sunset.');await p.waitForTimeout(2500);await p.evaluate(()=>document.activeElement.blur());await p.screenshot({path:`s/${o}2.png`});await p.evaluate(()=>{const o=document.querySelector('#opis');const r=o.closest('.list')||o.parentNode;let e=o;while(e&&e.scrollHeight<=e.clientHeight+4)e=e.parentElement;console.log(e?.id);e&&(e.scrollTop=9999)});await p.waitForTimeout(800);await p.screenshot({path:`s/${o}3.png`});
+console.log((await p.evaluate(()=>document.querySelector('#sadrzaj').innerHTML.replace(/<svg.*?<\/svg>/gs,''))).slice(0,1800));
+}));await b.close()})().catch(e=>{console.log(e.message.slice(0,500));process.exit(1)})
