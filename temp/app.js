@@ -1,5 +1,5 @@
-import{scena}from"./scena.js?v=2"
-import{pjesma,STIHOVI,KORAK,TAKT,TRAJANJE}from"./pjesma.js?v=2"
+import{scena}from"./scena.js?v=3"
+import{pjesma,STIHOVI,KORAK,TAKT,TRAJANJE}from"./pjesma.js?v=3"
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,mob=()=>innerWidth<900
 root.classList.add("js")
 const secs=$$("section"),links=$$("nav a"),dva=n=>String(n).padStart(2,"0")
@@ -14,7 +14,9 @@ const novi=r!=red_;red_=r;rijec=n;for(const{e,p}of popisi){const v=e.classList.c
 if(novi||j==r)[...x.children].forEach((w,i)=>w.classList.toggle("sung",j==r&&i<n))})}}
 stihovi()
 /* dodir na stih prebaci pjesmu na njega, kao u aplikaciji */
-$(".veliki").onclick=e=>{const x=e.target.closest("p");if(!x)return;const j=[...x.parentNode.children].indexOf(x),t=pj.mjesto(),osam=TAKT*8;pj.skoci((t-t%osam+j*TAKT+.001)%TRAJANJE);zuj(8)}
+const naStih=j=>{const t=pj.mjesto(),osam=TAKT*8;pj.skoci((t-t%osam+j*TAKT+.001)%TRAJANJE);zuj(8)}
+$(".veliki").onclick=e=>{const x=e.target.closest("p");if(x)naStih([...x.parentNode.children].indexOf(x))}
+$(".win").onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:7}[e.key];if(s){e.preventDefault();naStih((red_+s)%8)}}
 const sat=t=>`${t/60|0}:${dva(t%60|0)}`
 let sek=-1;const vrijeme=()=>{const t=pj.mjesto();if((t*4|0)==sek)return;sek=t*4|0;$$(".np-bar i").forEach(x=>x.style.setProperty("--s",(t/TRAJANJE).toFixed(4)));$$(".poz").forEach(x=>x.textContent=sat(t));$$(".ost").forEach(x=>x.textContent="-"+sat(TRAJANJE-t));$("#slusano").textContent=sat(pj.slusano())}
 $("#copy").onclick=async()=>{const a=$(".adresa"),c=$("#copy");try{await navigator.clipboard.writeText(a.textContent);c.innerHTML='<svg class="ik" aria-hidden="true"><use href="#i-kvaka"/></svg>Copied';c.classList.add("ok")}catch{getSelection().selectAllChildren(a);c.textContent="Selected"}setTimeout(()=>{c.textContent="Copy";c.classList.remove("ok")},1200)}
@@ -35,7 +37,7 @@ addEventListener("scroll",()=>{if(put)return;if(scrollY!=prosli)smjer=scrollY>pr
 let prije=-1;const oznaci=v=>{const n=Math.round(v);if(n==prije)return;prije=n;$(".broj b").textContent=dva(n);links.forEach(a=>a.hash=="#"+(dij[n].dataset.u??dij[n].id)?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));$(".dolje-r").classList.toggle("vidi",n>0);const t=$$(".tabs a"),k=t.findIndex(a=>a.hash=="#"+(dij[n].dataset.u??dij[n].id));$(".tabs .istak").style.opacity=k<0?0:1;if(k>=0)rastegni($(".tabs .istak"),k,5)}
 mjeri();new ResizeObserver(mjeri).observe(document.body);addEventListener("resize",mjeri)
 const PAL=$$(".chip").map(c=>{const b=[...c.querySelectorAll("i")].map(x=>x.style.backgroundColor);return{dark:b[0],main:b[1],light:b[2],accent:b[3]}})
-const sc=scena($(".scena"),mob()),mrak=$(".nebo i")
+let sc=scena($(".scena"),mob());const mrak=$(".nebo i");if(!sc)root.classList.add("bez3d")
 const tema=t=>{root.dataset.t=t;sc?.boje(PAL[t])}
 $$(".chip input").forEach((c,n)=>{c.checked=n==root.dataset.t;c.onchange=()=>{try{localStorage.tema=n}catch{}tema(n)}})
 tema(root.dataset.t)
@@ -107,4 +109,12 @@ $("#brojBio").textContent=moje.length;$("#rijecBio").textContent=moje.length==1?
 let ekr=1,sam=true;const ekran=n=>{ekr=n;$$(".biraj button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.e==n));for(const g of[".ek-p",".ek-f"])$$(g+" img").forEach((x,k)=>x.classList.toggle("vidi",k==n-1))}
 $$(".biraj button").forEach(b=>b.onclick=()=>{sam=false;ekran(+b.dataset.e);zuj(8)});ekran(1)
 setInterval(()=>{if(sam&&!document.hidden&&$(".s-map").classList.contains("in"))ekran(ekr%3+1)},4200)
+/* mobitel zna oduzeti grafičku memoriju stranici u pozadini; kad je vrati, scena se složi iznova s istim državama */
+$(".scena").addEventListener("webglcontextlost",e=>e.preventDefault())
+$(".scena").addEventListener("webglcontextrestored",()=>{sc=scena($(".scena"),mob(),sc.bio);tema(root.dataset.t);sc.velicina();naStupac()})
+/* globus s tipkovnice: strelice okreću, Enter označi državu ispod nišana */
+if(sc){ku.tabIndex=0;ku.setAttribute("role","application");ku.setAttribute("aria-label","Globe. Arrow keys turn it, Enter marks the country in the middle.")
+const nisan=()=>{const[x,y]=sc.sredina(),q=ku.getBoundingClientRect();ku.style.setProperty("--nx",x-q.x+"px");ku.style.setProperty("--ny",y-q.y+"px")}
+ku.onfocus=()=>{if(ku.matches(":focus-visible"))sc.drzi(true)};ku.onblur=()=>sc.drzi(false)
+ku.onkeydown=e=>{const s={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key],[x,y,r]=sc.sredina();if(!s&&e.key!="Enter"&&e.key!=" ")return;e.preventDefault();nisan();ku.classList.add("tipke");s?sc.vuci(s[0]*r*.09,s[1]*r*.09,1):e.repeat||oznaciDrzavu(x,y)}}
 requestAnimationFrame(n=>{zad=n;petlja(n)})

@@ -253,3 +253,15 @@ button.sviraj[aria-pressed=false]::before{content:"";position:absolute;inset:0;b
 /* tamna podloga ispod teksta blijedi na oba kraja, da se pri skrolanju ne vidi njezin rub */
 .s-mytrips::before,.s-map::before{bottom:-32vh;height:94%;background:linear-gradient(transparent,rgb(11 20 34/.88) 34%,rgb(11 20 34/.88) 66%,transparent)}
 @media(min-width:900px){.s-mytrips::before,.s-map::before{top:-26vh;bottom:-26vh;height:auto;background:linear-gradient(90deg,rgb(11 20 34/.9) 20%,transparent 58%);-webkit-mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask-image:linear-gradient(transparent,#000 32%,#000 68%,transparent)}.s-map::before{top:0}.s-mytrips::before{background:radial-gradient(42% 34% at 6% 66%,rgb(11 20 34/.85),transparent)}}
+/* ===== rubni slučajevi ===== */
+:root:not(.js) .iza{display:none}
+/* bez WebGL-a: slika globusa umjesto pravog, bez brojača jer se ne može dodirnuti */
+.bez3d .kugla{background:url(g/globus.webp) center/contain no-repeat;pointer-events:none}.bez3d .bio{display:none}
+[tabindex]:focus-visible{outline:3px solid var(--light);outline-offset:-3px;border-radius:14px}
+.kugla.tipke:focus-visible::after{content:"";position:absolute;left:var(--nx);top:var(--ny);width:22px;height:22px;margin:-11px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px rgb(11 20 34/.7)}
+@media(max-width:319px){fieldset{grid-template-columns:1fr 1fr}dl>div{padding:10px 6px}dt{font-size:.6875rem}}
+@media(max-width:899px) and (max-height:600px){.mali{display:none}}
+@media(max-width:899px) and (max-height:560px) and (orientation:landscape){header::before{height:58px}h1{top:58px;font-size:17vw}h2,.s-map h2{font-size:32px}.s-map>.opis-m{max-width:56%}}
+/* veći mobitel položen: širok kao računalo, a nizak */
+@media(min-width:900px) and (max-height:560px){header{top:.4rem}header::before{height:64px}.popis{top:.4rem}section{padding-top:4.6rem}.golemi{display:none}h1{top:3.9rem;font-size:28vh}.s-top{padding-bottom:1.4rem}.s-top h2{font-size:28px;max-width:none}.s-mytrips{padding-bottom:1.4rem}.bio{bottom:1.4rem}}
+@media(max-width:319px){.mali{display:none}}

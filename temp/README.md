@@ -5,3 +5,5 @@ Probna nova verzija stranice za https://cekistudio.com/temp/. Korijen repozitori
 - Slike slušalica, fontovi i ikona čitaju se iz korijena (`/p/`, `/pagella-*.woff2`, `/inter.woff2`, `/icon.png`).
 - Prelazak na glavnu adresu, tek kad Rene potvrdi: datoteke premjesti u korijen, makni `noindex` iz `index.html` i u `AGENTS.md` upiši nove dijelove.
 - Podaci za globus: Natural Earth (javno dobro).
+- Dio 06, treći korak "Connect a trip" (g/m4, g/d4) pokazuje putovanja koja su zasad samo na mytrips.cekistudio.com/temp/. Ako ova stranica ide uživo prije njih, vrati korak "Read about it" ("A short description and links to reviews.") i slike g/m3 i g/d3.
+- `g/globus.webp` je slika globusa za uređaje bez WebGL-a.

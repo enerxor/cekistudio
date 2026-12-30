@@ -29,7 +29,7 @@ const SUMRAK = { main: [.357, .545, .878], accent: [.561, .827, 1], light: [.725
 
 const PRASINA = [.45, 1, .8, .45, 1, .9, .6, 1, 1] // gdje je aplikacija na ekranu prašine je manje, da ne prlja sučelje
 
-export function scena(c, mob) {
+export function scena(c, mob, bio = new Uint8Array(256)) {
   const g = c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' }); if (!g) return null
   const prog = (v, f) => { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); g.attachShader(p, o) } g.linkProgram(p); const L = {}; for (let i = 0; i < g.getProgramParameter(p, g.ACTIVE_UNIFORMS); i++) { const n = g.getActiveUniform(p, i).name; L[n] = g.getUniformLocation(p, n) } return [p, L] }
   // ---- prašina
@@ -78,7 +78,7 @@ export function scena(c, mob) {
   const ucitaj = async n => { try { const o = await createImageBitmap(await (await fetch(`/p/${n}.webp?v=21`)).blob()); await new Promise(r => red.push([n, o, r])) } catch { } }
   // globus se učita tek kad su slušalice gotove ili kad mu se približiš
   let ids, imena = [], svijet
-  const bio = new Uint8Array(256), bt = g.createTexture(), biloJe = () => { g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, bt); g.pixelStorei(g.UNPACK_ALIGNMENT, 1); g.texImage2D(g.TEXTURE_2D, 0, g.R8, 256, 1, 0, g.RED, g.UNSIGNED_BYTE, bio); for (const k of ['MIN', 'MAG']) g.texParameteri(g.TEXTURE_2D, g[`TEXTURE_${k}_FILTER`], g.NEAREST) }
+  const bt = g.createTexture(), biloJe = () => { g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, bt); g.pixelStorei(g.UNPACK_ALIGNMENT, 1); g.texImage2D(g.TEXTURE_2D, 0, g.R8, 256, 1, 0, g.RED, g.UNSIGNED_BYTE, bio); for (const k of ['MIN', 'MAG']) g.texParameteri(g.TEXTURE_2D, g[`TEXTURE_${k}_FILTER`], g.NEAREST) }
   biloJe()
   const ucitajSvijet = () => svijet ??= (async () => {
     imena = await (await fetch('g/drzave.json')).json()
@@ -87,7 +87,7 @@ export function scena(c, mob) {
       if (n == 'drzave') { const p = document.createElement('canvas'); p.width = 2048; p.height = 1024; const x = p.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; x.drawImage(o, 0, 0, 2048, 1024); const q = x.getImageData(0, 0, 2048, 1024).data; ids = new Uint8Array(2048 * 1024); for (let i = 0; i < ids.length; i++) ids[i] = q[i * 4] }
       await new Promise(r => red.push([n, o, r]))
     }
-  })().catch(() => { svijet = null })
+  })().catch(() => setTimeout(() => svijet = null, 5000)) // mreža pukla: probaj opet za 5 s, ne u svakoj sličici
   // najviše jedna slika po osvježenju ekrana ide na karticu
   const posalji = () => { const e = red.shift(); if (!e) return; const [n, o, gotovo] = e; g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, tex[n] = g.createTexture()); g.pixelStorei(g.UNPACK_ALIGNMENT, 1); g.texImage2D(g.TEXTURE_2D, 0, g.R8, g.RED, g.UNSIGNED_BYTE, o); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE)
     if (n == 'drzave') for (const k of ['MIN', 'MAG']) g.texParameteri(g.TEXTURE_2D, g[`TEXTURE_${k}_FILTER`], g.NEAREST) // brojevi država se ne smiju miješati
@@ -115,6 +115,7 @@ export function scena(c, mob) {
     },
     // kutijica stoji na stupcu grafa: x je sredina stupca, y njegov vrh, w željena širina kutijice u pikselima
     naStupac(x, y, w) { const m = K == MOBITEL ? min(W, vis * .46) : vis, s = w / .717; stup = { x: x / W - .5, y: (y - s * .285) / vis - .5, s: s / m, f: 15, r: 5 } },
+    sredina: () => [G.X, G.Y, G.R],
     vuci(dx, dy, dt) { const k = 1 / G.R; G.l -= dx * k; G.dt = max(-.6, min(.7, G.dt + dy * k)); G.vl = mix(G.vl, -dx * k / max(dt, .004), .5) },
     drzi(v) { G.drzi = v; if (v) G.vl = 0 },
     boje(b) { P = Object.fromEntries(['main', 'accent', 'light'].map(k => [k, b[k].match(/\d+/g).slice(0, 3).map(v => v / 255)])); g.useProgram(pp); for (const [n, k] of [['bm', 'main'], ['ba', 'accent'], ['bl', 'light']]) g.uniform3fv(A[n], P[k].map(v => v ** 2.2)); g.useProgram(ps); g.uniform3fv(B.bm, P.main); g.uniform3fv(B.bl, P.light) },
