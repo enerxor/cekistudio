@@ -45,12 +45,7 @@ header{position:fixed;z-index:4;top:calc(env(safe-area-inset-top) + 8px);left:va
 header::before{content:"";position:fixed;z-index:-1;inset:0 0 auto;height:calc(env(safe-area-inset-top) + 104px);background:linear-gradient(color-mix(in srgb,var(--bg) 60%,#000) 58%,transparent);opacity:0;transition:opacity .3s;pointer-events:none}header.dolje::before{opacity:1}
 header a.logo{display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;font-weight:600;white-space:nowrap}.logo img{border-radius:8px}
 .broj{font-variant-numeric:tabular-nums}.broj i{font-style:normal;color:var(--muted)}
-.des{display:flex;justify-content:flex-end}
-.des button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 8px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
-.des svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.stup{display:flex;align-items:center;gap:2px;height:16px}.stup i{width:2px;height:4px;border-radius:2px;background:currentColor}
-[aria-pressed=true] .stup i{height:16px;animation:stup .5s ease-in-out infinite alternate;background:var(--accent)}.stup i:nth-child(2){animation-delay:-.3s!important}.stup i:nth-child(3){animation-delay:-.15s!important}.stup i:nth-child(4){animation-delay:-.42s!important}@keyframes stup{from{transform:scaleY(.25)}}
-.zv{display:none}
+@keyframes stup{from{transform:scaleY(.25)}}
 nav a{display:flex;align-items:center;gap:12px;min-height:48px;color:inherit;text-decoration:none}nav small{width:1.5em;color:var(--accent);font-variant-numeric:tabular-nums}
 .popis{display:none}
 /* ulazak teksta */
@@ -80,7 +75,7 @@ summary{display:flex;align-items:center;justify-content:space-between;gap:12px;m
 footer{width:100%;margin-top:40px;padding-top:4px;border-top:1px solid color-mix(in srgb,var(--light) 24%,transparent);display:flex;align-items:center;justify-content:space-between;font-size:.75rem;color:var(--muted)}footer a{display:flex;align-items:center;min-height:44px;color:inherit}
 @media(min-width:900px){
 html{font-size:clamp(16px,.55vw + 8.5px,22px)}:root{--pad:max(3.4vw,28px)}
-header{top:1.25rem;right:var(--pad)}.zv{display:inline}.des button{padding:0}
+header{top:1.25rem;right:var(--pad)}
 h1{top:max(5.5rem,10vh);font-size:min(22.4vw,56vh);line-height:.8}h1>*{display:inline}
 .popis{display:block;position:fixed;z-index:3;right:var(--pad);bottom:2.2rem;font-size:.875rem}.popis a{flex-direction:row-reverse;min-height:2rem;gap:.75rem;color:var(--muted);transition:color .2s,transform .2s}.popis a:hover,.popis a[aria-current]{color:var(--text);transform:translateX(-6px)}
 section{justify-content:center;padding:6.5rem var(--pad) 3rem;align-items:flex-start}
@@ -137,10 +132,9 @@ button.staklo{font:600 .875rem/1 Inter,sans-serif;cursor:pointer;-webkit-tap-hig
 .akcije{position:absolute;right:0;bottom:calc(100% + 12px);display:grid;justify-items:end;gap:10px}.akcije>*{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;white-space:nowrap;visibility:hidden;opacity:0;transform:translateY(24px) scale(.8);transition:.3s cubic-bezier(.3,1.5,.5,1)}.akcije>*:nth-child(2){transition-delay:.05s}.akcije>*:nth-child(1){transition-delay:.1s}.akcije.vidi>*{visibility:visible;opacity:1;transform:none}
 .dolje-r,.akcije{pointer-events:none}.tabs,#plus,.akcije>*{pointer-events:auto}
 .akcije>a{font:600 .875rem/1 Inter,sans-serif;text-decoration:none}
-.prek i,.prek-i{position:relative;width:50px;height:30px;border-radius:99px;background:rgb(255 255 255/.18);transition:background .25s}.prek i::after,.prek-i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgb(0 0 0/.35);transition:transform .45s cubic-bezier(.3,1.9,.45,1)}.prek[aria-checked=true] i,[aria-pressed=true] .prek-i{background:var(--accent)}.prek[aria-checked=true] i::after,[aria-pressed=true] .prek-i::after{transform:translateX(20px)}.prek:active i::after{width:28px}
 .rasti{position:fixed;z-index:9;left:var(--rx);top:var(--ry);width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--accent);transform:scale(0);pointer-events:none}.rasti.ide{transform:scale(var(--rs));transition:transform .5s cubic-bezier(.6,0,.3,1)}
-@media(max-width:899px){.des{display:none}header{grid-template-columns:1fr auto;right:var(--pad)}}
-@media(min-width:900px){.dolje-r{display:none}.s-lyrics .uz,.klizac{width:min(44vw,26rem)}.boje{width:min(44vw,40rem)}.des button{gap:12px}}
+@media(max-width:899px){header{grid-template-columns:1fr auto;right:var(--pad)}}
+@media(min-width:900px){.dolje-r{display:none}.s-lyrics .uz,.klizac{width:min(44vw,26rem)}.boje{width:min(44vw,40rem)}}
 /* ===== boje Mytripsa (tema Sumrak) dok je njegov dio na ekranu ===== */
 @font-face{font-family:Syne;src:url(syne.woff2) format('woff2');font-weight:800;font-display:swap}
 :root[data-app="m"]{--main:#5b8be0;--accent:#8fd3ff;--light:#b9d2ec;--dark:#24395a;--bg:#16243a;--text:#f0f5fb;--muted:#b0c0d3;--panel:#1d2f4a}
@@ -164,9 +158,9 @@ main,main section{pointer-events:none}main section>*{pointer-events:auto}
 @keyframes krug{from{transform:scale(.12);opacity:0}15%{opacity:.9}to{transform:scale(1.25);opacity:.15}}
 .np-bar{position:relative;flex:1;height:.4cqw;min-height:2px;border-radius:9px;background:rgb(255 255 255/.28);overflow:hidden}.np-bar i{position:absolute;inset:0;background:#fff;border-radius:9px;transform:scaleX(var(--s,.41));transform-origin:0 50%}
 .np-tr{display:flex;align-items:center;gap:1.2cqw;font-variant-numeric:tabular-nums}.np small{font-size:1cqw}
-.sviraj{position:relative;display:grid;place-items:center;padding:0;border:0;border-radius:99px;background:#fff;color:color-mix(in srgb,var(--dark) 80%,#000);cursor:pointer}
-.sviraj .ik{fill:currentColor}.sviraj[aria-pressed=true] .ik{stroke-width:4;fill:none}
-button.sviraj[aria-pressed=false]::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #fff;animation:zovi 2.4s ease-out infinite}@keyframes zovi{0%{transform:none;opacity:.9}70%,to{transform:scale(1.7);opacity:0}}
+.sviraj{position:relative;display:grid;place-items:center;padding:0;border:0;border-radius:99px;background:#fff;color:color-mix(in srgb,var(--dark) 80%,#000)}
+
+
 .eq{display:inline-flex;gap:.25em;align-items:center;height:1em}.eq i{width:.2em;height:100%;border-radius:9px;background:var(--light);animation:stup .5s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.15s}.eq i:nth-child(4){animation-delay:-.42s}
 .np-l{display:flex;align-items:center;gap:1cqw;font-weight:600;font-size:1.25cqw}.np-l small{padding:.45cqw .9cqw;border-radius:99px;background:rgb(255 255 255/.16);font-weight:700;letter-spacing:.06em}
 .np .stihovi{color:#fff;font-weight:700;letter-spacing:-.01em}
@@ -180,7 +174,7 @@ button.sviraj[aria-pressed=false]::before{content:"";position:absolute;inset:0;b
 .np-b{left:0;right:0;bottom:0;height:8.6cqw;display:flex;align-items:center;gap:1.1cqw;padding:0 2.4cqw;background:color-mix(in srgb,var(--bg) 82%,transparent)}
 .np-b>.omot{width:5.4cqw;height:5.4cqw;border-radius:.7cqw}.np-b p b{display:block;font-size:1.25cqw}.np-b p span{font-size:1.05cqw;opacity:.7}
 .np-g{display:flex;align-items:center;justify-content:center;gap:1.6cqw}.np-g>.ik{width:2cqw;height:2cqw;fill:currentColor}
-.np-b .np-g{margin-left:5cqw}.np-b .sviraj{width:4.8cqw;height:4.8cqw}.np-b .sviraj .ik{width:2.2cqw;height:2.2cqw}.np-b .np-tr{flex:1;margin-left:2cqw}
+.np-b .np-g{margin-left:5cqw}.np-b .sviraj{width:4.8cqw;height:4.8cqw}.np-b .np-tr{flex:1;margin-left:2cqw}
 /* telefon, isti raspored kao na mobitelu */
 .fon{aspect-ratio:390/844;border:6px solid #0a0a0c;border-radius:38px;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--light) 38%,#222),0 30px 60px rgb(0 0 0/.6),0 0 60px 12px color-mix(in srgb,var(--main) 45%,transparent)}
 .fon>*{position:absolute;left:4cqw;right:4cqw}
@@ -188,17 +182,15 @@ button.sviraj[aria-pressed=false]::before{content:"";position:absolute;inset:0;b
 .fon>.omot{top:17cqw;height:92cqw;border-radius:5cqw;box-shadow:0 5cqw 12cqw rgb(0 0 0/.35)}
 .np-n{top:114cqw;font:800 7cqw/1.1 Syne,Inter,sans-serif;white-space:nowrap}.np-i{top:123cqw;font-size:4.2cqw;opacity:.8}
 .fon .np-tr{top:132.5cqw;height:10cqw;justify-content:space-between;padding:0 4cqw}.fon .np-tr small{position:relative;font-size:3.2cqw;font-weight:600}.fon .np-tr .poz{color:var(--dark)}.fon .np-bar{position:absolute;inset:0;height:auto;border-radius:99px}.fon .np-bar i{border-radius:0}
-.fon .np-g{top:147cqw;gap:8cqw}.fon .np-g>.ik{width:7cqw;height:7cqw}.fon .sviraj{width:32cqw;height:19cqw}.fon .sviraj .ik{width:9cqw;height:9cqw}
+.fon .np-g{top:147cqw;gap:8cqw}.fon .np-g>.ik{width:7cqw;height:7cqw}.fon .sviraj{width:32cqw;height:19cqw}
 .fon .np-d{top:174cqw;bottom:-6cqw;padding:5cqw;border-radius:5cqw 5cqw 0 0;background:rgb(255 255 255/.12)}.fon .np-l{gap:3cqw;font:800 5cqw/1 Syne,sans-serif}.fon .np-l small{font:700 2.6cqw/1 Inter,sans-serif;padding:1.4cqw 2cqw}
 .fon .stihovi{--r:9cqw;top:14cqw;height:auto}.fon .stihovi p{font-size:5.6cqw;line-height:var(--r)}
-.cujes{position:absolute;margin:0;font-size:.8125rem;color:var(--text);transition:opacity .4s}.svira .cujes{opacity:0}
 /* ===== slojevi iza slušalica i globusa ===== */
 .iza{position:absolute;z-index:0;left:0;right:0;pointer-events:none}.iza>div{position:sticky;top:0;height:100vh;height:100svh}
 .golemi{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 84px);margin:0;text-align:center;font:400 27vw/.9 "Palatino Linotype",Pagella,Georgia,serif;letter-spacing:-.04em;color:#f0f5fb}.golemi em{color:#b9d2ec}
 /* početak na mobitelu */
 .naziv .fon{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 76px + 20vw);width:min(62vw,33vh);width:min(62vw,33svh);transform:translateX(-50%)}
 .naziv .prozor{display:none}.mali{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 72px);width:min(88vw,42svh);transform:translateX(-50%);border-radius:10px}
-.cujes{display:none}
 @media(max-width:899px) and (orientation:portrait){h1{font-size:22.6vw;line-height:.9;top:calc(env(safe-area-inset-top) + 62px)}h1>*{display:inline}
 .naziv .fon{--om:62cqw}.fon>.omot{height:var(--om)}.fon .np-n{top:calc(var(--om) + 22cqw)}.fon .np-i{top:calc(var(--om) + 31cqw)}.fon .np-tr{top:calc(var(--om) + 39cqw)}.fon .np-g{top:calc(var(--om) + 53cqw)}.fon .np-d{top:calc(var(--om) + 78cqw)}
 .s-top::before{height:92vh;background:linear-gradient(transparent var(--od,22%),color-mix(in srgb,var(--bg) 82%,#000) var(--do,37%));-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);opacity:1!important;pointer-events:none}}
@@ -207,12 +199,11 @@ button.sviraj[aria-pressed=false]::before{content:"";position:absolute;inset:0;b
 @media(min-width:900px){
 .naziv .prozor{display:block;position:absolute;right:14vw;bottom:7vh;width:min(52vw,84vh)}
 .naziv .fon{left:auto;right:7vw;top:auto;bottom:4vh;width:min(13vw,21vh);border-width:5px;border-radius:min(2.2vw,3.4vh);transform:none}
-.cujes{display:block;right:calc(14vw + min(52vw,84vh) - 22rem);bottom:2.6vh;width:22rem;color:var(--muted)}
 .win{height:min(58vh,34rem);width:62vw}.veliki{--r:min(8vw,14vh)}.veliki p{font-size:min(6.8vw,11.8vh)}
 .mali{left:auto;right:5vw;top:50%;width:min(46vw,84vh);transform:translateY(-46%);border-radius:16px}
 .golemi{top:max(6.6rem,12vh);font-size:min(27vw,54vh);line-height:.8}
 }
-@media(hover:hover){.veliki p:hover span{opacity:.8}.veliki p:hover .sung{opacity:1}.sviraj:hover{transform:scale(1.06)}}.sviraj{transition:transform .2s}
+@media(hover:hover){.veliki p:hover span{opacity:.8}.veliki p:hover .sung{opacity:1}}
 @media(max-width:899px) and (max-height:720px){.s-mytrips .sub,.s-map .note,.s-themes .sub,.s-stats .sub{display:none}.mali{width:min(88vw,36svh)}.ek-f{width:min(44vw,18svh)}.s-mytrips h2{font-size:30px;margin:6px 0 0}.s-mytrips .cta{margin-top:14px;min-height:52px}.kugla{bottom:46%}
 .ek-f{border-width:4px;border-radius:24px}.s-map h2{font-size:28px;margin:4px 0}.s-map .biraj{margin-top:4px}.graf{--mj:62px;height:160px}}
 /* ===== graf: kutijica slušalica stoji na odabranom stupcu, pa iznad stupaca treba mjesta ===== */
@@ -270,20 +261,13 @@ button.sviraj[aria-pressed=false]::before{content:"";position:absolute;inset:0;b
 .golem{--l:.95}.bio{--l:1}
 .ko{position:relative;display:inline-block;padding-top:.1em;margin-top:-.1em;color:transparent;overflow:hidden;vertical-align:top}
 .ko::before{content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0";content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0"/"";position:absolute;left:0;top:calc(.1em - (1.4em - var(--l,1.1)*1em)/2);line-height:1.4em;white-space:pre;color:var(--text);transform:translateY(calc(var(--d)*-100%/11));transition:transform var(--tr,1s) cubic-bezier(.25,1.12,.4,1) calc(var(--k,0)*80ms);will-change:transform}
-.ko{transition:opacity .25s calc(var(--k,0)*80ms)}.ko.nova{opacity:0}.ko.odmah::before{transition:none}#slusano{--tr:.4s}#slusano .ko::before{transition-delay:0s}
+.ko{transition:opacity .25s calc(var(--k,0)*80ms)}.ko.nova{opacity:0}.ko.odmah::before{transition:none}
 /* riječi na gumbu */
 .vlj{display:inline-grid;justify-items:center;align-items:center;vertical-align:bottom}#razd{justify-items:start}
 .rj{grid-area:1/1;display:inline-flex;align-items:center;white-space:nowrap}.rj>span{display:block;transition:transform .5s cubic-bezier(.25,1.4,.45,1) calc(var(--i)*22ms),opacity .2s calc(var(--i)*22ms)}
 .rj.gore>span{transform:translateY(-1.1em) scale(.6);opacity:0}.rj.dolje>span{transform:translateY(1.1em) scale(.6);opacity:0}.rj:is(.gore,.dolje)>span{transition:transform .26s ease-in calc(var(--i)*12ms),opacity .16s calc(var(--i)*12ms)}
 .rj .ik{display:block;margin-right:6px;stroke-width:2.6}
-/* play se pretvori u pauzu */
-.lik{width:50%;aspect-ratio:1;background:currentColor;clip-path:polygon(25% 14%,54% 30.840%,54% 50%,50% 50%,50% 28.500%,87% 50%,87% 50%,50% 71.500%,50% 50%,54% 50%,54% 69.160%,25% 86%);transition:clip-path .38s cubic-bezier(.5,0,.2,1),transform .38s cubic-bezier(.3,1.6,.5,1)}.fon .lik{width:30%}
-.svira .lik{clip-path:polygon(24% 16%,42% 16%,42% 50%,58% 50%,58% 16%,76% 16%,76% 84%,58% 84%,58% 50%,42% 50%,42% 84%,24% 84%)}
-.val{position:absolute;inset:0;border-radius:inherit;border:2px solid #fff;pointer-events:none}
-/* prekidač: pomak i rastezanje su odvojeni, pa ga smiješ tapkati koliko brzo hoćeš */
-:is(.prek i,.prek-i)::after{transform:none!important;transition:translate .42s cubic-bezier(.5,0,.2,1)}:is(.prek[aria-checked=true] i,[aria-pressed=true] .prek-i)::after{translate:20px}.prek:active i::after{width:24px}
-.dirnuto :is(.prek i,.prek-i)::after{animation:gnječi1 .42s}.dirnuto :is(.prek[aria-checked=true] i,[aria-pressed=true] .prek-i)::after{animation-name:gnječi2}
-@keyframes gnječi1{30%{scale:1.4 .78}70%{scale:.9 1.07}}@keyframes gnječi2{30%{scale:1.4 .78}70%{scale:.9 1.07}}
+.lik{width:50%;aspect-ratio:1;background:currentColor;clip-path:polygon(24% 16%,42% 16%,42% 50%,58% 50%,58% 16%,76% 16%,76% 84%,58% 84%,58% 50%,42% 50%,42% 84%,24% 84%)}.fon .lik{width:30%}
 /* gumbi i kartice dolaze jedan za drugim */
 .akcije>*{transform:translateY(46px) scale(.4);transform-origin:100% 100%}.akcije>:nth-child(2){transition-delay:.07s}.akcije>:nth-child(1){transition-delay:.14s}
 .js .s-themes>fieldset{opacity:1;transform:none}.js .chip{opacity:0;transform:translateY(22px) scale(.86);transition:border-color .2s,opacity .3s,transform .3s}.js .in .chip{opacity:1;transform:none;transition:border-color .2s,opacity .4s calc(var(--j)*60ms + .2s),transform .55s cubic-bezier(.3,1.5,.5,1) calc(var(--j)*60ms + .2s)}

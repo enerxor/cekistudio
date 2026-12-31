@@ -1,5 +1,5 @@
-import{scena}from"./scena.js?v=2"
-import{pjesma,STIHOVI,KORAK,TAKT,TRAJANJE}from"./pjesma.js?v=2"
+import{scena}from"./scena.js?v=30"
+import{pjesma,STIHOVI,KORAK,TAKT,TRAJANJE}from"./pjesma.js?v=30"
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,mob=()=>innerWidth<900
 root.classList.add("js")
 const secs=$$("section"),links=$$("nav a"),dva=n=>String(n).padStart(2,"0")
@@ -30,7 +30,7 @@ const naStih=j=>{const t=pj.mjesto(),osam=TAKT*8;pj.skoci((t-t%osam+j*TAKT+.001)
 $(".veliki").onclick=e=>{const x=e.target.closest("p");if(x)naStih([...x.parentNode.children].indexOf(x))}
 $(".win").onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:7}[e.key];if(s){e.preventDefault();naStih((red_+s)%8)}}
 const sat=t=>`${t/60|0}:${dva(t%60|0)}`
-let sek=-1,cuo="0:00";const vrijeme=()=>{const t=pj.mjesto();if((t*4|0)==sek)return;sek=t*4|0;$$(".np-bar i").forEach(x=>x.style.setProperty("--s",(t/TRAJANJE).toFixed(4)));$$(".poz").forEach(x=>x.textContent=sat(t));$$(".ost").forEach(x=>x.textContent="-"+sat(TRAJANJE-t));const c=sat(pj.slusano());if(c!=cuo)kotac($("#slusano"),cuo=c)}
+let sek=-1;const vrijeme=()=>{const t=pj.mjesto();if((t*4|0)==sek)return;sek=t*4|0;$$(".np-bar i").forEach(x=>x.style.setProperty("--s",(t/TRAJANJE).toFixed(4)));$$(".poz").forEach(x=>x.textContent=sat(t));$$(".ost").forEach(x=>x.textContent="-"+sat(TRAJANJE-t))}
 const naCopy=valjak($("#copy .vlj"),"Copy","✓Copied","Selected");let cop
 $("#copy").onclick=async()=>{const a=$(".adresa"),c=$("#copy");clearTimeout(cop);try{await navigator.clipboard.writeText(a.textContent);naCopy(1);c.classList.add("ok")}catch{getSelection().selectAllChildren(a);naCopy(2)}cop=setTimeout(()=>{naCopy(0);c.classList.remove("ok")},1600)}
 /* mjesto na stranici kao broj od 0 do 6; dok dio stoji, broj miruje, a stoj ide od 0 do 1.
@@ -57,20 +57,13 @@ tema(root.dataset.t)
 sc?.velicina();
 let sir=innerWidth;addEventListener("resize",()=>{if(innerWidth!=sir||!mob()){sir=innerWidth;sc?.velicina()}})
 let mx=0,my=0,cx=0,cy=0;if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1})
-/* jedan zvuk za cijelu stranicu: prekidač, gumb u prozoru i gumb na telefonu rade isto */
-/* trokut i dvije crte isti su lik s 12 točaka, pa se jedan pretvori u drugi */
-$$(".sviraj").forEach(b=>b.innerHTML='<i class="lik" aria-hidden="true"></i>')
-const valovi=b=>{for(let k=0;k<3;k++){const v=document.createElement("i");v.className="val";b.append(v);v.animate([{transform:"none",opacity:.8},{transform:"scale(2.6,3)",opacity:0}],{duration:1100,delay:k*160,easing:"cubic-bezier(.1,.6,.3,1)",fill:"both"}).onfinish=()=>v.remove()}}
-const zvuk=async()=>{const v=!pj.svira;root.classList.add("dirnuto");$$("#zvuk,button.sviraj").forEach(b=>b.setAttribute("aria-pressed",v));$(".prek").setAttribute("aria-checked",v);$(".zv i").textContent=v?"on":"off";root.classList.toggle("svira",v)
-$$("button.sviraj").forEach(b=>b.setAttribute("aria-label",v?"Pause City Lights":"Play City Lights"));v?await pj.pali():pj.gasi()}
-$("#zvuk").onclick=zvuk;$$("button.sviraj").forEach(b=>b.onclick=()=>{zuj(10);if(!pj.svira)valovi(b);zvuk()})
 let secs2=0;new ResizeObserver(()=>secs2=secs[2].offsetHeight).observe(secs[2])
-let zad=0,t=0,uvod=0,glas=0,tama=-1,ima=false,modro=-1;sc?.spremno.then(()=>ima=true)
-const petlja=n=>{const dt=Math.min((n-zad)/1000,.25),v=gdje();zad=n;t+=dt;if(ima)uvod=Math.min(1,uvod+dt/1.6);oznaci(v);stihovi();vrijeme();glas+=((pj.svira?pj.razina()*6:0)-glas)*.3;cx+=(mx-cx)*Math.min(1,dt*4);cy+=(my-cy)*Math.min(1,dt*4)
+let zad=0,t=0,uvod=0,tama=-1,ima=false,modro=-1;sc?.spremno.then(()=>ima=true)
+const petlja=n=>{const dt=Math.min((n-zad)/1000,.25),v=gdje();zad=n;t+=dt;if(ima)uvod=Math.min(1,uvod+dt/1.6);oznaci(v);stihovi();vrijeme();cx+=(mx-cx)*Math.min(1,dt*4);cy+=(my-cy)*Math.min(1,dt*4)
 const m=Math.round(Math.min(1,v)*50)/100;if(m!=tama){mrak.style.opacity=tama=m;$("header").classList.toggle("dolje",m>.06)}
 const w=Math.max(0,Math.min(1,v-4,7-v)),b=Math.round(w*50)/50;if(b!=modro){$(".nebo b").style.opacity=modro=b;b>.5?root.dataset.app="m":delete root.dataset.app}
 if(sc)sc.pomak=v>=2&&v<3?Math.max(Math.min(0,innerHeight-secs2),vrh[2]-scrollY):0 // visok dio se na malom ekranu odskrola, a kutijica ide sa stupcem
-sc?.crtaj(t,dt,v,stoj,cx,cy,uvod,glas,w);requestAnimationFrame(petlja)}
+sc?.crtaj(t,dt,v,stoj,cx,cy,uvod,w);requestAnimationFrame(petlja)}
 /* ---- gumbi i izbornici iz videa ---- */
 const zuj=n=>navigator.vibrate?.(n)
 /* istaknuta podloga: prvo se rastegne preko puta, pa se skupi na novo mjesto */
@@ -111,9 +104,6 @@ const plus=v=>{$("#plus").setAttribute("aria-expanded",v);$("#akcije").classList
 $("#plus").onclick=()=>{plus($("#plus").getAttribute("aria-expanded")!="true");zuj(8)}
 addEventListener("click",e=>{if(e.isTrusted&&!e.target.closest(".plus"))plus(false)});addEventListener("keydown",e=>{if(e.key=="Escape")plus(false)})
 $("#akcije").onclick=e=>{if(e.target.closest("a"))plus(false)}
-$(".prek").onclick=zvuk
-/* u pozadini preglednik uspori tajmere pa bi glazba štucala; zato stane kad odeš s kartice */
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&pj.svira)zvuk()})
 /* ---- globus: povuci ga da se okrene, dodirni državu da je označiš ---- */
 const ku=$(".kugla"),ime=$(".ime-d"),moje=[];let hv=null
 ku.onpointerdown=e=>{if(e.button||!sc?.naKugli(e.clientX,e.clientY))return;hv={x:e.clientX,y:e.clientY,put:0,t:e.timeStamp};sc.drzi(true);ku.setPointerCapture(e.pointerId);ku.classList.add("vuce")}
