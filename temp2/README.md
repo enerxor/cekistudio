@@ -1,4 +1,4 @@
-Verzija iz `temp/` s animacijama iz Reneova videa ("10 high craft transitions"), za https://cekistudio.com/temp2/. Skripte za slike su u `temp/izvor/`. Animacije: na kraju `stil.css`, a u `app.js` funkcije `kotac`, `pretopi`, `leti` i `sjaj`. Korijen repozitorija (živa stranica) ne ovisi o ovoj mapi.
+Verzija iz `temp/` s animacijama iz Reneova videa ("10 high craft transitions"), za https://cekistudio.com/temp2/. Skripte za slike su u `temp/izvor/`. Animacije: na kraju `stil.css`, a u `app.js` funkcije `kotac`, `valjak`, `valovi` i `leti`. Sjaj uz rub ekrana Rene ne želi. Korijen repozitorija (živa stranica) ne ovisi o ovoj mapi.
 
 - `index.html`, `stil.css`, `app.js`: stranica. `scena.js`: prašina, slušalice i globus (WebGL2). `pjesma.js`: pjesma "City Lights", isti sat vodi stihove i zvuk.
 - `g/`: slike za globus i ekrani Mytripsa. Nastaju skriptama u `izvor/`.
