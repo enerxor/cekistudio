@@ -58,7 +58,7 @@ MyDays: glavna stvar je plugin za Claude (kažeš u razgovoru, Claude upiše u k
 
 Stranica je prije zapinjala, pa čuvaj ovo:
 - u petlji koja se vrti svaki kadar ne čitaj raspored i ne mijenjaj CSS varijable na `:root`; mjere se čitaju samo u `mjeri()`
-- animiraj samo `transform` i `opacity`, bez `filter: blur`; tekst koji se mijenja ne slaži iznova (`valjak`, `kotac` u `app.js`), jer je to na Androidu glitchalo
+- animiraj samo `transform` i `opacity`, bez `filter: blur`; tekst koji se mijenja ne slaži iznova (`valjak`, `kotac` u `zajednicko.js`), jer je to na Androidu glitchalo
 - na dodirnim uređajima `.staklo` nema `backdrop-filter`
 - slike idu na grafičku karticu najviše jedna po kadru
 
@@ -70,7 +70,7 @@ Stranica prije podjele na aplikacije (do 1. 1. 2027.) je na grani `stara-verzija
 
 - Na početku stranice Nightwave je pravi izgled aplikacije: na mobitelu telefon (`.fon`), na računalu prozor (`.prozor`) i telefon, a slušalice lebde ispred njih.
 - Ne ponavljaj gumbe: vlasniku je smetalo. „Open“ je na kartici i na početku stranice aplikacije, a kod Nightwavea još kao klizač u dijelu Start.
-- Gumbi i izbornici (klizač, držanje, srce, plus, donja traka, rast preko ekrana) su u `app.js`, a stilovi u `stil.css` pod „gumbi i izbornici iz videa“.
+- Gumbi i izbornici (klizač, držanje, srce, plus, donja traka, rast preko ekrana) su u `zajednicko.js` i `nightwave.js`, a stilovi u `stil.css` pod „gumbi i izbornici iz videa“.
 
 - Tekst na stranici je na engleskom, u prvom licu jednine („I built“, nikad „we“), kratak i jednostavan.
 - Naslovi: `"Palatino Linotype", Pagella`, isti izgled kao naslov pjesme u Nightwaveu, s dijelom u kurzivu. Ostalo: Inter.
