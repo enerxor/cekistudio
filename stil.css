@@ -12,7 +12,7 @@
 :root[data-t="5"]{--main:#f1d9a8;--accent:#ffc34d;--light:#f1d9a8;--dark:#603e1e;--bg:#2e1e11;--text:#faf2e1;--muted:#b8a483;--panel:#71512f}
 *{box-sizing:border-box;margin:0}
 /* bez plavog bljeska i označavanja teksta kad dodirneš gumb; adresa se i dalje može označiti */
-html{-webkit-tap-highlight-color:transparent}a,button,label,summary{-webkit-user-select:none;user-select:none}a.adresa{-webkit-user-select:text;user-select:text}
+html{-webkit-tap-highlight-color:transparent}/* tekst se ne označava mišem: vlasnik to ne želi */body{-webkit-user-select:none;user-select:none}
 html{overflow-anchor:none;background:#07030d;scroll-behavior:smooth;-webkit-text-size-adjust:100%;transition:--main .4s,--accent .4s,--light .4s,--dark .4s,--bg .4s,--text .4s,--muted .4s,--panel .4s}
 body{font:400 1rem/1.5 Inter,system-ui,sans-serif;color:var(--text);overflow-x:clip}
 /* slojevi: pozadina, naziv, 3D scena preko naziva, tekst */
@@ -216,7 +216,7 @@ main,main section{pointer-events:none}main section>*{pointer-events:auto}
 /* ===== Mytrips ===== */
 .s-mytrips h2{font-size:clamp(34px,9.4vw,64px)}
 .kugla{position:absolute;inset:90px 0 38%;touch-action:pan-y;cursor:grab}.kugla.vuce{cursor:grabbing}.js section>.kugla{opacity:1;transform:none}
-.s-mytrips>.opis-m{position:relative}.s-mytrips::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:62%;background:linear-gradient(transparent,color-mix(in srgb,#0b1422 88%,transparent) 42%);pointer-events:none}
+/* tekst stoji preko kugle, pa miš i prst moraju proći kroz njega */.s-mytrips>.opis-m{position:relative;pointer-events:none}.s-mytrips .cta{pointer-events:auto}.s-mytrips::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:62%;background:linear-gradient(transparent,color-mix(in srgb,#0b1422 88%,transparent) 42%);pointer-events:none}
 .bio{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:10px 16px;border-radius:18px}.bio>b{font:400 2.6rem/1 "Palatino Linotype",Pagella,Georgia,serif;font-variant-numeric:lining-nums;min-width:1.1ch;text-align:center}.bio.puk>b{animation:pukni .45s cubic-bezier(.2,1.8,.4,1)}.bio p{min-width:0;font-weight:600;font-size:.875rem}.bio small{display:block;font-weight:400;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .ime-d{position:fixed;z-index:3;left:0;top:0;padding:8px 14px;border-radius:99px;background:var(--text);color:#0c1a2c;font-weight:600;font-size:.875rem;white-space:nowrap;pointer-events:none;opacity:0}
 .s-map>.ekrani{position:relative}.ekrani img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.ekrani img.vidi{opacity:1}
@@ -333,7 +333,7 @@ footer{flex-wrap:wrap;column-gap:14px}footer a{white-space:nowrap}
 .ploha{display:block;width:min(100%,40svh);aspect-ratio:1;align-self:center;border-radius:26px;background:radial-gradient(circle at 60% 30%,#38262d,#1b1220 70%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--light) 26%,transparent),0 30px 60px rgb(0 0 0/.45);touch-action:none;cursor:crosshair}
 .s-draw>.ploha{order:-1;margin-bottom:8px}.ploha path{fill:none;stroke-linecap:round;stroke-linejoin:round}.ulice path{stroke:#5a3843;stroke-width:3}.ulice path:nth-child(3n){stroke:#7d4a53;stroke-width:5}
 .ruta{stroke:#ff7a4f;stroke-width:8}.sjaj{stroke:#ff6b3d;stroke-width:22;opacity:.24}.start{fill:#170b13;stroke:#fff6ef;stroke-width:4}.trkac{fill:#fff;stroke:#ff6b3d;stroke-width:4}.crta .trkac{opacity:0}
-.s-draw h2,.s-say h2,.s-nag h2{font-size:clamp(32px,9vw,64px);margin:4px 0 8px}.opis-m{width:100%}
+.s-draw h2,.s-say h2,.s-nag h2{font-size:clamp(32px,9vw,64px);margin:4px 0 8px}:is(.s-draw,.s-say,.s-nag,.s-map)>.opis-m{width:100%}
 .oblici{display:flex;gap:8px;margin-top:12px}.oblici button{flex:1;min-height:44px;border-radius:99px}.oblici [aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .s-draw dl{margin-top:12px}.s-draw dd{--l:1.1;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
 /* MyDays: upis i hrpa obavijesti */

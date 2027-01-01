@@ -1,5 +1,5 @@
 // Alibi: ploha na kojoj se crta ruta, a brojke idu za njom
-import{$,$$,kotac,zuj,svakiKadar}from"./zajednicko.js?v=42"
+import{$,$$,kotac,zuj,svakiKadar}from"./zajednicko.js?v=43"
 const pl=$(".ploha"),ruta=$(".ruta"),sjaj=$(".sjaj"),start=$(".start"),trkac=$(".trkac"),{PI,sin,cos,hypot}=Math
 /* izmišljene ulice u pozadini */
 $(".ulice").innerHTML=[60,118,171,236,290,349].map((v,i)=>`<path d="M-10 ${v+i*4}Q${120+i*30} ${v-34+i*9} 410 ${v+22-i*6}"/><path d="M${v+i*3} -10Q${v+30-i*12} ${160+i*20} ${v-18+i*5} 410"/>`).join("")

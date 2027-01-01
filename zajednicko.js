@@ -1,7 +1,8 @@
 // Zajedničko svim stranicama: skrolanje, izbornici, brojčanik, platno s prašinom i kartice ostalih aplikacija.
-import{scena}from"./scena.js?v=42"
+import{scena}from"./scena.js?v=43"
 export const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,mob=()=>innerWidth<900
 root.classList.add("js")
+addEventListener("dragstart",e=>e.preventDefault()) // slike i poveznice se ne odvlače mišem
 const secs=$$("section"),links=$$("nav a[href^='#']"),dva=n=>String(n).padStart(2,"0")
 /* brojevi se odbroje kad dio dođe na ekran */
 /* brojčanik: znamenke su stalni elementi koji se samo pomiču, pa se i usred okretanja nastavi s mjesta na kojem su. Pravi broj ostaje u tekstu, kotačić crta CSS */
@@ -70,7 +71,7 @@ pl.onclick=()=>{plus(pl.getAttribute("aria-expanded")!="true");zuj(8)}
 addEventListener("click",e=>{if(e.isTrusted&&!e.target.closest(".plus"))plus(false)});addEventListener("keydown",e=>{if(e.key=="Escape")plus(false)})
 $("#akcije").onclick=e=>{if(e.target.closest("a"))plus(false)}}
 const naCopy=$("#copy")&&valjak($("#copy .vlj"),"Copy","✓Copied","Selected");let cop
-if(naCopy)$("#copy").onclick=async()=>{const a=$(".adresa"),c=$("#copy");clearTimeout(cop);try{await navigator.clipboard.writeText(a.textContent);naCopy(1);c.classList.add("ok")}catch{getSelection().selectAllChildren(a);naCopy(2)}cop=setTimeout(()=>{naCopy(0);c.classList.remove("ok")},1600)}
+if(naCopy)$("#copy").onclick=async()=>{const a=$(".adresa"),c=$("#copy");clearTimeout(cop);try{await navigator.clipboard.writeText(a.textContent);naCopy(1);c.classList.add("ok")}catch{a.style.userSelect=a.style.webkitUserSelect="text";getSelection().selectAllChildren(a);naCopy(2)}cop=setTimeout(()=>{naCopy(0);c.classList.remove("ok")},1600)}
 /* ekrani aplikacije: sami se izmjenjuju dok ne odabereš */
 if($(".biraj[data-ekrani]")){const g=$$(".biraj button");let ekr=0,sam=true;const ekran=n=>{ekr=n;g.forEach((b,k)=>b.setAttribute("aria-pressed",k==n));for(const e of[".ek-p",".ek-f"])$$(e+" img").forEach((x,k)=>x.classList.toggle("vidi",k==n))}
 g.forEach((b,k)=>b.onclick=()=>{sam=false;ekran(k);zuj(8)});ekran(0)

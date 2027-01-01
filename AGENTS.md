@@ -11,7 +11,7 @@ Repozitorij je javan, a GitHub Pages poslužuje svaku datoteku iz njega, i ovu. 
 - Prije rada povuci zadnje stanje (`git pull`), jer se na stranici može raditi i s drugog mjesta.
 - Ne diraj `CNAME` ni `.nojekyll`. Bez `CNAME` domena prestane raditi.
 - Ne seli hosting na Netlify: vlasnik ne želi oznaku „Powered by Netlify“ ni na jednoj javnoj stranici.
-- Kad promijeniš CSS, JS ili sliku, povećaj `?v=42` u svim HTML i JS datotekama, inače posjetitelji vide staro. Za slike u `p/` vrijedi `?v=21` u `nightwave/index.html` i `scena.js`. Kad promijeniš `og.jpg`, povećaj i njegov `?v=`.
+- Kad promijeniš CSS, JS ili sliku, povećaj `?v=43` u svim HTML i JS datotekama, inače posjetitelji vide staro. Za slike u `p/` vrijedi `?v=21` u `nightwave/index.html` i `scena.js`. Kad promijeniš `og.jpg`, povećaj i njegov `?v=`.
 
 ## Kako je složeno
 
@@ -29,7 +29,7 @@ Repozitorij je javan, a GitHub Pages poslužuje svaku datoteku iz njega, i ovu. 
 | `p/` | unaprijed izrađene slike slušalica i kutijice |
 | `pagella-*.woff2`, `inter.woff2`, `syne.woff2` | fontovi |
 | `izvor/` | skripte kojima su nastale slike; stranica ih ne učitava |
-| `novo/`, `temp/`, `temp2/`, `temp3/` | samo preusmjeravaju stare probne adrese |
+| `novo/`, `temp/`, `temp2/`, `temp3/`, `temp4/` | samo preusmjeravaju stare probne adrese |
 
 Ne koriste se više: `img/`, `playfair*.woff2`, `syne-lyrics.woff2`, `p/app*`, `p/pc*` i sve u `novo/` osim `index.html`. Obriši ih samo ako vlasnik to potvrdi.
 
@@ -62,10 +62,6 @@ Stranica je prije zapinjala, pa čuvaj ovo:
 - na dodirnim uređajima `.staklo` nema `backdrop-filter`
 - slike idu na grafičku karticu najviše jedna po kadru
 
-## Proba na /temp4/ (od 1. 1. 2027.)
-
-Početna za računalo: jedna široka kartica s prozorom aplikacije, ostale uske, bira se mišem. Čeka odobrenje vlasnika. Razlika prema početnoj je `<style>` u zaglavlju, `.k-pc` u karticama i skripta na dnu; za objavu ih prenesi u `index.html` i `stil.css`, a `temp4/` preusmjeri. Ispod 900 px izgleda isto kao početna.
-
 ## Povratak na staru verziju
 
 Stranica prije podjele na aplikacije (do 1. 1. 2027.) je na grani `stara-verzija-2027-01-01`. Ne briši je. Stanje prije objave od 31. 12. 2026. (stranica bez Mytripsa) je commit `91514c1`, datoteke `index.html` i `scena.js`. Stanje prije velikog redizajna od 29. 12. 2026. je na grani `stara-verzija-2026-12-29`. Ne briši je. Za povratak vrati njezine datoteke novim commitom na `main` (`git checkout origin/stara-verzija-2026-12-29 -- .`), bez force pusha.
@@ -84,11 +80,12 @@ Stranica prije podjele na aplikacije (do 1. 1. 2027.) je na grani `stara-verzija
 - Animacije su uvijek uključene, i kad sustav traži manje pokreta. To je izričita želja vlasnika. Ne dodaji gumb za gašenje animacija.
 - Slušalice su crne, mat, kao prava fotografija proizvoda, bez znaka ili imena ijednog proizvođača.
 
-Vlasnik je odbio, pa ne predlaži ponovno: **bilo kakav zvuk na stranici** (maknut 31. 12. 2026., ne vraćaj ga), sjaj uz rub ekrana, planine u pozadini, veliki val ili logo kao glavnu sliku, svjetlosni val i munje, stupiće i logo od čestica, sjajne ili očito računalne slušalice, teške efekte pri skrolanju, običan i prazan izgled bez slike. Pozadina s prijelazom i prašinom mu odgovara.
+Vlasnik je odbio, pa ne predlaži ponovno: početna s jednom širokom karticom koja se mijenja mišem (`/temp4/`), označavanje teksta mišem, **bilo kakav zvuk na stranici** (maknut 31. 12. 2026., ne vraćaj ga), sjaj uz rub ekrana, planine u pozadini, veliki val ili logo kao glavnu sliku, svjetlosni val i munje, stupiće i logo od čestica, sjajne ili očito računalne slušalice, teške efekte pri skrolanju, običan i prazan izgled bez slike. Pozadina s prijelazom i prašinom mu odgovara.
 
 ## Provjera prije objave
 
 Pokreni `python -m http.server 8000` i otvori `http://localhost:8000` (dvoklik na datoteku ne radi zbog modula). Provjeri:
 - širine 320, 360, 390, 1280 i 1920 te položen mobitel 844x390, bez vodoravnog skrolanja i bez grešaka u konzoli
 - barem dvije teme, i da izbor ostane nakon osvježavanja
+- pravim mišem na širini za računalo: kugla na MyTripsu, ploha na Alibiju i svaki gumb (proziran element preko njih lako ih zaklopi)
 - skrolanje gore i dolje, izbornik, otvaranje svih pitanja, gumb Copy, globus i stupce u statistici
