@@ -1,5 +1,5 @@
 // Zajedničko svim stranicama: skrolanje, izbornici, brojčanik, platno s prašinom i kartice ostalih aplikacija.
-import{scena}from"./scena.js?v=40"
+import{scena}from"./scena.js?v=41"
 export const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement,mob=()=>innerWidth<900
 root.classList.add("js")
 const secs=$$("section"),links=$$("nav a[href^='#']"),dva=n=>String(n).padStart(2,"0")

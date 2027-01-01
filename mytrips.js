@@ -1,5 +1,5 @@
 // MyTrips: globus koji se okreće i na kojem se označavaju države
-import{$,s,kotac,zuj}from"./zajednicko.js?v=40"
+import{$,s,kotac,zuj}from"./zajednicko.js?v=41"
 /* ---- globus: povuci ga da se okrene, dodirni državu da je označiš ---- */
 const ku=$(".kugla"),ime=$(".ime-d"),moje=[];let hv=null
 ku.onpointerdown=e=>{if(e.button||!s.sc?.naKugli(e.clientX,e.clientY))return;hv={x:e.clientX,y:e.clientY,put:0,t:e.timeStamp};s.sc.drzi(true);ku.setPointerCapture(e.pointerId);ku.classList.add("vuce")}
