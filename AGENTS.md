@@ -11,7 +11,7 @@ Repozitorij je javan, a GitHub Pages poslužuje svaku datoteku iz njega, i ovu. 
 - Prije rada povuci zadnje stanje (`git pull`), jer se na stranici može raditi i s drugog mjesta.
 - Ne diraj `CNAME` ni `.nojekyll`. Bez `CNAME` domena prestane raditi.
 - Ne seli hosting na Netlify: vlasnik ne želi oznaku „Powered by Netlify“ ni na jednoj javnoj stranici.
-- Kad promijeniš CSS, JS ili sliku, povećaj `?v=41` u svim HTML i JS datotekama, inače posjetitelji vide staro. Za slike u `p/` vrijedi `?v=21` u `nightwave/index.html` i `scena.js`. Kad promijeniš `og.jpg`, povećaj i njegov `?v=`.
+- Kad promijeniš CSS, JS ili sliku, povećaj `?v=42` u svim HTML i JS datotekama, inače posjetitelji vide staro. Za slike u `p/` vrijedi `?v=21` u `nightwave/index.html` i `scena.js`. Kad promijeniš `og.jpg`, povećaj i njegov `?v=`.
 
 ## Kako je složeno
 
@@ -61,6 +61,10 @@ Stranica je prije zapinjala, pa čuvaj ovo:
 - animiraj samo `transform` i `opacity`, bez `filter: blur`; tekst koji se mijenja ne slaži iznova (`valjak`, `kotac` u `zajednicko.js`), jer je to na Androidu glitchalo
 - na dodirnim uređajima `.staklo` nema `backdrop-filter`
 - slike idu na grafičku karticu najviše jedna po kadru
+
+## Proba na /temp4/ (od 1. 1. 2027.)
+
+Početna za računalo: jedna široka kartica s prozorom aplikacije, ostale uske, bira se mišem. Čeka odobrenje vlasnika. Razlika prema početnoj je `<style>` u zaglavlju, `.k-pc` u karticama i skripta na dnu; za objavu ih prenesi u `index.html` i `stil.css`, a `temp4/` preusmjeri. Ispod 900 px izgleda isto kao početna.
 
 ## Povratak na staru verziju
 

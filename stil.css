@@ -372,3 +372,12 @@ header .sve{display:flex;grid-column:3}.broj{display:none}
 @media(max-width:899px) and (max-height:560px) and (orientation:landscape){.s-draw,.s-say,.s-nag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44vw);gap:20px;align-items:center}:is(.s-draw,.s-say,.s-nag)>:last-child{order:0;margin:0;justify-self:center}.ploha{width:min(44vw,60svh)}.s-draw h2,.s-say h2,.s-nag h2{font-size:28px}.upisi,.hrpa{height:220px}.obav.vidi{transform:translateY(calc(var(--d)*-48px)) scale(calc(1 - var(--d)*.06))}#recenice b{font-size:1.05rem}}
 /* MyDays: razgovor u telefonu, oblačići bez izgleda ijedne stvarne aplikacije */
 .chat{display:flex;flex-direction:column;align-items:flex-start;gap:4cqw;padding-top:20cqw}.chat p{line-height:1.35}.chat .md-ti,.chat .md-on{max-width:82%;font-size:4.9cqw}.chat .md-ti{align-self:flex-end;padding:4cqw 5cqw;border-radius:6cqw 6cqw 1.5cqw 6cqw;background:color-mix(in srgb,var(--main) 75%,var(--dark))}.chat .md-on{padding:0 1cqw}.chat .md-ob{width:100%;margin:0 0 5cqw}
+/* laptop: širok, a nizak ekran (oko 600 do 760 px visine) */
+@media(min-width:900px) and (min-height:561px) and (max-height:760px){
+.s-dom h1{font-size:min(14vw,26vh)}.s-dom .sub{margin-bottom:.8rem}.s-dom .kartica p{font-size:.875rem}.s-dom .k-tel{top:6.6rem}.s-dom .k-gumb{min-height:2.75rem}
+.golemi{top:5.2rem;font-size:min(24vw,40vh)}.s-mytrips h2{font-size:7vh;max-width:9em}.s-mytrips{padding-bottom:2.2rem}
+.naziv h1{top:5rem;font-size:min(20vw,42vh)}.s-top{padding-bottom:2.2rem}.s-top h2{font-size:7.6vh}
+.naziv .slika.drugi{width:22vh}.naziv .drugi~.fon{width:25vh}
+.s-start h2{font-size:10vh}.s-start ol{margin-top:.4rem}.s-start li{padding:.6rem 0}.s-start li b{font-size:1.7rem}.s-start li::before{font-size:2.3rem}
+section{padding-top:5rem;padding-bottom:2rem}
+}

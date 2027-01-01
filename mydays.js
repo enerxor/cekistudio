@@ -1,5 +1,5 @@
 // MyDays: rečenica se pretvori u upis, a podsjetnik se ponavlja dok ga ne potvrdiš. Svi upisi su izmišljeni.
-import{$,$$,valjak,zuj}from"./zajednicko.js?v=41"
+import{$,$$,valjak,zuj}from"./zajednicko.js?v=42"
 const UPISI=[["Dentist",["When","Tuesday at 17:00"],["Reminds me","1 hour before"],["Repeats","Just once"]],["Drink water",["When","8:00 to 22:00"],["Reminds me","On time"],["Repeats","Every 2 hours"]],["Take vitamins",["When","9:00"],["Reminds me","Every 10 minutes until done"],["Repeats","Every day"]]]
 /* sva tri upisa su stalno u stranici, mijenjaju se samo mjesta */
 const mj=$(".upisi");mj.innerHTML=UPISI.map(([n,...r])=>`<div class="upis staklo"><p class="br">Saved by Claude</p><h3>${n}</h3><dl>${r.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div>`).join("")

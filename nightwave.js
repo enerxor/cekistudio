@@ -1,6 +1,6 @@
 // Nightwave: stihovi, statistika, teme i klizač
-import{$,$$,root,mob,s,svakiKadar,poslijeScene,broji,valjak,rastegni,zuj,oboji}from"./zajednicko.js?v=41"
-import{pjesma,STIHOVI,KORAK,TAKT,TRAJANJE}from"./pjesma.js?v=41"
+import{$,$$,root,mob,s,svakiKadar,poslijeScene,broji,valjak,rastegni,zuj,oboji}from"./zajednicko.js?v=42"
+import{pjesma,STIHOVI,KORAK,TAKT,TRAJANJE}from"./pjesma.js?v=42"
 const dva=n=>String(n).padStart(2,"0")
 /* stihovi se slažu iz pjesme; redak zna koliko je daleko od onoga koji se pjeva, a riječ se upali kad joj dođe nota */
 const pj=pjesma(),popisi=$$(".stihovi").map(e=>{e.innerHTML=STIHOVI.map(r=>`<p>${r.map(w=>`<span>${w[0]}</span>`).join(" ")}</p>`).join("");return{e,dio:e.closest("section"),p:[...e.children]}})
