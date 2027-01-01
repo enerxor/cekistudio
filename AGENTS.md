@@ -54,6 +54,17 @@ Stranica je prije zapinjala, pa čuvaj ovo:
 - na dodirnim uređajima `.staklo` nema `backdrop-filter`
 - slike idu na grafičku karticu najviše jedna po kadru
 
+## Probna verzija na /temp3/ (od 1. 1. 2027.)
+
+Nova podjela stranice, čeka odobrenje vlasnika; do tada se početna ne dira. Imena se pišu MyTrips i MyDays.
+- `temp3/index.html`: četiri jednake kartice (`.kartica`, `data-app` je `n`, `m`, `a` ili `d`) i kontakt. Svaka aplikacija ima svoju mapu: `nightwave/`, `mytrips/`, `alibi/`, `mydays/`.
+- `zajednicko.js` radi na svim stranicama, a `nightwave.js`, `mytrips.js`, `alibi.js` i `mydays.js` samo na svojoj. Kartice u dijelu „My other apps“ čitaju se s početne, pa su zapisane samo jednom.
+- `scena.js` je ovdje bez fiksnih dijelova: `data-slus` i `data-globus` na platnu kažu koji kadar ide uz koji dio. Bez njih je samo prašina.
+- Nova aplikacija: kartica na početnoj, boje pod `[data-app="…"]` u `stil.css`, mapa sa stranicom i poveznica u izborniku pod plusom i na vrhu početne. Ekrani za karticu su u `s/`, 600 x 1298.
+- MyDays ima crtane primjere, ne prave snimke ekrana. Zamijeni `s/mydays*.webp` i `.md` kad vlasnik pošalje snimke. Na stranicu nikad ne idu njegovi stvarni upisi.
+- Verzija je `?v=40` u svim HTML i JS datotekama u `temp3/`.
+- Za objavu premjesti sadržaj mape u korijen, makni `noindex`, dodaj `canonical`, `og:` oznake i stranice u `sitemap.xml`, a `temp3/` preusmjeri na početnu.
+
 ## Povratak na staru verziju
 
 Stanje prije objave od 31. 12. 2026. (stranica bez Mytripsa) je commit `91514c1`, datoteke `index.html` i `scena.js`. Stanje prije velikog redizajna od 29. 12. 2026. je na grani `stara-verzija-2026-12-29`. Ne briši je. Za povratak vrati njezine datoteke novim commitom na `main` (`git checkout origin/stara-verzija-2026-12-29 -- .`), bez force pusha.
